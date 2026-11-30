@@ -549,11 +549,11 @@
   "close_et": "2026-11-30 14:18",
   "result": "WIN",
   "exit_type": "TP",
-  "note": "What: Short 0.218 BTC @ 60,349 (10x cross; planned price risk $174.62, ~0.68% of realized balance).\nWhy: Same manual short as the Hyperliquid copy (no Nov 2 template flag or checklist score on file). Limit in the 60,350 area (swept equal lows / 15m flipped level ~60,370). Take-profit front-ran Sunday's London low / PDL at 58,212.\nTrigger: Marketable/taker open Nov 29 at 8:15 PM ET at 60,349, alongside the Hyperliquid fill.\nLevels: Entry 60,349; stop 61,150; TP 58,225 (~2.62R planned). Brackets left unchanged (\"Leave for now\").\nFlow read: On Nov 30 price worked down through the 58,400\u201358,250 bid area and swept 58,212 (PDL). Around 1:29 PM ET, with ~90% of the move to target in hand, levels were left as-is to let the TP play out.\nExit reason: Take-profit hit Nov 30 at 2:18:09 PM ET at 58,223 (2 pts through the 58,225 trigger). +$457.20 net after fees and +$1.42 funding, +2.62R. No leftover orders.",
+  "note": "[Tier B]\nWhat: Short 0.218 BTC @ 60,349 (10x cross; planned price risk $174.62, ~0.68% of realized balance).\nWhy: Same Tier B short as the Hyperliquid copy. Limit in the 60,350 area (swept equal lows / 15m flipped level ~60,370). Take-profit front-ran Sunday's London low / PDL at 58,212.\nChris: \"If risk is well managed, a B-tier setup can be a good payday. This was my best trade since eval start.\"\nTrigger: Marketable/taker open Nov 29 at 8:15 PM ET at 60,349, alongside the Hyperliquid fill.\nLevels: Entry 60,349; stop 61,150; TP 58,225 (~2.62R planned). Brackets left unchanged (\"Leave for now\").\nFlow read: On Nov 30 price worked down through the 58,400\u201358,250 bid area and swept 58,212 (PDL). Around 1:29 PM ET, with ~90% of the move to target in hand, levels were left as-is to let the TP play out.\nExit reason: Take-profit hit Nov 30 at 2:18:09 PM ET at 58,223 (2 pts through the 58,225 trigger). +$457.20 net after fees and +$1.42 funding, +2.62R. No leftover orders.",
   "mfe_r": 2.81,
   "mae_r": 0.34,
   "chart_tf": "15m",
-  "img_v": "b0b1d6b2",
+  "img_v": "09c843b5",
   "reason": "Take profit",
   "management": "Entered short at 60,349.0 (Nov 29 8:15 PM). Initial stop 61,150.0, target 58,225.0. Take-profit hit at 58,223.0 (Nov 30 2:18 PM). Held 18h 2m."
  }
