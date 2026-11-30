@@ -1,8 +1,8 @@
 {
  "source": "propr",
  "label": "PROPR evaluation (simulated)",
- "generated_ms": 1795628321567,
- "generated_et": "2026-11-25 12:38:41",
+ "generated_ms": 1796066776222,
+ "generated_et": "2026-11-30 14:26:16",
  "challenge": {
   "name": "Bronze 2-Step Classic",
   "phase_order": 2,
@@ -10,41 +10,41 @@
   "status": "active",
   "started_et": "2026-10-26 15:57",
   "initial": 25000.0,
-  "balance": 25732.71,
-  "equity": 25732.71,
+  "balance": 26189.92,
+  "equity": 26189.92,
   "margin_locked": 0.0,
-  "available_balance": 25732.71,
-  "hwm": 25929.83,
+  "available_balance": 26189.92,
+  "hwm": 26195.74,
   "dd_pct": 8.0,
-  "dd_floor": 23929.83,
-  "dd_distance": 1802.88,
+  "dd_floor": 24195.74,
+  "dd_distance": 1994.18,
   "dl_pct": 5.0,
-  "sod_balance": 25580.72,
-  "daily_limit": 1279.04,
-  "daily_floor": 24301.69,
-  "daily_distance": 1431.03,
-  "today_pnl": 151.99,
-  "next_reset_et": "Nov 25 07:00 PM",
+  "sod_balance": 25734.13,
+  "daily_limit": 1286.71,
+  "daily_floor": 24447.43,
+  "daily_distance": 1742.49,
+  "today_pnl": 455.78,
+  "next_reset_et": "Nov 30 07:00 PM",
   "target_pct": 10.0,
   "target_equity": 27500.0,
   "target_usd": 2500.0,
-  "progress_usd": 732.71,
+  "progress_usd": 1189.92,
   "binding_name": "daily loss",
-  "binding_floor": 24301.69,
-  "binding_distance": 1431.03
+  "binding_floor": 24447.43,
+  "binding_distance": 1742.49
  },
  "kpis": {
-  "today": 151.87,
-  "week": -39.27,
-  "mtd": 2152.68,
-  "all_time": 1977.34,
-  "win_rate": 70.6,
-  "wins": 12,
+  "today": 457.2,
+  "week": 457.2,
+  "mtd": 2609.88,
+  "all_time": 2434.54,
+  "win_rate": 72.2,
+  "wins": 13,
   "losses": 5,
-  "closed": 17,
+  "closed": 18,
   "open_upnl": 0.0,
-  "today_key": "2026-11-25",
-  "week_start": "2026-11-23"
+  "today_key": "2026-11-30",
+  "week_start": "2026-11-30"
  },
  "days": {
   "2026-10-26": {
@@ -190,6 +190,18 @@
    "risk": 343.53,
    "best": 341.46,
    "worst": -189.59
+  },
+  "2026-11-30": {
+   "net": 457.2,
+   "gross": 463.47,
+   "fees": 7.69,
+   "funding": 1.42,
+   "trades": 1,
+   "wins": 1,
+   "losses": 0,
+   "risk": 174.62,
+   "best": 457.2,
+   "worst": 457.2
   }
  },
  "trades": [
@@ -1138,6 +1150,54 @@
    "close_et": "2026-11-25 12:15",
    "result": "LOSS",
    "day": "2026-11-25"
+  },
+  {
+   "stop_path": [
+    [
+     1796001355548,
+     1796066289070,
+     61150.0
+    ]
+   ],
+   "tp_path": [
+    [
+     1796001355548,
+     1796066289070,
+     58225.0
+    ]
+   ],
+   "entry_placed_ms": null,
+   "coin": "BTC",
+   "side": "short",
+   "size": 0.218,
+   "entry": 60349.0,
+   "stop": 61150.0,
+   "target": 58225.0,
+   "risk": 174.62,
+   "initial_stop": 61150.0,
+   "initial_risk": 174.62,
+   "final_risk": 174.62,
+   "fee_open": 1.9734,
+   "fee_close": 5.7117,
+   "fees": 7.6851,
+   "funding": 1.4183,
+   "gross": 463.468,
+   "open_ms": 1796001355548,
+   "open_et": "2026-11-29 20:15",
+   "n_fills": 2,
+   "status": "closed",
+   "id": "BTC-20261129-2015",
+   "note": "No notes recorded",
+   "img": "journal/img/BTC-20261129-2015.png",
+   "exit": 58223.0,
+   "net": 457.2012,
+   "exit_type": "TP",
+   "r_mult": 2.62,
+   "r_gross": 2.65,
+   "close_ms": 1796066289124,
+   "close_et": "2026-11-30 14:18",
+   "result": "WIN",
+   "day": "2026-11-30"
   }
  ],
  "positions": [],
