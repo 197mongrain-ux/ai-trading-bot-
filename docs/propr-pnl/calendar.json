@@ -1,8 +1,8 @@
 {
  "source": "propr",
  "label": "PROPR evaluation (simulated)",
- "generated_ms": 1796066776222,
- "generated_et": "2026-11-30 14:26:16",
+ "generated_ms": 1796067208258,
+ "generated_et": "2026-11-30 14:33:28",
  "challenge": {
   "name": "Bronze 2-Step Classic",
   "phase_order": 2,
@@ -1187,7 +1187,7 @@
    "n_fills": 2,
    "status": "closed",
    "id": "BTC-20261129-2015",
-   "note": "No notes recorded",
+   "note": "What: Short 0.218 BTC @ 60,349 (10x cross; planned price risk $174.62, ~0.68% of realized balance).\nWhy: Same manual short as the Hyperliquid copy (no Nov 2 template flag or checklist score on file). Limit in the 60,350 area (swept equal lows / 15m flipped level ~60,370). Take-profit front-ran Sunday's London low / PDL at 58,212.\nTrigger: Marketable/taker open Nov 29 at 8:15 PM ET at 60,349, alongside the Hyperliquid fill.\nLevels: Entry 60,349; stop 61,150; TP 58,225 (~2.62R planned). Brackets left unchanged (\"Leave for now\").\nFlow read: On Nov 30 price worked down through the 58,400\u201358,250 bid area and swept 58,212 (PDL). Around 1:29 PM ET, with ~90% of the move to target in hand, levels were left as-is to let the TP play out.\nExit reason: Take-profit hit Nov 30 at 2:18:09 PM ET at 58,223 (2 pts through the 58,225 trigger). +$457.20 net after fees and +$1.42 funding, +2.62R. No leftover orders.",
    "img": "journal/img/BTC-20261129-2015.png",
    "exit": 58223.0,
    "net": 457.2012,
