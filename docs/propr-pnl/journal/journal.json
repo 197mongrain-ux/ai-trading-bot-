@@ -276,7 +276,7 @@
   "chart_tf": "15m",
   "img_v": "80e50c31",
   "reason": "Take profit",
-  "management": "Entered short at 96.520 (Nov 4 9:41 PM). Initial stop 98.400, target 91.200. Target moved 91.200 \u2192 94.190 at 9:41 PM. Target moved 94.190 \u2192 92.450 at 9:41 PM. Target moved 92.450 \u2192 91.200 at Nov 5 1:21 AM. Take-profit hit at 91.192 (Nov 5 10:10 AM). Held 12h 28m."
+  "management": "Entered short at 96.520 (Nov 4 9:41 PM). Initial stop 98.400, target 92.450. Target moved 92.450 \u2192 94.190 at 9:41 PM. Target moved 94.190 \u2192 91.200 at 9:41 PM. Take-profit hit at 91.192 (Nov 5 10:10 AM). Held 12h 28m."
  },
  {
   "id": "BTC-20261108-2116",
@@ -553,8 +553,39 @@
   "mfe_r": 2.81,
   "mae_r": 0.34,
   "chart_tf": "15m",
-  "img_v": "09c843b5",
+  "img_v": "007f6f47",
   "reason": "Take profit",
   "management": "Entered short at 60,349.0 (Nov 29 8:15 PM). Initial stop 61,150.0, target 58,225.0. Take-profit hit at 58,223.0 (Nov 30 2:18 PM). Held 18h 2m."
+ },
+ {
+  "id": "BTC-20261130-1756",
+  "coin": "BTC",
+  "side": "short",
+  "size": 0.206,
+  "entry": 59338.0,
+  "exit": 60271.0,
+  "stop": 60228.0,
+  "initial_stop": 60228.0,
+  "target": 57855.0,
+  "risk": 183.34,
+  "fees": 7.4207,
+  "funding": 0.637,
+  "gross": -192.198,
+  "net": -198.9817,
+  "r_mult": -1.09,
+  "r_gross": -1.05,
+  "open_ms": 1796079401660,
+  "close_ms": 1796091607289,
+  "open_et": "2026-11-30 17:56",
+  "close_et": "2026-11-30 21:20",
+  "result": "LOSS",
+  "exit_type": "SL",
+  "note": "[TV-level watch \u00b7 not a template flag]\nWhat: Short 0.206 BTC @ 59,338 (10x cross; planned price risk $183.34, 0.75% risk setting).\nWhy: Same TV-level watch short as the Hyperliquid copy. Not a Nov 2 template flag: the checklist failed 4h trend, impulse, and time.\nTrigger: Taker open Nov 30 at 5:56:41 PM ET at 59,338, alongside the Hyperliquid fill.\nLevels: Entry 59,338; stop 60,228; TP 57,855 (~1.65R planned). Brackets left unchanged.\nFlow read: Around 8:50 PM ET, price wicked to 59,247 (the 59,250 flip) then snapped back and squeezed through 60k.\nLesson: should have waited for the 60k round-number magnet (sat ~670 pts above entry). Entry near 60,000 with stop ~60,300 would have been ~7R vs 1.65R. Stop hunt: wick to 59,247 then squeeze through 60k.\nExit reason: Stop-loss hit Nov 30 at 9:20:07 PM ET at 60,271 (43 pts through the 60,228 trigger). \u2212$198.98 net after fees and +$0.64 funding, \u22121.09R. No leftover orders.",
+  "mfe_r": 0.2,
+  "mae_r": 1.32,
+  "chart_tf": "15m",
+  "img_v": "2ddfb05e",
+  "reason": "Stop loss",
+  "management": "Entered short at 59,338.0 (Nov 30 5:56 PM). Initial stop 60,228.0, target 57,855.0. Stop hit at 60,271.0 (9:20 PM). Held 3h 23m."
  }
 ]
