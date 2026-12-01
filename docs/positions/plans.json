@@ -1,5 +1,27 @@
 {
- "updated": "2026-11-30 21:20 ET",
- "note": "Planned exits per leg. Book orders are matched by oid, else by price+size. TPs not on the book show as 'planned (watcher)' when the leg is watcher-managed. Read-only: the board never places or changes orders. Currently flat on both Hyperliquid and Propr after the BTC short stop at 9:20 PM ET Nov 30.",
- "coins": {}
+ "updated": "2026-12-01 10:40 ET",
+ "note": "SOL long filled on both books Dec 1, 10:39 AM ET. Hyperliquid: 59.74 SOL @ 73.119, 20x isolated, stop 72.70 (oid 621322639911) and TP 74.40 (oid 621322639912) resting. Propr: 369.4 SOL @ 73.123939, 10x, stop 72.70 and TP 74.40 resting. Read-only: the board never places or changes orders.",
+ "coins": {
+  "SOL": {
+   "lev": 20,
+   "legs": [
+    {
+     "name": "SOL long Dec 1",
+     "entry": 73.119,
+     "size": 59.74,
+     "entry_oid": 621322639910,
+     "sl": 72.7,
+     "sl_oid": 621322639911,
+     "tps": [
+      {
+       "label": "TP",
+       "px": 74.4,
+       "sz": 59.74,
+       "oid": 621322639912
+      }
+     ]
+    }
+   ]
+  }
+ }
 }
