@@ -1,27 +1,5 @@
 {
- "updated": "2026-12-01 3:56 PM ET",
- "note": "SOL long filled on both books Dec 1, 10:39 AM ET. Hyperliquid: 59.74 SOL @ 73.119, 20x isolated, stop 72.70 (oid 621322639911) and TP 74.20 (oid 621563227376) resting. Propr: 369.4 SOL @ 73.123939, 10x, stop 72.70 (urn:prp-order:AtyzB5zsWF7c) and TP 74.20 (urn:prp-order:YHWezwsdQbpp) resting. TP moved 74.40 \u2192 74.20 at 3:56 PM ET (Chris approved). Read-only: the board never places or changes orders.",
- "coins": {
-  "SOL": {
-   "lev": 20,
-   "legs": [
-    {
-     "name": "SOL long Dec 1",
-     "entry": 73.119,
-     "size": 59.74,
-     "entry_oid": 621322639910,
-     "sl": 72.7,
-     "sl_oid": 621322639911,
-     "tps": [
-      {
-       "label": "TP",
-       "px": 74.2,
-       "sz": 59.74,
-       "oid": 621563227376
-      }
-     ]
-    }
-   ]
-  }
- }
+ "updated": "2026-12-01 5:40 PM ET",
+ "note": "Both books flat after the SOL long stop at 5:37 PM ET Dec 1. Hyperliquid: 59.74 SOL long @ 73.119 stopped at 72.594 (oid 621322639911); TP 74.20 (oid 621563227376) auto-canceled. Propr: 369.4 SOL long @ 73.123939 stopped at 72.693 (urn:prp-order:AtyzB5zsWF7c); TP 74.20 (urn:prp-order:YHWezwsdQbpp) auto-canceled. Read-only: the board never places or changes orders.",
+ "coins": {}
 }
