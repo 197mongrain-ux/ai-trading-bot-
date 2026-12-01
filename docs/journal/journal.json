@@ -1765,5 +1765,39 @@
    ]
   ],
   "note": "[Tier B]\nWhat: Short 0.03323 BTC @ 60,341 (20x isolated; planned price risk $26.88, about 2% of unified spot USDC including fees).\nWhy: Tier B short. Limit was set in the 60,350 area (swept equal lows / 15m flipped level ~60,370). Take-profit front-ran Sunday's London low / PDL at 58,212.\nChris: \"If risk is well managed, a B-tier setup can be a good payday. This was my best trade since eval start.\"\nTrigger: Resting limit short at 60,341 placed Nov 29 at 4:36 PM ET; filled at 8:15 PM ET.\nLevels: Entry 60,341; stop 61,150 (above the Sunday 1:00 PM ET 1h high at 61,070); TP 58,225 (~2.62R planned). Brackets left unchanged (\"Leave for now\").\nFlow read: On Nov 30 price worked down through the 58,400\u201358,250 bid area and swept 58,212 (PDL). Around 1:29 PM ET, with ~90% of the move to target in hand, levels were left as-is to let the TP play out.\nExit reason: Take-profit market triggered at 58,225 and filled Nov 30 at 2:18:12 PM ET at 58,211 (14 pts through the trigger on the PDL sweep). +$69.66 net after fees, +2.59R (board net excludes funding of +$0.21). The sibling stop at 61,150 was auto-canceled on the TP fill; no leftover orders."
+ },
+ {
+  "id": "BTC-20261130-1756",
+  "coin": "BTC",
+  "side": "short",
+  "size": 0.03164,
+  "entry": 59332.0,
+  "exit": 60254.02844500631,
+  "stop": 60228.0,
+  "initial_stop": 60228.0,
+  "fees": 1.0939,
+  "net": -30.2669,
+  "r_mult": -1.07,
+  "open_ms": 1796079400950,
+  "close_ms": 1796091608110,
+  "open_et": "2026-11-30 17:56",
+  "close_et": "2026-11-30 21:20",
+  "result": "LOSS",
+  "exit_type": "SL",
+  "tp_initial": 57855.0,
+  "tp_final": 57855.0,
+  "mfe_r": 0.19,
+  "mae_r": 1.32,
+  "chart_tf": "15m",
+  "img_v": "5b3dfb92",
+  "reason": "Stop loss",
+  "management": "Resting limit short placed Nov 30 5:31 PM at 59,332.0, filled Nov 30 5:56 PM. Initial stop 60,228.0, target 57,855.0. Stop hit at 60,254.0 (9:20 PM). Held 3h 23m.",
+  "stop_path": [
+   [
+    "17:56",
+    60228.0
+   ]
+  ],
+  "note": "[TV-level watch \u00b7 not a template flag]\nWhat: Short 0.03164 BTC @ 59,332 (20x isolated; planned fee-inclusive risk ~$29.49, about 2% of unified spot USDC).\nWhy: Chris's TradingView levels (entry 59,332, stop 60,227.6, TP 57,855.4, ~1.65R). Not a Nov 2 template flag: the checklist failed 4h trend, impulse, and time.\nTrigger: GTC sell at 59,332 placed and filled Nov 30 at 5:56:40 PM ET, with stop-market 60,228 and TP-market 57,855.\nLevels: Entry 59,332; stop 60,228; TP 57,855 (~1.65R planned). Brackets left unchanged.\nFlow read: Around 8:50 PM ET, price wicked to 59,247 (the 59,250 flip) then snapped back and squeezed through 60k.\nLesson: should have waited for the 60k round-number magnet (sat ~670 pts above entry). Entry near 60,000 with stop ~60,300 would have been ~7R vs 1.65R. Stop hunt: wick to 59,247 then squeeze through 60k.\nExit reason: Stop-loss market triggered at 60,228 and filled Nov 30 at 9:20:08 PM ET at 60,254 (26 pts of slippage; two fills, 0.03074 @ 60,254 and 0.0009 @ 60,255). \u2212$30.27 net after fees, \u22121.07R (board net excludes funding of +$0.09). The sibling TP at 57,855 was auto-canceled on the stop fill (siblingFilledCanceled); no leftover orders."
  }
 ]
