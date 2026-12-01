@@ -1,23 +1,23 @@
 {
  "address": "0x052091F7bc55779D8D83546D8B9BCf9A9956d541",
  "network": "mainnet",
- "generated_ms": 1796091976711,
- "generated_et": "2026-11-30 21:26:16",
+ "generated_ms": 1796164840338,
+ "generated_et": "2026-12-01 17:40:40",
  "history_days": 90,
  "history_from_et": "2026-10-06 23:58",
  "kpis": {
-  "today": 39.39,
-  "week": 39.39,
-  "mtd": 408.57,
-  "all_time": 160.49,
-  "win_rate": 38.8,
+  "today": -35.12,
+  "week": 4.26,
+  "mtd": -35.12,
+  "all_time": 125.37,
+  "win_rate": 38.0,
   "wins": 19,
-  "losses": 30,
-  "closed": 49,
+  "losses": 31,
+  "closed": 50,
   "open_upnl": 0.0,
-  "equity_spot_usdc": 1444.431202,
+  "equity_spot_usdc": 1408.946815,
   "perp_account_value": 0.0,
-  "today_key": "2026-11-30",
+  "today_key": "2026-12-01",
   "week_start": "2026-11-30"
  },
  "days": {
@@ -306,6 +306,17 @@
    "risk": 55.23,
    "best": 69.66,
    "worst": -30.27
+  },
+  "2026-12-01": {
+   "net": -35.12,
+   "gross": -31.36,
+   "fees": 3.76,
+   "trades": 1,
+   "wins": 0,
+   "losses": 1,
+   "risk": 25.03,
+   "best": -35.12,
+   "worst": -35.12
   }
  },
  "trades": [
@@ -1944,6 +1955,39 @@
    ],
    "result": "LOSS",
    "day": "2026-11-30"
+  },
+  {
+   "coin": "SOL",
+   "side": "long",
+   "size": 59.74,
+   "entry": 73.119,
+   "exit": 72.594,
+   "stop": 72.7,
+   "risk": 25.03,
+   "initial_stop": 72.7,
+   "initial_risk": 25.03,
+   "final_risk": 25.03,
+   "fees": 3.7605,
+   "gross": -31.3635,
+   "net": -35.124,
+   "r_mult": -1.4,
+   "open_ms": 1796139567970,
+   "close_ms": 1796164626982,
+   "open_et": "2026-12-01 10:39",
+   "close_et": "2026-12-01 17:37",
+   "exit_type": "SL",
+   "n_fills": 2,
+   "partial_history": false,
+   "status": "closed",
+   "id": "SOL-20261201-1039",
+   "open_oids": [
+    621322639910
+   ],
+   "close_oids": [
+    621322639911
+   ],
+   "result": "LOSS",
+   "day": "2026-12-01"
   }
  ],
  "positions": [],
