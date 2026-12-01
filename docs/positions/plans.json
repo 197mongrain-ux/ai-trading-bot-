@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01 10:40 ET",
- "note": "SOL long filled on both books Dec 1, 10:39 AM ET. Hyperliquid: 59.74 SOL @ 73.119, 20x isolated, stop 72.70 (oid 621322639911) and TP 74.40 (oid 621322639912) resting. Propr: 369.4 SOL @ 73.123939, 10x, stop 72.70 and TP 74.40 resting. Read-only: the board never places or changes orders.",
+ "updated": "2026-12-01 3:56 PM ET",
+ "note": "SOL long filled on both books Dec 1, 10:39 AM ET. Hyperliquid: 59.74 SOL @ 73.119, 20x isolated, stop 72.70 (oid 621322639911) and TP 74.20 (oid 621563227376) resting. Propr: 369.4 SOL @ 73.123939, 10x, stop 72.70 (urn:prp-order:AtyzB5zsWF7c) and TP 74.20 (urn:prp-order:YHWezwsdQbpp) resting. TP moved 74.40 \u2192 74.20 at 3:56 PM ET (Chris approved). Read-only: the board never places or changes orders.",
  "coins": {
   "SOL": {
    "lev": 20,
@@ -15,9 +15,9 @@
      "tps": [
       {
        "label": "TP",
-       "px": 74.4,
+       "px": 74.2,
        "sz": 59.74,
-       "oid": 621322639912
+       "oid": 621563227376
       }
      ]
     }
