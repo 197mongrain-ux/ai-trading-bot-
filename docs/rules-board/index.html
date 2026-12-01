@@ -28,8 +28,9 @@ details{margin-top:22px;max-width:1500px;color:var(--mut);font-size:14px}summary
 <li>4h trend clear: EMA20/50/200 stacked, DI aligned, ADX ≥ 20</li><li>1h impulse ≥ 3× ATR within 96h (extreme ≥ 3 bars old)</li>
 <li>Entry at a broken / flipped level (swing, PDH/PDL, round number) that has held</li><li>Level inside the 0.50–0.79 fib of the impulse</li>
 <li>Level on the right side of 1h EMA200 and 4h EMA50 (±0.3%)</li><li>Stop 0.5% past the swing, 0.5–2.25% away; fixed-$ risk (HL ~2% @20x, Propr 0.2–0.5%)</li>
-<li>TP just before the impulse extreme, ≥ 1.4R</li><li>Set and leave</li><li>Prefer 11:00–14:00 ET; nothing new after ~16:00 ET</li><li>Round number = bonus tag only</li></ol>
-READY = rules 1–7 pass and inside 9:30–16:00 ET · FORMING = trend + impulse in place, something else missing · WAIT = no trend or no impulse. Data refreshes every 5 min from public Hyperliquid data. Information only — no orders are placed.</details>
+<li>TP just before the impulse extreme, ≥ 1.4R</li><li>Set and leave</li><li>Prefer 11:00–14:00 ET; nothing new after ~16:00 ET</li><li>Round number = bonus tag only</li>
+    <li>Rejection confirmed (tag only, does not block READY): if a round-number magnet sits between entry and the stop, wait for it to be tagged; then a 5m or 15m sweep-and-reclaim with a long wick (delta flip when available); enter on the retest, stop beyond the sweep extreme. Order-book wall is a live check only.</li></ol>
+READY = rules 1–7 pass and inside 9:30–16:00 ET · FORMING = trend + impulse in place, something else missing · WAIT = no trend or no impulse. Rule 11 is a pass/fail tag for win-rate comparison and never changes READY / FORMING. Data refreshes every 5 min from public Hyperliquid data. Information only — no orders are placed.</details>
 <a href="/ai-trading-bot-/" id="homelink" style="position:fixed;left:10px;bottom:10px;z-index:99;background:#111;color:#e8e8e8;border:1px solid #333;border-radius:6px;padding:5px 10px;font:12px system-ui,sans-serif;text-decoration:none;opacity:.92">⌂ Home</a>
 <script>
 const REPO="197mongrain-ux/ai-trading-bot-",BR="rules-board-data",P="rules-board/data.json";
