@@ -1799,5 +1799,39 @@
    ]
   ],
   "note": "[TV-level watch \u00b7 not a template flag]\nWhat: Short 0.03164 BTC @ 59,332 (20x isolated; planned fee-inclusive risk ~$29.49, about 2% of unified spot USDC).\nWhy: Chris's TradingView levels (entry 59,332, stop 60,227.6, TP 57,855.4, ~1.65R). Not a Nov 2 template flag: the checklist failed 4h trend, impulse, and time.\nTrigger: GTC sell at 59,332 placed and filled Nov 30 at 5:56:40 PM ET, with stop-market 60,228 and TP-market 57,855.\nLevels: Entry 59,332; stop 60,228; TP 57,855 (~1.65R planned). Brackets left unchanged.\nFlow read: Around 8:50 PM ET, price wicked to 59,247 (the 59,250 flip) then snapped back and squeezed through 60k.\nLesson: should have waited for the 60k round-number magnet (sat ~670 pts above entry). Entry near 60,000 with stop ~60,300 would have been ~7R vs 1.65R. Stop hunt: wick to 59,247 then squeeze through 60k.\nExit reason: Stop-loss market triggered at 60,228 and filled Nov 30 at 9:20:08 PM ET at 60,254 (26 pts of slippage; two fills, 0.03074 @ 60,254 and 0.0009 @ 60,255). \u2212$30.27 net after fees, \u22121.07R (board net excludes funding of +$0.09). The sibling TP at 57,855 was auto-canceled on the stop fill (siblingFilledCanceled); no leftover orders."
+ },
+ {
+  "id": "SOL-20261201-1039",
+  "coin": "SOL",
+  "side": "long",
+  "size": 59.74,
+  "entry": 73.119,
+  "exit": 72.594,
+  "stop": 72.7,
+  "initial_stop": 72.7,
+  "fees": 3.7605,
+  "net": -35.124,
+  "r_mult": -1.4,
+  "open_ms": 1796139567970,
+  "close_ms": 1796164626982,
+  "open_et": "2026-12-01 10:39",
+  "close_et": "2026-12-01 17:37",
+  "result": "LOSS",
+  "exit_type": "SL",
+  "tp_initial": 74.4,
+  "tp_final": 74.2,
+  "mfe_r": 2.03,
+  "mae_r": 1.79,
+  "chart_tf": "15m",
+  "img_v": "fd9aa459",
+  "reason": "Stop loss",
+  "management": "Limit long at 73.119 filled Dec 1 10:39 AM. Initial stop 72.700, target 74.400. Target moved 74.400 \u2192 74.200 at 3:55 PM. Stop hit at 72.594 (5:37 PM). Held 6h 57m.",
+  "stop_path": [
+   [
+    "10:39",
+    72.7
+   ]
+  ],
+  "note": "SOL long 59.74 @ 73.119 (20x isolated) filled 10:39 AM ET Dec 1, mirrored on Propr (369.4 @ 73.123939, 10x). Initial stop 72.70, initial TP 74.40. At 3:55 PM ET Dec 1 Chris moved the TP on both books from 74.40 to 74.20 (just under the 74.23 day high). HL new TP oid 621563227376 (Take Profit Limit); Propr new TP urn:prp-order:YHWezwsdQbpp (take_profit_market). Stops unchanged at 72.70."
  }
 ]
