@@ -1,8 +1,8 @@
 {
  "source": "propr",
  "label": "PROPR evaluation (simulated)",
- "generated_ms": 1796091930920,
- "generated_et": "2026-11-30 21:25:30",
+ "generated_ms": 1796091981495,
+ "generated_et": "2026-11-30 21:26:21",
  "challenge": {
   "name": "Bronze 2-Step Classic",
   "phase_order": 2,
