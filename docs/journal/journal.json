@@ -1833,5 +1833,39 @@
    ]
   ],
   "note": "[Long \u00b7 15m reclaim after news window]\nWhat: Long 59.74 SOL @ 73.119 (20x isolated; planned price risk $25.03, about 2% of unified spot USDC).\nWhy: Long from the late-morning reclaim after the 10:00 ET ISM/JOLTS window. Limit 73.14, filled 73.119.\nTrigger: GTC limit long at 73.14 placed and filled Dec 1 at 10:39:27 AM ET, with a stop-market at 72.70 and a take-profit limit at 74.40.\nLevels: Entry 73.119; stop 72.70 (unchanged); initial TP 74.40 (~3.0R planned). At 3:55 PM ET Chris moved the TP to 74.20, just under the 74.23 day-high / SSL liquidity (~2.6R). A later idea to cut the TP to 73.50 was only a dry run and never went live; he chose to see the 74.20 plan through and exit manually if needed.\nFlow read: After the 1:00 PM dip to 72.89 was absorbed, a 1:30 PM push ran to the day high at 73.97 on aggressive buying that was not absorbed. SOL then spent about 90 minutes capping under 74 and rolled over: 15m highs stepped down through the afternoon (73.85, 73.64, 73.35, 73.29, 73.23, 73.21), and the 73.2 bid wall flipped to resistance. BTC drifted from 60,960 at 1:30 PM into the low 60,200s.\nExit reason: Stop-loss market triggered at 72.70 and filled Dec 1 at 5:37:06 PM ET at 72.594 (about 10.6 cents through the trigger) on a BTC flush through 60k. In that 1-minute candle BTC fell 60,156 \u2192 59,808 and SOL 72.94 \u2192 72.37. \u2212$35.12 net after fees ($3.76), \u22121.40R (board net excludes funding). The sibling TP at 74.20 was auto-canceled (reduceOnlyCanceled) on the stop fill; no leftover orders."
+ },
+ {
+  "id": "BTC-20261202-1142",
+  "coin": "BTC",
+  "side": "short",
+  "size": 0.1878,
+  "entry": 59640.0,
+  "exit": 59800.00000000001,
+  "stop": 59790.0,
+  "initial_stop": 59790.0,
+  "fees": 6.4644,
+  "net": -36.5124,
+  "r_mult": -1.3,
+  "open_ms": 1796229758297,
+  "close_ms": 1796230151461,
+  "open_et": "2026-12-02 11:42",
+  "close_et": "2026-12-02 11:49",
+  "result": "LOSS",
+  "exit_type": "SL",
+  "tp_initial": 59415.0,
+  "tp_final": 59415.0,
+  "mfe_r": 0.69,
+  "mae_r": 1.96,
+  "chart_tf": "5m",
+  "img_v": "a810834d",
+  "reason": "Stop loss",
+  "management": "Resting limit short placed Dec 2 11:32 AM at 59,640.0, filled Dec 2 11:42 AM. Initial stop 59,790.0, target 59,415.0. Stop hit at 59,800.0 (11:49 AM). Held 6m.",
+  "stop_path": [
+   [
+    "11:42",
+    59790.0
+   ]
+  ],
+  "note": "[FVG retest short \u00b7 both books]\nWhat: BTC short, HL 0.1878 @ 59,640 (20x isolated, 2% risk) and Propr 1.29 @ 59,649 (10x, ~0.93% incl. fees).\nWhy: BTC broke the 59,510 PDL at 9:00 AM ET; idea was a retest of the small bullish FVG (59,581-59,590) failing and turning resistance.\nTrigger: 11:15 15m candle tagged 59,781 with -233 delta (Swiftedge, https://swiftedge.uk) and closed 59,580, only 1 point under the gap, after a wick to 59,489 that reclaimed 59,512.\nLevels: entry limit 59,640; stop 59,790 (150 points, tighter than Chris's 290-point idea, not flagged in the dry run); TP 59,415 (1.5R).\nExit reason: Propr stopped 59,799 at 11:44 AM ET (-$239.76 net, fees $46.25). HL stopped 59,800 at 11:49 AM ET (about -$36.5 net). BTC then ran to 60,196, so even a 290-point stop would have been hit.\nLesson: a 1-point close under the gap after a sweep-and-reclaim of the low is bullish, not a breakdown. Require a clean close; skip shorts after the low is swept and reclaimed. Dry runs must state the stop source."
  }
 ]
