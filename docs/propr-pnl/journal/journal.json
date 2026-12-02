@@ -276,7 +276,7 @@
   "chart_tf": "15m",
   "img_v": "80e50c31",
   "reason": "Take profit",
-  "management": "Entered short at 96.520 (Nov 4 9:41 PM). Initial stop 98.400, target 91.200. Target moved 91.200 \u2192 92.450 at 9:41 PM. Target moved 92.450 \u2192 94.190 at 9:41 PM. Target moved 94.190 \u2192 91.200 at Nov 5 1:21 AM. Take-profit hit at 91.192 (Nov 5 10:10 AM). Held 12h 28m."
+  "management": "Entered short at 96.520 (Nov 4 9:41 PM). Initial stop 98.400, target 92.450. Target moved 92.450 \u2192 91.200 at 9:41 PM. Target moved 91.200 \u2192 94.190 at 9:41 PM. Target moved 94.190 \u2192 91.200 at Nov 5 1:21 AM. Take-profit hit at 91.192 (Nov 5 10:10 AM). Held 12h 28m."
  },
  {
   "id": "BTC-20261108-2116",
@@ -615,8 +615,39 @@
   "mfe_r": 2.0,
   "mae_r": 1.78,
   "chart_tf": "15m",
-  "img_v": "116ecf30",
+  "img_v": "985d888d",
   "reason": "Stop loss",
   "management": "Entered long at 73.124 (Dec 1 10:39 AM). Initial stop 72.700, target 74.400. Target moved 74.400 \u2192 74.200 at 3:55 PM. Stop hit at 72.693 (5:37 PM). Held 6h 57m."
+ },
+ {
+  "id": "BTC-20261202-1142",
+  "coin": "BTC",
+  "side": "short",
+  "size": 1.29,
+  "entry": 59649.0,
+  "exit": 59799.0,
+  "stop": 59790.0,
+  "initial_stop": 59790.0,
+  "target": 59415.0,
+  "risk": 181.89,
+  "fees": 46.2554,
+  "funding": 0.0,
+  "gross": -193.5,
+  "net": -239.7554,
+  "r_mult": -1.32,
+  "r_gross": -1.06,
+  "open_ms": 1796229758911,
+  "close_ms": 1796229841776,
+  "open_et": "2026-12-02 11:42",
+  "close_et": "2026-12-02 11:44",
+  "result": "LOSS",
+  "exit_type": "SL",
+  "note": "No notes recorded",
+  "mfe_r": 0.8,
+  "mae_r": 1.06,
+  "chart_tf": "5m",
+  "img_v": "3d04e1d1",
+  "reason": "Stop loss",
+  "management": "Entered short at 59,649.0 (Dec 2 11:42 AM). Initial stop 59,790.0, target 59,415.0. Stop hit at 59,799.0 (11:44 AM). Held 1m."
  }
 ]
