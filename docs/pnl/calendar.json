@@ -1,12 +1,12 @@
 {
  "address": "0x052091F7bc55779D8D83546D8B9BCf9A9956d541",
  "network": "mainnet",
- "generated_ms": 1796230593972,
- "generated_et": "2026-12-02 11:56:33",
+ "generated_ms": 1796321605845,
+ "generated_et": "2026-12-03 13:13:25",
  "history_days": 90,
  "history_from_et": "2026-10-06 23:58",
  "kpis": {
-  "today": -36.51,
+  "today": 0,
   "week": -32.25,
   "mtd": -71.64,
   "all_time": 88.85,
@@ -16,8 +16,8 @@
   "closed": 51,
   "open_upnl": 0.0,
   "equity_spot_usdc": 1372.434409,
-  "perp_account_value": 0.0,
-  "today_key": "2026-12-02",
+  "perp_account_value": 75.6,
+  "today_key": "2026-12-03",
   "week_start": "2026-11-30"
  },
  "days": {
@@ -2035,7 +2035,20 @@
   }
  ],
  "positions": [],
- "pending": [],
+ "pending": [
+  {
+   "coin": "BTC",
+   "side": "short",
+   "size": 0.01401,
+   "entry": 53424.0,
+   "stop": 55350.0,
+   "target": 50800.0,
+   "planned_risk": 26.98,
+   "planned_reward": 36.76,
+   "placed_et": "2026-12-03 13:12",
+   "mark": 51972.0
+  }
+ ],
  "excluded_bot": {
   "rule": "bot entry order ids (Model B, post-only Alo entries Oct 6-9 2026, matched to bot journal)",
   "trips": 21,
