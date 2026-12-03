@@ -276,7 +276,7 @@
   "chart_tf": "15m",
   "img_v": "80e50c31",
   "reason": "Take profit",
-  "management": "Entered short at 96.520 (Nov 4 9:41 PM). Initial stop 98.400, target 92.450. Target moved 92.450 \u2192 91.200 at 9:41 PM. Target moved 91.200 \u2192 94.190 at 9:41 PM. Target moved 94.190 \u2192 91.200 at Nov 5 1:21 AM. Take-profit hit at 91.192 (Nov 5 10:10 AM). Held 12h 28m."
+  "management": "Entered short at 96.520 (Nov 4 9:41 PM). Initial stop 98.400, target 94.190. Target moved 94.190 \u2192 92.450 at 9:41 PM. Target moved 92.450 \u2192 91.200 at 9:41 PM. Take-profit hit at 91.192 (Nov 5 10:10 AM). Held 12h 28m."
  },
  {
   "id": "BTC-20261108-2116",
@@ -396,7 +396,7 @@
   "exit_type": "TP",
   "note": "Nov 2 template short, mirrored with the Hyperliquid book: 0.17 BTC short at 65,534 (10x cross) filled Nov 15 at 4:02 AM ET, with the initial stop at 66,562 and the target at 61,988. On Nov 17 at 2:59 PM ET the stop was tightened to 65,700. At 6:39 PM ET Chris added 0.081 at 65,092, bringing the position to 0.251 at an average of 65,391.36, still with the stop at 65,700 and the original 61,988 target. At 6:53 PM the take-profit was moved to 63,700. The TP filled Nov 18 at 9:34 AM ET at 63,695.81, for +$425.58 gross, $11.24 fees, +$9.14 funding, +$423.49 net, about +1.44R.",
   "mfe_r": 1.77,
-  "mae_r": 0.63,
+  "mae_r": 0.25,
   "chart_tf": "1h",
   "img_v": "94877c2d",
   "reason": "Take profit",
@@ -646,7 +646,7 @@
   "mfe_r": 0.8,
   "mae_r": 1.06,
   "chart_tf": "5m",
-  "img_v": "3d04e1d1",
+  "img_v": "20c4a4e8",
   "reason": "Stop loss",
   "management": "Entered short at 59,649.0 (Dec 2 11:42 AM). Initial stop 59,790.0, target 59,415.0. Stop hit at 59,799.0 (11:44 AM). Held 1m."
  }
