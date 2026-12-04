@@ -1,23 +1,23 @@
 {
  "address": "0x052091F7bc55779D8D83546D8B9BCf9A9956d541",
  "network": "mainnet",
- "generated_ms": 1796321605845,
- "generated_et": "2026-12-03 13:13:25",
+ "generated_ms": 1796370974785,
+ "generated_et": "2026-12-04 02:56:14",
  "history_days": 90,
  "history_from_et": "2026-10-06 23:58",
  "kpis": {
-  "today": 0,
-  "week": -32.25,
-  "mtd": -71.64,
-  "all_time": 88.85,
-  "win_rate": 37.3,
-  "wins": 19,
+  "today": 37.54,
+  "week": 5.29,
+  "mtd": -34.1,
+  "all_time": 126.39,
+  "win_rate": 38.5,
+  "wins": 20,
   "losses": 32,
-  "closed": 51,
+  "closed": 52,
   "open_upnl": 0.0,
-  "equity_spot_usdc": 1372.434409,
-  "perp_account_value": 75.6,
-  "today_key": "2026-12-03",
+  "equity_spot_usdc": 1410.0679,
+  "perp_account_value": 0.0,
+  "today_key": "2026-12-04",
   "week_start": "2026-11-30"
  },
  "days": {
@@ -328,6 +328,17 @@
    "risk": 28.17,
    "best": -36.51,
    "worst": -36.51
+  },
+  "2026-12-04": {
+   "net": 37.54,
+   "gross": 37.95,
+   "fees": 0.41,
+   "trades": 1,
+   "wins": 1,
+   "losses": 0,
+   "risk": 26.98,
+   "best": 37.54,
+   "worst": 37.54
   }
  },
  "trades": [
@@ -2032,23 +2043,43 @@
    ],
    "result": "LOSS",
    "day": "2026-12-02"
-  }
- ],
- "positions": [],
- "pending": [
+  },
   {
    "coin": "BTC",
    "side": "short",
    "size": 0.01401,
    "entry": 53424.0,
+   "exit": 50715.0,
    "stop": 55350.0,
-   "target": 50800.0,
-   "planned_risk": 26.98,
-   "planned_reward": 36.76,
-   "placed_et": "2026-12-03 13:12",
-   "mark": 51972.0
+   "risk": 26.98,
+   "initial_stop": 55350.0,
+   "initial_risk": 26.98,
+   "final_risk": 26.98,
+   "fees": 0.4147,
+   "gross": 37.9531,
+   "net": 37.5384,
+   "r_mult": 1.39,
+   "open_ms": 1796328893361,
+   "close_ms": 1796370612263,
+   "open_et": "2026-12-03 15:14",
+   "close_et": "2026-12-04 02:50",
+   "exit_type": "TP",
+   "n_fills": 2,
+   "partial_history": false,
+   "status": "closed",
+   "id": "BTC-20261203-1514",
+   "open_oids": [
+    623695461354
+   ],
+   "close_oids": [
+    623695461356
+   ],
+   "result": "WIN",
+   "day": "2026-12-04"
   }
  ],
+ "positions": [],
+ "pending": [],
  "excluded_bot": {
   "rule": "bot entry order ids (Model B, post-only Alo entries Oct 6-9 2026, matched to bot journal)",
   "trips": 21,
