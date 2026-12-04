@@ -1867,5 +1867,39 @@
    ]
   ],
   "note": "[FVG retest short \u00b7 both books]\nWhat: BTC short, HL 0.1878 @ 59,640 (20x isolated, 2% risk) and Propr 1.29 @ 59,649 (10x, ~0.93% incl. fees).\nWhy: BTC broke the 59,510 PDL at 9:00 AM ET; idea was a retest of the small bullish FVG (59,581-59,590) failing and turning resistance.\nTrigger: 11:15 15m candle tagged 59,781 with -233 delta (Swiftedge, https://swiftedge.uk) and closed 59,580, only 1 point under the gap, after a wick to 59,489 that reclaimed 59,512.\nLevels: entry limit 59,640; stop 59,790 (150 points, tighter than Chris's 290-point idea, not flagged in the dry run); TP 59,415 (1.5R).\nExit reason: Propr stopped 59,799 at 11:44 AM ET (-$239.76 net, fees $46.25). HL stopped 59,800 at 11:49 AM ET (about -$36.5 net). BTC then ran to 60,196, so even a 290-point stop would have been hit.\nLesson: a 1-point close under the gap after a sweep-and-reclaim of the low is bullish, not a breakdown. Require a clean close; skip shorts after the low is swept and reclaimed. Dry runs must state the stop source."
+ },
+ {
+  "id": "BTC-20261203-1514",
+  "coin": "BTC",
+  "side": "short",
+  "size": 0.01401,
+  "entry": 53424.0,
+  "exit": 50715.0,
+  "stop": 55350.0,
+  "initial_stop": 55350.0,
+  "fees": 0.4147,
+  "net": 37.5384,
+  "r_mult": 1.39,
+  "open_ms": 1796328893361,
+  "close_ms": 1796370612263,
+  "open_et": "2026-12-03 15:14",
+  "close_et": "2026-12-04 02:50",
+  "result": "WIN",
+  "exit_type": "TP",
+  "tp_initial": 50800.0,
+  "tp_final": 50800.0,
+  "mfe_r": 1.67,
+  "mae_r": 0.63,
+  "chart_tf": "15m",
+  "img_v": "10c62ae9",
+  "reason": "Take profit",
+  "management": "Resting limit short placed Dec 3 1:12 PM at 53,424.0, filled Dec 3 3:14 PM. Initial stop 55,350.0, target 50,800.0. Take-profit hit at 50,715.0 (Dec 4 2:50 AM). Held 11h 35m.",
+  "stop_path": [
+   [
+    "15:14",
+    55350.0
+   ]
+  ],
+  "note": "No notes recorded"
  }
 ]
