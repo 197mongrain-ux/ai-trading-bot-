@@ -1,23 +1,23 @@
 {
  "address": "0x052091F7bc55779D8D83546D8B9BCf9A9956d541",
  "network": "mainnet",
- "generated_ms": 1796370974785,
- "generated_et": "2026-12-04 02:56:14",
+ "generated_ms": 1796560194349,
+ "generated_et": "2026-12-06 07:29:54",
  "history_days": 90,
  "history_from_et": "2026-10-06 23:58",
  "kpis": {
-  "today": 37.54,
-  "week": 5.29,
-  "mtd": -34.1,
-  "all_time": 126.39,
-  "win_rate": 38.5,
+  "today": -28.26,
+  "week": -22.97,
+  "mtd": -62.36,
+  "all_time": 98.13,
+  "win_rate": 37.7,
   "wins": 20,
-  "losses": 32,
-  "closed": 52,
+  "losses": 33,
+  "closed": 53,
   "open_upnl": 0.0,
-  "equity_spot_usdc": 1410.0679,
+  "equity_spot_usdc": 1381.924399,
   "perp_account_value": 0.0,
-  "today_key": "2026-12-04",
+  "today_key": "2026-12-06",
   "week_start": "2026-11-30"
  },
  "days": {
@@ -339,6 +339,17 @@
    "risk": 26.98,
    "best": 37.54,
    "worst": 37.54
+  },
+  "2026-12-06": {
+   "net": -28.26,
+   "gross": -27.64,
+   "fees": 0.62,
+   "trades": 1,
+   "wins": 0,
+   "losses": 1,
+   "risk": 27.54,
+   "best": -28.26,
+   "worst": -28.26
   }
  },
  "trades": [
@@ -2076,6 +2087,39 @@
    ],
    "result": "WIN",
    "day": "2026-12-04"
+  },
+  {
+   "coin": "BTC",
+   "side": "short",
+   "size": 0.02395,
+   "entry": 44400.0,
+   "exit": 45554.0,
+   "stop": 45550.0,
+   "risk": 27.54,
+   "initial_stop": 45550.0,
+   "initial_risk": 27.54,
+   "final_risk": 27.54,
+   "fees": 0.6244,
+   "gross": -27.6383,
+   "net": -28.2627,
+   "r_mult": -1.03,
+   "open_ms": 1796527367892,
+   "close_ms": 1796560136247,
+   "open_et": "2026-12-05 22:22",
+   "close_et": "2026-12-06 07:28",
+   "exit_type": "SL",
+   "n_fills": 2,
+   "partial_history": false,
+   "status": "closed",
+   "id": "BTC-20261205-2222",
+   "open_oids": [
+    626533854221
+   ],
+   "close_oids": [
+    626533854222
+   ],
+   "result": "LOSS",
+   "day": "2026-12-06"
   }
  ],
  "positions": [],
