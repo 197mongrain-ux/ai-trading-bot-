@@ -1,8 +1,8 @@
 {
  "source": "propr",
  "label": "PROPR evaluation (simulated)",
- "generated_ms": 1796370980351,
- "generated_et": "2026-12-04 02:56:20",
+ "generated_ms": 1796560328066,
+ "generated_et": "2026-12-06 07:32:08",
  "challenge": {
   "name": "Bronze 2-Step Classic",
   "phase_order": 2,
@@ -10,40 +10,40 @@
   "status": "active",
   "started_et": "2026-10-26 15:57",
   "initial": 25000.0,
-  "balance": 25923.61,
-  "equity": 25923.61,
+  "balance": 25667.04,
+  "equity": 25667.04,
   "margin_locked": 0.0,
-  "available_balance": 25923.61,
+  "available_balance": 25667.04,
   "hwm": 26297.28,
   "dd_pct": 8.0,
   "dd_floor": 24297.28,
-  "dd_distance": 1626.33,
+  "dd_distance": 1369.76,
   "dl_pct": 5.0,
-  "sod_balance": 25573.34,
-  "daily_limit": 1278.67,
-  "daily_floor": 24294.68,
-  "daily_distance": 1628.94,
-  "today_pnl": 350.27,
-  "next_reset_et": "Dec 04 07:00 PM",
+  "sod_balance": 25924.71,
+  "daily_limit": 1296.24,
+  "daily_floor": 24628.47,
+  "daily_distance": 1038.57,
+  "today_pnl": -257.67,
+  "next_reset_et": "Dec 06 07:00 PM",
   "target_pct": 10.0,
   "target_equity": 27500.0,
   "target_usd": 2500.0,
-  "progress_usd": 923.61,
-  "binding_name": "max drawdown",
-  "binding_floor": 24297.28,
-  "binding_distance": 1626.33
+  "progress_usd": 667.04,
+  "binding_name": "daily loss",
+  "binding_floor": 24628.47,
+  "binding_distance": 1038.57
  },
  "kpis": {
-  "today": 350.14,
-  "week": 190.9,
-  "mtd": -67.32,
-  "all_time": 2168.24,
-  "win_rate": 63.6,
+  "today": -256.58,
+  "week": -65.68,
+  "mtd": -323.9,
+  "all_time": 1911.66,
+  "win_rate": 60.9,
   "wins": 14,
-  "losses": 8,
-  "closed": 22,
+  "losses": 9,
+  "closed": 23,
   "open_upnl": 0.0,
-  "today_key": "2026-12-04",
+  "today_key": "2026-12-06",
   "week_start": "2026-11-30"
  },
  "days": {
@@ -238,6 +238,18 @@
    "risk": 250.12,
    "best": 350.14,
    "worst": 350.14
+  },
+  "2026-12-06": {
+   "net": -256.58,
+   "gross": -251.93,
+   "fees": 5.74,
+   "funding": 1.09,
+   "trades": 1,
+   "wins": 0,
+   "losses": 1,
+   "risk": 251.93,
+   "best": -256.58,
+   "worst": -256.58
   }
  },
  "trades": [
@@ -716,13 +728,13 @@
     ],
     [
      1793846500413,
-     1793859680912,
-     92.45
+     1793859681158,
+     91.2
     ],
     [
      1793846500413,
-     1793859681158,
-     91.2
+     1793859680912,
+     92.45
     ],
     [
      1793859678569,
@@ -1431,6 +1443,54 @@
    "close_et": "2026-12-04 02:50",
    "result": "WIN",
    "day": "2026-12-04"
+  },
+  {
+   "stop_path": [
+    [
+     1796527368678,
+     1796560144848,
+     45600.0
+    ]
+   ],
+   "tp_path": [
+    [
+     1796527368678,
+     1796560144848,
+     42050.0
+    ]
+   ],
+   "entry_placed_ms": null,
+   "coin": "BTC",
+   "side": "short",
+   "size": 0.211,
+   "entry": 44405.99753554502,
+   "stop": 45600.0,
+   "target": 42050.0,
+   "risk": 251.93,
+   "initial_stop": 45600.0,
+   "initial_risk": 251.93,
+   "final_risk": 251.93,
+   "fee_open": 1.4055,
+   "fee_close": 4.3297,
+   "fees": 5.7352,
+   "funding": 1.0926,
+   "gross": -251.9345,
+   "open_ms": 1796527368678,
+   "open_et": "2026-12-05 22:22",
+   "n_fills": 3,
+   "status": "closed",
+   "id": "BTC-20261205-2222",
+   "note": "[44,400 retest short \u00b7 not a Dec 3 twin]\nWhat: Short 0.211 BTC @ 44,406 (10x; fee-inclusive risk about $252, 1% of equity).\nWhy: Same post-crash range-day retest of the 45,044 1h rejection wick and the 44,400 lower high as the Hyperliquid copy. Not a Dec 3 twin.\nTrigger: Resting sell limit at 44,400 placed at 2:02 PM ET Dec 5 after the rejected 2:00 PM 1h close (close 43,589). Filled as a taker on Dec 5 at 10:22:48 PM ET in two prints: 0.21048 @ 44,406 and 0.00052 @ 44,405 (VWAP 44,406; fees $1.41).\nLevels: Entry 44,406; stop 45,600 (1,194 points); TP 42,050 (~1.9R). The HL sibling TP was moved to 40,850 before the fill; this Propr TP was left at 42,050 for win rate under the challenge drawdown limit.\nManagement: The 6:15\u20136:30 PM ET 15m closed at 42,646, under the 42,840 stale-plan line, while the entry was still unfilled. At 7:26 PM ET Chris chose to keep the order resting. The fill came after a bounce of about 1,700 points from that 15m low (42,561).\nStatus: Stopped out Dec 6 at 7:29 AM ET at 45,600. \u2212$257.67 after fees, about \u22121.0R. Price went through the 45,044 lower high and tagged the structure stop. Book was flat after the exit.",
+   "img": "journal/img/BTC-20261205-2222.png",
+   "exit": 45600.0,
+   "net": -256.5771,
+   "exit_type": "SL",
+   "r_mult": -1.02,
+   "r_gross": -1.0,
+   "close_ms": 1796560144909,
+   "close_et": "2026-12-06 07:29",
+   "result": "LOSS",
+   "day": "2026-12-06"
   }
  ],
  "positions": [],
