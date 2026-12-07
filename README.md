@@ -281,6 +281,116 @@ tests/
 - Paper positions are a dict keyed by `trade_id`; the same symbol may appear multiple times with independent stops/TP.
 - Scale-out is paper-authoritative; LIVE reduce-only partials are best-effort under exchange netting.
 
+## Setup Scanner (phone home screen)
+
+Static PWA: [Setup Scanner](https://197mongrain-ux.github.io/ai-trading-bot-/scanner/).
+
+GitHub Pages for this repo publishes **branch `main`, folder `/docs`**. The app is `docs/scanner/` and is served at `/scanner/`. The trade hub links it under Setup & tools. In Safari, Share → Add to Home Screen. It is a static page: no server and no secrets.
+
+The page polls a public JSON file every 60 seconds. The feed URL is the `DATA_URL` constant on the first line of `docs/scanner/app.js`. It defaults to `./live.json` (the same folder as the app). The page adds a `?t=` timestamp so the browser does not reuse an old copy. The service worker caches the app shell and still fetches every JSON file network-first.
+
+### Where the publisher writes `live.json`
+
+| | |
+|---|---|
+| Branch | `main` |
+| Path in the repo | `docs/scanner/live.json` |
+| Path on the site | `/scanner/live.json` |
+| Public URL | `https://197mongrain-ux.github.io/ai-trading-bot-/scanner/live.json` |
+
+Commit that file on `main`. Do not put keys, account ids, or anything private in it — the URL is public.
+
+If `live.json` is missing or is not valid JSON, the app loads `docs/scanner/sample.json` and shows a **SAMPLE DATA** banner. The header shows `Last update just now` or `Last update N min ago`, and turns red when `updated_at` is older than 10 minutes.
+
+### Feed schema (v1)
+
+The page reads the fields below and ignores unknown extra fields. A missing value renders as an em dash. A missing list renders as empty.
+
+```json
+{
+  "updated_at": "2026-12-06T23:55:00Z",
+  "version": 1,
+  "symbols": {
+    "BTC": {
+      "price": 46424.5,
+      "change_24h_pct": -1.2,
+      "trend": {
+        "h1": "down",
+        "h4": "down",
+        "ema21_1h": 46740,
+        "ema50_1h": 47110,
+        "ema21_4h": 48950,
+        "ema50_4h": 51200
+      },
+      "day_type": "trend_down",
+      "key_levels": [
+        {"price": 47336, "type": "PDH", "label": "Prev day high"}
+      ],
+      "forming": []
+    }
+  },
+  "calls": [],
+  "graded": [],
+  "tier_stats": {
+    "A": {"trades": 48, "win_rate": 62.5, "avg_r": 1.42}
+  }
+}
+```
+
+`trend.h1` and `trend.h4` are `up`, `down`, or `mixed`. `day_type` is a short snake_case label such as `trend_down`, `trend_up`, `range`, or `relief_bounce`. `key_levels[].type` is one of `PDH`, `PDL`, `round`, `swing_high`, `swing_low`, `fvg`, `liquidity`, `ema`. The Live tab shows the three nearest levels above price and the three nearest below, with the distance in points.
+
+`win_rate` is a percent from 0 to 100 (`62.5` means 62.5%). A value greater than 0 and at most 1 is read as a fraction (`0.62` → 62%, `1` → 100%).
+
+**Forming setup** (`symbols.<SYMBOL>.forming[]`):
+
+```json
+{
+  "id": "btc-pdh-short",
+  "side": "short",
+  "tier": "A",
+  "strategy": "PDH rejection",
+  "status": "READY",
+  "zone": [46350, 46880],
+  "entry": 46480,
+  "stop": 46990,
+  "tp": 45410,
+  "r": 2.1,
+  "stop_pts": 510,
+  "tp_pts": 1070,
+  "invalidation": 47336,
+  "why": "Failed push into the previous day high.",
+  "checks": [
+    {
+      "rule": "Trend aligned 1h/4h",
+      "pass": true,
+      "detail": "1h down, 4h down",
+      "group": "Trend"
+    }
+  ]
+}
+```
+
+`side` is `long` or `short`. `tier` is `A`, `B`, or `C`. `status` is `READY`, `WATCH`, or a WAIT string such as `WAIT – needs rejection`.
+
+**Check** (`checks[]`):
+
+| Field | Meaning |
+|---|---|
+| `rule` | Short requirement |
+| `pass` | `true` met, `false` failed, or `null` still pending (for example waiting for a 15m close) |
+| `detail` | Optional small print, such as `delta −$4.2M on rejection candle` |
+| `group` | Optional group name (`Trend`, `Level`, `Confirmation`, `Risk`). If any check has a group, the list is rendered in groups. |
+
+The score on a setup is how many checks have `pass: true`, over the number of checks (`7/10 met`). Pending and failed checks are not counted as met.
+
+**Call** (`calls[]`): `id`, `time` (ISO-8601), `symbol`, `side`, `tier`, `strategy`, `status`, `entry`, `stop`, `tp`, `r`, `stop_pts`, `tp_pts`, `invalidation`, `why`, `hist` (`trades`, `win_rate`, `avg_r`), `size_hl`, `size_propr`. `checks` is optional.
+
+A call whose status starts with `READY`, `WAIT`, or `WATCH`, or is `FORMING`, `PENDING`, or `CANDIDATE`, is still a candidate. It is listed on Potential trades together with every `forming` entry. Potential trades are ordered READY, then WAIT, then WATCH, and inside that tier A, then B, then C. Any other call status (including `CONFIRMED`, or a blank status) is a confirmed call and shows on the Calls tab, newest first.
+
+**Graded** (`graded[]`): `id`, `symbol`, `side`, `tier`, `result` (`win`, `loss`, `no_fill`, or `open`), `r`, `time`.
+
+**Screens:** Live (BTC, ETH, SOL price, 1h and 4h trend, day type, nearest levels, forming setups with the checklist), Potential trades (candidate list and a detail page), Calls (confirmed, details behind a tap), Track record (tier win rate, average R, count, and graded calls).
+
 ## License / disclaimer
 
 Provided as-is with no warranty. Use at your own risk. Not financial advice.
