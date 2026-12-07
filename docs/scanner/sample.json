@@ -1,0 +1,517 @@
+{
+  "updated_at": "2026-12-07T00:12:59Z",
+  "version": 1,
+  "note": "Sample feed used when live.json is missing. Not a trade recommendation.",
+  "symbols": {
+    "BTC": {
+      "price": 46424.5,
+      "change_24h_pct": -1.2,
+      "trend": {
+        "h1": "down",
+        "h4": "down",
+        "ema21_1h": 46740,
+        "ema50_1h": 47110,
+        "ema21_4h": 48950,
+        "ema50_4h": 51200
+      },
+      "day_type": "trend_down",
+      "key_levels": [
+        {
+          "price": 47336,
+          "type": "PDH",
+          "label": "Prev day high"
+        },
+        {
+          "price": 47000,
+          "type": "round",
+          "label": "Round"
+        },
+        {
+          "price": 46640,
+          "type": "liquidity",
+          "label": "Equal highs"
+        },
+        {
+          "price": 46000,
+          "type": "round",
+          "label": "Round"
+        },
+        {
+          "price": 45580,
+          "type": "PDL",
+          "label": "Prev day low"
+        },
+        {
+          "price": 45220,
+          "type": "swing_low",
+          "label": "Session low"
+        },
+        {
+          "price": 51200,
+          "type": "ema"
+        }
+      ],
+      "forming": [
+        {
+          "id": "btc-pdh-short",
+          "side": "short",
+          "tier": "A",
+          "strategy": "PDH rejection",
+          "status": "READY",
+          "zone": [
+            46350,
+            46880
+          ],
+          "entry": 46480,
+          "stop": 46990,
+          "tp": 45410,
+          "r": 2.1,
+          "stop_pts": 510,
+          "tp_pts": 1070,
+          "invalidation": 47336,
+          "why": "Short the failed push into the previous day high. 1h and 4h are both down, and the 15m closed back under supply.",
+          "checks": [
+            {
+              "group": "Trend",
+              "rule": "Trend aligned 1h/4h",
+              "pass": true,
+              "detail": "1h down, 4h down"
+            },
+            {
+              "group": "Trend",
+              "rule": "Below 1h EMA21 and EMA50",
+              "pass": true,
+              "detail": "EMA21 46,740 \u00b7 EMA50 47,110"
+            },
+            {
+              "group": "Level",
+              "rule": "Previous day high tagged",
+              "pass": true,
+              "detail": "PDH 47,336"
+            },
+            {
+              "group": "Level",
+              "rule": "Entry at held supply",
+              "pass": true,
+              "detail": "46,480\u201346,880"
+            },
+            {
+              "group": "Confirmation",
+              "rule": "15m rejection close",
+              "pass": true,
+              "detail": "Closed back under 46,510"
+            },
+            {
+              "group": "Confirmation",
+              "rule": "Delta confirms the rejection",
+              "pass": true,
+              "detail": "delta \u2212$4.2M on rejection candle",
+              "weight": 1
+            },
+            {
+              "group": "Risk",
+              "rule": "Stop beyond the swing",
+              "pass": true,
+              "detail": "510 pts"
+            },
+            {
+              "group": "Risk",
+              "rule": "Reward at least 1.4R",
+              "pass": true,
+              "detail": "2.1R into 45,410"
+            }
+          ]
+        }
+      ]
+    },
+    "ETH": {
+      "price": 2518.6,
+      "change_24h_pct": -0.6,
+      "trend": {
+        "h1": "down",
+        "h4": "down",
+        "ema21_1h": 2546,
+        "ema50_1h": 2590,
+        "ema21_4h": 2688,
+        "ema50_4h": 2810
+      },
+      "day_type": "trend_down",
+      "key_levels": [
+        {
+          "price": 2588,
+          "type": "PDH",
+          "label": "Prev day high"
+        },
+        {
+          "price": 2550,
+          "type": "round",
+          "label": "Round"
+        },
+        {
+          "price": 2548,
+          "type": "swing_high",
+          "label": "Supply"
+        },
+        {
+          "price": 2500,
+          "type": "round",
+          "label": "Round"
+        },
+        {
+          "price": 2466,
+          "type": "PDL",
+          "label": "Prev day low"
+        },
+        {
+          "price": 2440,
+          "type": "fvg",
+          "label": "1h fair value gap"
+        }
+      ],
+      "forming": [
+        {
+          "id": "eth-supply-short",
+          "side": "short",
+          "tier": "A",
+          "strategy": "Supply fade",
+          "status": "WAIT \u2013 needs rejection",
+          "zone": [
+            2510,
+            2550
+          ],
+          "entry": 2524,
+          "stop": 2566,
+          "tp": 2436,
+          "r": 2.1,
+          "stop_pts": 42,
+          "tp_pts": 88,
+          "invalidation": 2588,
+          "why": "Supply is tagged and the trend is down, but the short waits for a 15m rejection close.",
+          "checks": [
+            {
+              "group": "Trend",
+              "rule": "Trend aligned 1h/4h",
+              "pass": true,
+              "detail": "1h down, 4h down"
+            },
+            {
+              "group": "Trend",
+              "rule": "Below 1h EMA21 and EMA50",
+              "pass": true,
+              "detail": "EMA21 2,546 \u00b7 EMA50 2,590"
+            },
+            {
+              "group": "Level",
+              "rule": "At a held supply level",
+              "pass": true,
+              "detail": "Swing high 2,548"
+            },
+            {
+              "group": "Level",
+              "rule": "Inside the supply zone",
+              "pass": true,
+              "detail": "2,510\u20132,550"
+            },
+            {
+              "group": "Risk",
+              "rule": "Stop beyond the swing",
+              "pass": true,
+              "detail": "42 pts"
+            },
+            {
+              "group": "Risk",
+              "rule": "Reward at least 1.4R",
+              "pass": true,
+              "detail": "2.1R"
+            },
+            {
+              "group": "Risk",
+              "rule": "Session window",
+              "pass": true,
+              "detail": "Inside 11:00\u201316:00 ET"
+            },
+            {
+              "group": "Confirmation",
+              "rule": "15m rejection close",
+              "pass": null,
+              "detail": "waiting for 15m rejection close"
+            },
+            {
+              "group": "Confirmation",
+              "rule": "Delta confirms the rejection",
+              "pass": null,
+              "detail": "prints on the rejection candle"
+            },
+            {
+              "group": "Level",
+              "rule": "Clear of an untapped round",
+              "pass": false,
+              "detail": "2,550 sits between entry and the stop"
+            }
+          ]
+        }
+      ]
+    },
+    "SOL": {
+      "price": 138.42,
+      "change_24h_pct": 0.8,
+      "trend": {
+        "h1": "mixed",
+        "h4": "up",
+        "ema21_1h": 137.1,
+        "ema50_1h": 139.4,
+        "ema21_4h": 134.2,
+        "ema50_4h": 129.8
+      },
+      "day_type": "range",
+      "key_levels": [
+        {
+          "price": 145,
+          "type": "swing_high",
+          "label": "Range high"
+        },
+        {
+          "price": 142.8,
+          "type": "PDH",
+          "label": "Prev day high"
+        },
+        {
+          "price": 140,
+          "type": "round",
+          "label": "Round"
+        },
+        {
+          "price": 136.5,
+          "type": "PDL",
+          "label": "Prev day low"
+        },
+        {
+          "price": 135,
+          "type": "round",
+          "label": "Round"
+        },
+        {
+          "price": 132.2,
+          "type": "swing_low",
+          "label": "Swing low"
+        }
+      ],
+      "forming": []
+    }
+  },
+  "calls": [
+    {
+      "id": "sol-pdl-long",
+      "time": "2026-12-06T19:10:00Z",
+      "symbol": "SOL",
+      "side": "long",
+      "tier": "B",
+      "strategy": "PDL sweep",
+      "status": "WATCH",
+      "zone": [
+        135.8,
+        137.2
+      ],
+      "entry": 136.5,
+      "stop": 134.2,
+      "tp": 142.8,
+      "r": 2.7,
+      "stop_pts": 2.3,
+      "tp_pts": 6.3,
+      "invalidation": 132.2,
+      "why": "Watching a long at the previous day low. Trend is not aligned yet and there has been no sweep.",
+      "checks": [
+        {
+          "group": "Trend",
+          "rule": "Trend aligned 1h/4h",
+          "pass": false,
+          "detail": "1h mixed, 4h up"
+        },
+        {
+          "group": "Trend",
+          "rule": "Above 1h EMA21",
+          "pass": true,
+          "detail": "EMA21 137.10"
+        },
+        {
+          "group": "Level",
+          "rule": "At previous day low",
+          "pass": false,
+          "detail": "PDL 136.50 is still 1.9 pts below"
+        },
+        {
+          "group": "Level",
+          "rule": "Sweep of the low",
+          "pass": null,
+          "detail": "no sweep yet"
+        },
+        {
+          "group": "Confirmation",
+          "rule": "15m reclaim close",
+          "pass": false,
+          "detail": "still under the open"
+        },
+        {
+          "group": "Confirmation",
+          "rule": "Delta flip",
+          "pass": false,
+          "detail": "selling delta still leads"
+        },
+        {
+          "group": "Risk",
+          "rule": "Stop beyond the sweep",
+          "pass": false,
+          "detail": "sweep not in"
+        },
+        {
+          "group": "Risk",
+          "rule": "Reward at least 1.4R",
+          "pass": true,
+          "detail": "2.7R if filled at 136.50"
+        },
+        {
+          "group": "Risk",
+          "rule": "Session window",
+          "pass": true,
+          "detail": "Inside 11:00\u201316:00 ET"
+        },
+        {
+          "group": "Level",
+          "rule": "Round number nearby",
+          "pass": true,
+          "detail": "135"
+        }
+      ]
+    },
+    {
+      "id": "call-btc-4610",
+      "time": "2026-12-06T19:05:00Z",
+      "symbol": "BTC",
+      "side": "short",
+      "tier": "A",
+      "strategy": "Failed high",
+      "status": "CONFIRMED",
+      "entry": 46240,
+      "stop": 46690,
+      "tp": 45295,
+      "r": 2.1,
+      "stop_pts": 450,
+      "tp_pts": 945,
+      "invalidation": 47000,
+      "why": "Short the failed push into 46,500 supply while 1h and 4h are still down.",
+      "hist": {
+        "trades": 48,
+        "win_rate": 62.5,
+        "avg_r": 1.42
+      },
+      "size_hl": "0.18 BTC",
+      "size_propr": "0.35% \u00b7 $88"
+    },
+    {
+      "id": "call-eth-2548",
+      "time": "2026-12-05T20:15:00Z",
+      "symbol": "ETH",
+      "side": "short",
+      "tier": "A",
+      "strategy": "EMA reject",
+      "status": "CONFIRMED",
+      "entry": 2548,
+      "stop": 2592,
+      "tp": 2456,
+      "r": 2.1,
+      "stop_pts": 44,
+      "tp_pts": 92,
+      "invalidation": 2620,
+      "why": "Short the retest of 1h EMA21. Stop sits above the swing that started the leg.",
+      "hist": {
+        "trades": 48,
+        "win_rate": 62.5,
+        "avg_r": 1.42
+      },
+      "size_hl": "2.4 ETH",
+      "size_propr": "0.25% \u00b7 $62"
+    }
+  ],
+  "graded": [
+    {
+      "id": "g-sol-open",
+      "symbol": "SOL",
+      "side": "short",
+      "tier": "B",
+      "result": "open",
+      "r": 0.4,
+      "time": "2026-12-06T17:30:00Z"
+    },
+    {
+      "id": "g-btc-win",
+      "symbol": "BTC",
+      "side": "short",
+      "tier": "A",
+      "result": "win",
+      "r": 1.6,
+      "time": "2026-12-05T19:40:00Z"
+    },
+    {
+      "id": "g-eth-win",
+      "symbol": "ETH",
+      "side": "short",
+      "tier": "A",
+      "result": "win",
+      "r": 2.1,
+      "time": "2026-12-04T16:10:00Z"
+    },
+    {
+      "id": "g-sol-loss",
+      "symbol": "SOL",
+      "side": "long",
+      "tier": "B",
+      "result": "loss",
+      "r": -1,
+      "time": "2026-12-04T15:05:00Z"
+    },
+    {
+      "id": "g-btc-miss",
+      "symbol": "BTC",
+      "side": "short",
+      "tier": "A",
+      "result": "no_fill",
+      "r": 0,
+      "time": "2026-12-03T18:22:00Z"
+    },
+    {
+      "id": "g-eth-loss",
+      "symbol": "ETH",
+      "side": "long",
+      "tier": "C",
+      "result": "loss",
+      "r": -1,
+      "time": "2026-12-02T14:48:00Z"
+    },
+    {
+      "id": "g-btc-win2",
+      "symbol": "BTC",
+      "side": "short",
+      "tier": "A",
+      "result": "win",
+      "r": 1.9,
+      "time": "2026-12-01T20:12:00Z"
+    }
+  ],
+  "tier_stats": {
+    "A": {
+      "trades": 48,
+      "win_rate": 62.5,
+      "avg_r": 1.42
+    },
+    "B": {
+      "trades": 27,
+      "win_rate": 44.4,
+      "avg_r": 0.38
+    },
+    "C": {
+      "trades": 11,
+      "win_rate": 27.3,
+      "avg_r": -0.22
+    }
+  }
+}

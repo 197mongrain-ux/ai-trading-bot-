@@ -70,6 +70,7 @@ a.sc.up{background:linear-gradient(135deg,#03170a,#0b0b0b 70%);border-color:#144
  </section>
  <section id="tools" class="sec"><h3 class="sh">Setup &amp; tools</h3>
  <div class="grp"><h2><span class="f">🎯</span>Setup</h2><div class="tiles">
+  <a class="tile" href="scanner/"><div class="t"><span class="ic">📡</span>Setup scanner<span class="tag l">LIVE</span></div><div class="d">BTC, ETH, SOL setups in real time. Add to the iPhone home screen.</div><div class="n" id="sc"><span class=u>tap to open</span></div></a>
   <a class="tile" href="rules-board/"><div class="t"><span class="ic">🎯</span>Setup rules board<span class="tag l">LIVE</span></div><div class="d">Nov 2 template: BTC, ETH, SOL, SP500 READY / FORMING / WAIT.</div><div class="n" id="rb"></div></a>
   <a class="tile" href="flags/"><div class="t"><span class="ic">📊</span>Flag accuracy</div><div class="d">Every template flag (taken or not) and how it played out: fill rate, win rate, avg R.</div><div class="n"><span class=u>tap to open</span></div></a>
   <a class="tile" href="tv/"><div class="t"><span class="ic">📈</span>MB Template indicator</div><div class="d">TradingView Pine v5 code: copy &amp; paste into the Pine Editor.</div><div class="n"><span class=u>tap to open</span></div></a>
@@ -124,6 +125,11 @@ function card(id,net,fmt,S,extra){const el=$(id),up=net>0.005;el.className="sc "
   if(!d){$("pp").innerHTML="<span class=u>open board for status</span>";return}
   const a=d.account,f=x=>(x<0?"−$":"$")+Math.abs(x).toLocaleString(undefined,{maximumFractionDigits:0});
   $("pp").innerHTML=`<span class="big">${f(a.balance)}</span> · today ${a.today_pnl>0?"+":""}${f(a.today_pnl)}<div class=u>${(d.markets||[]).map(m=>m.name.split(" ")[0]+": "+m.status).join(" · ")} · updated ${d.updated_et} ET</div>`})();
+(async()=>{try{const d=await J("scanner/live.json");const S=d.symbols||{};
+  const forming=["BTC","ETH","SOL"].reduce((n,s)=>n+(((S[s]||{}).forming||[]).length),0);
+  const calls=(d.calls||[]).length;
+  const age=d.updated_at?Math.max(0,Math.round((Date.now()-Date.parse(d.updated_at))/60000)):null;
+  $("sc").innerHTML=`<span class=big>${forming}</span> forming · ${calls} calls<div class=u>${age==null?"live feed":"updated "+age+" min ago"}</div>`}catch(e){}})();
 </script>
 </body>
 </html>

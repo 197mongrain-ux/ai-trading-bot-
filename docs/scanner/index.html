@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07080a">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Scanner">
+<meta name="description" content="Live crypto setup scanner for BTC, ETH, and SOL.">
+<title>Setup Scanner</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="top" id="head">
+    <div class="top-row">
+      <p class="kicker">BTC · ETH · SOL</p>
+      <a class="hub" href="../">Hub</a>
+    </div>
+    <div class="title-row">
+      <h1 id="title">Setup Scanner</h1>
+      <button type="button" class="icon-btn" data-act="refresh" aria-label="Refresh">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.2-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M20 4.5V9h-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <p class="age" id="age">Loading…</p>
+  </header>
+  <div id="banner" class="banner" hidden>SAMPLE DATA</div>
+  <div id="ptr" class="ptr" hidden>Pull to refresh</div>
+  <main class="main" id="main">
+    <div class="stack">
+      <div class="sk"></div>
+      <div class="sk"></div>
+      <div class="sk"></div>
+    </div>
+  </main>
+  <nav class="tabbar" role="tablist" aria-label="Sections">
+    <button type="button" role="tab" class="on" data-act="tab" data-tab="live" aria-selected="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l2-5 4 10 2-5h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Live</span>
+    </button>
+    <button type="button" role="tab" data-act="tab" data-tab="potential" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span class="dot" id="ready-dot" hidden></span>
+      <span>Potential</span>
+    </button>
+    <button type="button" role="tab" data-act="tab" data-tab="calls" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 12.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Calls</span>
+    </button>
+    <button type="button" role="tab" data-act="tab" data-tab="record" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16.5V20M10 11v9M15 13.5V20M20 7v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Record</span>
+    </button>
+  </nav>
+</div>
+<noscript><p class="noscript">Setup Scanner needs JavaScript to load the feed.</p></noscript>
+<script src="app.js" defer></script>
+</body>
+</html>
