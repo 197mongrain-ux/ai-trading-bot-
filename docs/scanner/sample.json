@@ -120,7 +120,9 @@
               "pass": true,
               "detail": "2.1R into 45,410"
             }
-          ]
+          ],
+          "warning_count": 0,
+          "warnings": []
         }
       ]
     },
@@ -248,7 +250,9 @@
               "pass": false,
               "detail": "2,550 sits between entry and the stop"
             }
-          ]
+          ],
+          "warning_count": 0,
+          "warnings": []
         }
       ]
     },
@@ -381,6 +385,13 @@
           "pass": true,
           "detail": "135"
         }
+      ],
+      "warning_count": 1,
+      "warnings": [
+        {
+          "id": "LONG",
+          "reason": "Long setup: your longs are 0W/5L so far."
+        }
       ]
     },
     {
@@ -405,7 +416,14 @@
         "avg_r": 1.42
       },
       "size_hl": "0.18 BTC",
-      "size_propr": "0.35% \u00b7 $88"
+      "size_propr": "0.35% \u00b7 $88",
+      "warning_count": 1,
+      "warnings": [
+        {
+          "id": "TIGHT STOP",
+          "reason": "Stop is 0.97% of entry (under 1%)."
+        }
+      ]
     },
     {
       "id": "call-eth-2548",
@@ -429,7 +447,9 @@
         "avg_r": 1.42
       },
       "size_hl": "2.4 ETH",
-      "size_propr": "0.25% \u00b7 $62"
+      "size_propr": "0.25% \u00b7 $62",
+      "warning_count": 0,
+      "warnings": []
     }
   ],
   "graded": [
