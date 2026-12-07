@@ -490,3 +490,11 @@ h1 {
   letter-spacing: 0.03em;
   margin-right: 4px;
 }
+
+/* extra coins (top-volume list): two-letter marks and collapsible levels */
+.mark.two { font-size: 11px; letter-spacing: -0.02em; }
+.coin .lv { margin-top: 8px; }
+.coin .lv > summary { cursor: pointer; color: var(--muted); font-size: 12px; font-weight: 650; list-style: none; padding: 4px 0; }
+.coin .lv > summary::-webkit-details-marker { display: none; }
+.coin .lv > summary::before { content: "› "; }
+.coin .lv[open] > summary::before { content: "⌄ "; }
