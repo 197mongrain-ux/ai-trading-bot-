@@ -2,6 +2,7 @@ const DATA_URL = "./live.json";
 const SAMPLE_URL = "./sample.json";
 const POLL_MS = 60000;
 const STALE_MS = 10 * 60 * 1000;
+// Pinned coins are always listed first; every other symbol in live.json follows in feed order (scanner sorts by 24h volume).
 const COINS = ["BTC", "ETH", "SOL"];
 
 const state = {
@@ -64,10 +65,18 @@ function fmtPx(value) {
   if (!isNum(value)) return "–";
   const n = Number(value);
   const abs = Math.abs(n);
-  let digits = 2;
-  if (abs >= 1000) digits = Math.abs(n - Math.round(n)) < 1e-6 ? 0 : 1;
-  else if (abs < 1) digits = 4;
-  return n.toLocaleString("en-US", {minimumFractionDigits: digits, maximumFractionDigits: digits});
+  let lo = 2;
+  let hi = 2;
+  if (abs >= 1000) { lo = hi = Math.abs(n - Math.round(n)) < 1e-6 ? 0 : 1; }
+  else if (abs >= 100) { lo = hi = 2; }
+  else if (abs >= 10) { lo = 2; hi = 3; }
+  else if (abs >= 1) { lo = 2; hi = 4; }
+  else if (abs > 0) {
+    // sub-$1 coins (XRP, STRK, kPEPE...): keep about 5 significant figures so entry/stop/TP stay distinct
+    lo = 4;
+    hi = Math.min(6, Math.max(4, 4 - Math.floor(Math.log10(abs))));
+  }
+  return n.toLocaleString("en-US", {minimumFractionDigits: lo, maximumFractionDigits: hi});
 }
 
 function fmtPts(value) {
@@ -214,8 +223,25 @@ function tierRank(tier) {
 }
 
 function symRank(symbol) {
-  const i = COINS.indexOf(String(symbol || "").toUpperCase());
-  return i === -1 ? 9 : i;
+  const u = String(symbol || "");
+  const i = COINS.indexOf(u.toUpperCase());
+  if (i !== -1) return i;
+  const keys = state.data && state.data.symbols && typeof state.data.symbols === "object" ? Object.keys(state.data.symbols) : [];
+  const j = keys.indexOf(u);
+  return COINS.length + (j === -1 ? keys.length : j);
+}
+
+function watchedNames() {
+  const symbols = state.data && state.data.symbols && typeof state.data.symbols === "object" ? Object.keys(state.data.symbols) : [];
+  const names = COINS.slice();
+  symbols.forEach((n) => { if (!names.includes(n)) names.push(n); });
+  return names;
+}
+
+function watchedLabel(sep) {
+  const names = watchedNames();
+  if (names.length <= 3) return names.join(sep);
+  return COINS.join(sep) + " +" + (names.length - COINS.length);
 }
 
 function isNonFinalStatus(status) {
@@ -260,7 +286,14 @@ function coinLetter(symbol) {
   if (s === "BTC") return "B";
   if (s === "ETH") return "E";
   if (s === "SOL") return "S";
-  return s.slice(0, 1) || "?";
+  const raw = String(symbol || "?");
+  const base = /^k[A-Z]/.test(raw) ? raw.slice(1) : raw;
+  return base.toUpperCase().slice(0, 2) || "?";
+}
+
+function markHtml(symbol) {
+  const t = coinLetter(symbol);
+  return '<span class="mark' + (t.length > 1 ? " two" : "") + '">' + esc(t) + "</span>";
 }
 
 function labelOf(level) {
@@ -462,7 +495,7 @@ function signalFace(item, mode) {
   const time = item.time ? '<div class="when-line">' + esc(fmtTime(item.time)) + "</div>" : "";
   return '<div class="sig-top">'
     + '<span class="side ' + side + '">' + esc(side === "na" ? (item.side || "–") : side) + "</span>"
-    + '<span class="mark">' + esc(coinLetter(item.symbol)) + "</span>"
+    + markHtml(item.symbol)
     + '<span class="sym">' + esc(item.symbol || "–") + "</span>"
     + '<span class="tier ' + tier + '">' + tier + "</span>"
     + '<span class="badge ' + view.kind + '">' + esc(view.short) + "</span>"
@@ -511,7 +544,7 @@ function callBody(item) {
     + "</div>";
 }
 
-function coinCard(name, block) {
+function coinCard(name, block, compact) {
   const price = block.price;
   const trend = block.trend && typeof block.trend === "object" ? block.trend : {};
   const parts = splitLevels(block.key_levels, price);
@@ -527,7 +560,7 @@ function coinCard(name, block) {
     + "</div>" + (ladderSvg(price, parts.above, parts.below) || "<span></span>")
     + "</div>";
   return '<article class="card coin">'
-    + '<div class="coin-top"><span class="mark">' + esc(coinLetter(name)) + "</span>"
+    + '<div class="coin-top">' + markHtml(name)
     + '<div class="symblock"><div class="sym">' + esc(name) + '</div><div class="chg ' + chgClass + '">' + esc(chg) + "</div></div>"
     + '<div class="px">' + esc(fmtPx(price)) + "</div></div>"
     + '<div class="pills">'
@@ -535,28 +568,36 @@ function coinCard(name, block) {
     + pill(h4 === "up" || h4 === "down" || h4 === "mixed" ? h4 : "", "4h " + trendWord(trend.h4))
     + day
     + "</div>"
-    + (parts.above.length || parts.below.length ? levels : '<p class="none">No key levels yet.</p>')
+    + (parts.above.length || parts.below.length
+      ? (compact ? '<details class="lv"><summary>Key levels</summary>' + levels + "</details>" : levels)
+      : '<p class="none">No key levels yet.</p>')
     + "</article>";
 }
 
 function liveHtml() {
-  const coins = coinBlocks(state.data).map((item) => coinCard(item.name, item.block)).join("");
+  const all = coinBlocks(state.data);
+  const pinned = all.filter((item) => COINS.includes(item.name)).map((item) => coinCard(item.name, item.block, false)).join("");
+  const others = all.filter((item) => !COINS.includes(item.name));
+  const more = others.length
+    ? '<h2 class="sec">More coins · top by volume</h2>' + others.map((item) => coinCard(item.name, item.block, true)).join("")
+    : "";
+  const coins = pinned + more;
   const forming = candidatesOf(state.data).filter((item) => item._src === "forming");
   const list = forming.length
     ? forming.map((item) => signalCard(item, "toggle")).join("")
-    : emptyHtml("No setups right now. The scanner is watching BTC, ETH, SOL.");
+    : emptyHtml("No setups right now. The scanner is watching " + watchedLabel(", ") + ".");
   return '<div class="stack">' + coins + '<h2 class="sec">Forming</h2>' + list + "</div>";
 }
 
 function potentialHtml() {
   const list = candidatesOf(state.data);
-  if (!list.length) return emptyHtml("No setups right now. The scanner is watching BTC, ETH, SOL.");
+  if (!list.length) return emptyHtml("No setups right now. The scanner is watching " + watchedLabel(", ") + ".");
   return '<div class="stack">' + list.map((item) => signalCard(item, "link")).join("") + "</div>";
 }
 
 function callsHtml() {
   const list = confirmedOf(state.data);
-  if (!list.length) return emptyHtml("No confirmed calls right now. The scanner is watching BTC, ETH, SOL.");
+  if (!list.length) return emptyHtml("No confirmed calls right now. The scanner is watching " + watchedLabel(", ") + ".");
   return '<div class="stack">' + list.map((item) => signalCard(item, "call")).join("") + "</div>";
 }
 
@@ -586,7 +627,7 @@ function recordHtml() {
     const tier = esc(String(item.tier || "–").toUpperCase());
     return '<div class="row"><div class="row-top">'
       + '<span class="res ' + res.kind + '">' + esc(res.label) + "</span>"
-      + '<span class="mark">' + esc(coinLetter(item.symbol)) + "</span>"
+      + markHtml(item.symbol)
       + '<span class="sym">' + esc(item.symbol || "–") + "</span>"
       + '<span class="side-txt ' + side + '">' + esc(side === "na" ? (item.side || "–") : side) + "</span>"
       + '<span class="tier ' + tier + '">' + tier + "</span>"
@@ -620,7 +661,7 @@ function detailHtml() {
   return '<div class="stack detail">'
     + '<article class="card summary bias-' + side + '"><div class="sig-top">'
     + '<span class="side ' + side + '">' + esc(side === "na" ? (item.side || "–") : side) + "</span>"
-    + '<span class="mark">' + esc(coinLetter(item.symbol)) + "</span>"
+    + markHtml(item.symbol)
     + '<span class="sym">' + esc(item.symbol || "–") + "</span>"
     + '<span class="tier ' + tier + '">' + tier + "</span>"
     + '<span class="badge ' + view.kind + '">' + esc(view.short) + "</span>"
@@ -675,7 +716,7 @@ function headerHtml() {
     record: "Track record",
   };
   const title = onDetail ? (detail ? String(detail.symbol || "Setup") : "Setup") : (titles[state.tab] || "Setup Scanner");
-  const kicker = state.tab === "live" ? "Live · BTC ETH SOL" : "BTC · ETH · SOL";
+  const kicker = state.tab === "live" ? "Live · " + watchedLabel(" ") : watchedLabel(" · ");
   const left = onDetail
     ? '<button type="button" class="back" data-act="back">‹ Back</button>'
     : '<p class="kicker">' + kicker + "</p>";
