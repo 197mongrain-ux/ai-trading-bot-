@@ -1,8 +1,8 @@
 {
  "source": "propr",
  "label": "PROPR evaluation (simulated)",
- "generated_ms": 1796625168167,
- "generated_et": "2026-12-07 01:32:48",
+ "generated_ms": 1796746069078,
+ "generated_et": "2026-12-08 11:07:49",
  "challenge": {
   "name": "Bronze 2-Step Classic",
   "phase_order": 2,
@@ -10,40 +10,40 @@
   "status": "active",
   "started_et": "2026-10-26 15:57",
   "initial": 25000.0,
-  "balance": 25464.46,
-  "equity": 25464.46,
+  "balance": 25844.76,
+  "equity": 25844.76,
   "margin_locked": 0.0,
-  "available_balance": 25464.46,
+  "available_balance": 25844.76,
   "hwm": 26297.28,
   "dd_pct": 8.0,
   "dd_floor": 24297.28,
-  "dd_distance": 1167.18,
+  "dd_distance": 1547.48,
   "dl_pct": 5.0,
-  "sod_balance": 25667.22,
-  "daily_limit": 1283.36,
-  "daily_floor": 24383.86,
-  "daily_distance": 1080.6,
-  "today_pnl": -202.76,
-  "next_reset_et": "Dec 07 07:00 PM",
+  "sod_balance": 25465.42,
+  "daily_limit": 1273.27,
+  "daily_floor": 24192.15,
+  "daily_distance": 1652.61,
+  "today_pnl": 379.34,
+  "next_reset_et": "Dec 08 07:00 PM",
   "target_pct": 10.0,
   "target_equity": 27500.0,
   "target_usd": 2500.0,
-  "progress_usd": 464.46,
-  "binding_name": "daily loss",
-  "binding_floor": 24383.86,
-  "binding_distance": 1080.6
+  "progress_usd": 844.76,
+  "binding_name": "max drawdown",
+  "binding_floor": 24297.28,
+  "binding_distance": 1547.48
  },
  "kpis": {
-  "today": -202.58,
-  "week": -202.58,
-  "mtd": -526.48,
-  "all_time": 1709.08,
-  "win_rate": 58.3,
-  "wins": 14,
+  "today": 380.3,
+  "week": 177.72,
+  "mtd": -146.18,
+  "all_time": 2089.38,
+  "win_rate": 60.0,
+  "wins": 15,
   "losses": 10,
-  "closed": 24,
+  "closed": 25,
   "open_upnl": 0.0,
-  "today_key": "2026-12-07",
+  "today_key": "2026-12-08",
   "week_start": "2026-12-07"
  },
  "days": {
@@ -262,6 +262,18 @@
    "risk": 197.0,
    "best": -202.58,
    "worst": -202.58
+  },
+  "2026-12-08": {
+   "net": 380.3,
+   "gross": 382.65,
+   "fees": 3.31,
+   "funding": 0.96,
+   "trades": 1,
+   "wins": 1,
+   "losses": 0,
+   "risk": 254.16,
+   "best": 380.3,
+   "worst": 380.3
   }
  },
  "trades": [
@@ -735,11 +747,6 @@
    "tp_path": [
     [
      1793846500413,
-     1793859680912,
-     92.45
-    ],
-    [
-     1793846500413,
      1793859681158,
      91.2
     ],
@@ -747,6 +754,11 @@
      1793846500413,
      1793859680632,
      94.19
+    ],
+    [
+     1793846500413,
+     1793859680912,
+     92.45
     ],
     [
      1793859678569,
@@ -1551,6 +1563,54 @@
    "close_et": "2026-12-07 01:30",
    "result": "LOSS",
    "day": "2026-12-07"
+  },
+  {
+   "stop_path": [
+    [
+     1796719900705,
+     1796745882550,
+     48910.0
+    ]
+   ],
+   "tp_path": [
+    [
+     1796719900705,
+     1796745882550,
+     46200.0
+    ]
+   ],
+   "entry_placed_ms": null,
+   "coin": "BTC",
+   "side": "short",
+   "size": 0.2349,
+   "entry": 47828.0,
+   "stop": 48910.0,
+   "target": 46200.0,
+   "risk": 254.16,
+   "initial_stop": 48910.0,
+   "initial_risk": 254.16,
+   "final_risk": 254.16,
+   "fee_open": 1.6852,
+   "fee_close": 1.6278,
+   "fees": 3.313,
+   "funding": 0.961,
+   "gross": 382.6521,
+   "open_ms": 1796719900705,
+   "open_et": "2026-12-08 03:51",
+   "n_fills": 2,
+   "status": "closed",
+   "id": "BTC-20261208-0351",
+   "note": "BTC short, same plan as the Hyperliquid copy. Position entry 47,828, size 0.2349 BTC, 6x cross.\nWhy: Chris approved both books at 7:41 PM ET Dec 7 and kept the order unchanged overnight for a wick fill with minimum drawdown.\nLevels: stop 48,910 (1,082 points from 47,828), TP 46,200 (1,628 points). Stop-out loss about $254.16, 1% of equity.\nAccount after fill: realized balance $25,462.77, equity $25,457.72, margin used $1,872.47. Trailing floor $24,297.28, daily floor $24,191.23.\nStatus: open. Stop and TP pending. No exit.",
+   "img": "journal/img/BTC-20261208-0351.png",
+   "exit": 46199.0,
+   "net": 380.3001,
+   "exit_type": "TP",
+   "r_mult": 1.5,
+   "r_gross": 1.51,
+   "close_ms": 1796745882595,
+   "close_et": "2026-12-08 11:04",
+   "result": "WIN",
+   "day": "2026-12-08"
   }
  ],
  "positions": [],
