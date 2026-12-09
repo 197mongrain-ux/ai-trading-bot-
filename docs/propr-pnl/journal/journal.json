@@ -801,7 +801,7 @@
   "mfe_r": 0.65,
   "mae_r": 1.13,
   "chart_tf": "15m",
-  "img_v": "89572630",
+  "img_v": "f4f73146",
   "reason": "Stop loss",
   "management": "Entered short at 47,450.0 (Dec 8 7:12 PM). Initial stop 48,430.0, target 46,250.0. Stop hit at 48,432.0 (Dec 9 2:08 AM). Held 6h 56m."
  }
