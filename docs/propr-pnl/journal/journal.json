@@ -276,7 +276,7 @@
   "chart_tf": "15m",
   "img_v": "80e50c31",
   "reason": "Take profit",
-  "management": "Entered short at 96.520 (Nov 4 9:41 PM). Initial stop 98.400, target 91.200. Target moved 91.200 \u2192 94.190 at 9:41 PM. Target moved 94.190 \u2192 92.450 at 9:41 PM. Target moved 92.450 \u2192 91.200 at Nov 5 1:21 AM. Take-profit hit at 91.192 (Nov 5 10:10 AM). Held 12h 28m."
+  "management": "Entered short at 96.520 (Nov 4 9:41 PM). Initial stop 98.400, target 92.450. Target moved 92.450 \u2192 94.190 at 9:41 PM. Target moved 94.190 \u2192 91.200 at 9:41 PM. Take-profit hit at 91.192 (Nov 5 10:10 AM). Held 12h 28m."
  },
  {
   "id": "BTC-20261108-2116",
@@ -457,8 +457,8 @@
   "result": "LOSS",
   "exit_type": "SL",
   "note": "[Tier B \u00b7 Nov 2 template (15m swing low)]\nWhat: Short 0.149 BTC @ 61,225 (10x cross; $184.16 risk, ~0.76% of balance).\nWhy: Nov 2 template short alert (12:01 ET) on a 0.68 fib pullback into the 61,115\u201361,299 zone (15m swing low level, Tier B quality).\nTrigger: Resting limit short at 61,207 placed Nov 22 at 14:20 ET; filled at 18:00 ET at 61,225.\nLevels: Entry 61,225; stop 62,461; TP 58,900 (1.72R net planned).\nFlow read: Reached ~0.72R in favor overnight before buyers pushed back through 62k in the morning.\nExit reason: Stop-loss hit Nov 23 at 08:57 ET at 62,480.0 (\u2212$187.00 gross, \u2212$5.56 fees, +$1.42 funding = \u2212$191.14 net, \u22121.04R net / \u22121.02R gross).",
-  "mfe_r": 0.72,
-  "mae_r": 2.15,
+  "mfe_r": null,
+  "mae_r": null,
   "chart_tf": "15m",
   "img_v": "5a6bd9c4",
   "reason": "Stop loss",
