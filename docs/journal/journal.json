@@ -2003,5 +2003,43 @@
    ]
   ],
   "note": "BTC short, resting 0.786 limit at 47,826. Filled 3:51:40 AM ET Dec 8 as a maker (0.02557 BTC, fee $0.18).\nWhy: Chris approved both books at 7:41 PM ET Dec 7 (\"Both yes\") after a 15m BOS below 47,266. Entry was the 0.786 fib of the 48,038 to 47,048 leg. He kept it unchanged at 12:31 AM ET Dec 8: \"Keep as planned id like a wick fill with minimum drawdown.\"\nFill path: the 3:51 AM ET 1m ran from 47,711 to 47,890 and filled the limit. The 3:52 AM ET 1m wicked to 47,959 (133 points above entry) and closed 47,874. Price then eased back toward entry (about 47,836). Not a rejection wick at the fill; it was a fast push through the level, with positive 5m delta on Swiftedge (https://swiftedge.uk).\nProtection live: stop-market trigger 48,885 (1,059 points), TP limit 46,051 (1,775 points). Isolated 10x. Risk about $27.08.\nStatus: open. No exit."
+ },
+ {
+  "id": "BTC-20261210-1930",
+  "coin": "BTC",
+  "side": "short",
+  "size": 0.03382,
+  "entry": 46935.0,
+  "exit": 46506.0,
+  "stop": 46935.0,
+  "initial_stop": 47645.0,
+  "fees": 1.3652,
+  "net": 13.1419,
+  "r_mult": 0.55,
+  "open_ms": 1796949030237,
+  "close_ms": 1797004439866,
+  "open_et": "2026-12-10 19:30",
+  "close_et": "2026-12-11 10:53",
+  "result": "WIN",
+  "exit_type": "SL",
+  "tp_initial": 46135.0,
+  "tp_final": 46135.0,
+  "mfe_r": 1.81,
+  "mae_r": 0.71,
+  "chart_tf": "15m",
+  "img_v": "61a57ae1",
+  "reason": "Stop loss",
+  "management": "Limit short at 46,935.0 filled Dec 10 7:30 PM. Initial stop 47,645.0, target 46,135.0. Stop moved to breakeven: 47,645.0 \u2192 46,935.0 at Dec 11 9:42 AM. Target moved 46,135.0 \u2192 45,380.0 at 7:30 PM. Closed in 2 pieces (partials). Stop hit at 46,506.0 (Dec 11 10:53 AM). Held 15h 23m.",
+  "stop_path": [
+   [
+    "19:30",
+    47645.0
+   ],
+   [
+    "09:42",
+    46935.0
+   ]
+  ],
+  "note": "No notes recorded"
  }
 ]
