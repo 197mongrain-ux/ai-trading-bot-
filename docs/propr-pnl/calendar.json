@@ -1,8 +1,8 @@
 {
  "source": "propr",
  "label": "PROPR evaluation (simulated)",
- "generated_ms": 1797004614667,
- "generated_et": "2026-12-11 10:56:54",
+ "generated_ms": 1797066894253,
+ "generated_et": "2026-12-12 04:14:54",
  "challenge": {
   "name": "Bronze 2-Step Classic",
   "phase_order": 2,
@@ -10,40 +10,40 @@
   "status": "active",
   "started_et": "2026-10-26 15:57",
   "initial": 25000.0,
-  "balance": 25708.8,
-  "equity": 25708.8,
+  "balance": 25439.25,
+  "equity": 25439.25,
   "margin_locked": 0.0,
-  "available_balance": 25708.8,
+  "available_balance": 25439.25,
   "hwm": 26297.28,
   "dd_pct": 8.0,
   "dd_floor": 24297.28,
-  "dd_distance": 1411.52,
+  "dd_distance": 1141.97,
   "dl_pct": 5.0,
-  "sod_balance": 25580.03,
-  "daily_limit": 1279.0,
-  "daily_floor": 24301.03,
-  "daily_distance": 1407.77,
-  "today_pnl": 128.77,
-  "next_reset_et": "Dec 11 07:00 PM",
+  "sod_balance": 25704.72,
+  "daily_limit": 1285.24,
+  "daily_floor": 24419.48,
+  "daily_distance": 1019.77,
+  "today_pnl": -265.47,
+  "next_reset_et": "Dec 12 07:00 PM",
   "target_pct": 10.0,
   "target_equity": 27500.0,
   "target_usd": 2500.0,
-  "progress_usd": 708.8,
+  "progress_usd": 439.25,
   "binding_name": "daily loss",
-  "binding_floor": 24301.03,
-  "binding_distance": 1407.77
+  "binding_floor": 24419.48,
+  "binding_distance": 1019.77
  },
  "kpis": {
-  "today": 129.79,
-  "week": 41.76,
-  "mtd": -282.14,
-  "all_time": 1953.42,
-  "win_rate": 59.3,
+  "today": -269.55,
+  "week": -227.79,
+  "mtd": -551.68,
+  "all_time": 1683.87,
+  "win_rate": 57.1,
   "wins": 16,
-  "losses": 11,
-  "closed": 27,
+  "losses": 12,
+  "closed": 28,
   "open_upnl": 0.0,
-  "today_key": "2026-12-11",
+  "today_key": "2026-12-12",
   "week_start": "2026-12-07"
  },
  "days": {
@@ -298,6 +298,18 @@
    "risk": 230.01,
    "best": 129.79,
    "worst": 129.79
+  },
+  "2026-12-12": {
+   "net": -269.55,
+   "gross": -258.95,
+   "fees": 12.92,
+   "funding": 2.32,
+   "trades": 1,
+   "wins": 0,
+   "losses": 1,
+   "risk": 257.23,
+   "best": -269.55,
+   "worst": -269.55
   }
  },
  "trades": [
@@ -771,8 +783,8 @@
    "tp_path": [
     [
      1793846500413,
-     1793859680912,
-     92.45
+     1793859681158,
+     91.2
     ],
     [
      1793846500413,
@@ -781,8 +793,8 @@
     ],
     [
      1793846500413,
-     1793859681158,
-     91.2
+     1793859680912,
+     92.45
     ],
     [
      1793859678569,
@@ -1700,13 +1712,13 @@
    "tp_path": [
     [
      1796949021366,
-     1796999843104,
-     46110.0
+     1797004405580,
+     45330.0
     ],
     [
      1796949021366,
-     1797004405580,
-     45330.0
+     1796999843104,
+     46110.0
     ]
    ],
    "entry_placed_ms": null,
@@ -1715,7 +1727,7 @@
    "size": 0.31638,
    "entry": 46943.0,
    "stop": 46943.0,
-   "target": 45330.0,
+   "target": 46110.0,
    "risk": 230.01,
    "initial_stop": 47670.0,
    "initial_risk": 230.01,
@@ -1741,6 +1753,59 @@
    "close_et": "2026-12-11 10:53",
    "result": "WIN",
    "day": "2026-12-11"
+  },
+  {
+   "stop_path": [
+    [
+     1797011131320,
+     1797066776283,
+     47760.0
+    ]
+   ],
+   "tp_path": [
+    [
+     1797011134556,
+     1797066776283,
+     45216.0
+    ],
+    [
+     1797011134556,
+     1797066776283,
+     46064.0
+    ]
+   ],
+   "entry_placed_ms": null,
+   "coin": "BTC",
+   "side": "short",
+   "size": 0.30334,
+   "entry": 46912.0,
+   "stop": 47760.0,
+   "target": 46064.0,
+   "risk": 257.23,
+   "initial_stop": 47760.0,
+   "initial_risk": 257.23,
+   "final_risk": 257.23,
+   "fee_open": 6.4036,
+   "fee_close": 6.5202,
+   "fees": 12.9238,
+   "funding": 2.3244,
+   "gross": -258.9475,
+   "open_ms": 1797011131320,
+   "open_et": "2026-12-11 12:45",
+   "n_fills": 3,
+   "status": "closed",
+   "id": "BTC-20261211-1245",
+   "note": "No notes recorded",
+   "img": "journal/img/BTC-20261211-1245.png",
+   "exit": 47765.65438122239,
+   "net": -269.5469,
+   "exit_type": "SL",
+   "r_mult": -1.05,
+   "r_gross": -1.01,
+   "close_ms": 1797066776364,
+   "close_et": "2026-12-12 04:12",
+   "result": "LOSS",
+   "day": "2026-12-12"
   }
  ],
  "positions": [],
