@@ -276,7 +276,7 @@
   "chart_tf": "15m",
   "img_v": "80e50c31",
   "reason": "Take profit",
-  "management": "Entered short at 96.520 (Nov 4 9:41 PM). Initial stop 98.400, target 92.450. Target moved 92.450 \u2192 94.190 at 9:41 PM. Target moved 94.190 \u2192 91.200 at 9:41 PM. Take-profit hit at 91.192 (Nov 5 10:10 AM). Held 12h 28m."
+  "management": "Entered short at 96.520 (Nov 4 9:41 PM). Initial stop 98.400, target 91.200. Target moved 91.200 \u2192 94.190 at 9:41 PM. Target moved 94.190 \u2192 92.450 at 9:41 PM. Target moved 92.450 \u2192 91.200 at Nov 5 1:21 AM. Take-profit hit at 91.192 (Nov 5 10:10 AM). Held 12h 28m."
  },
  {
   "id": "BTC-20261108-2116",
@@ -489,7 +489,7 @@
   "exit_type": "TP",
   "note": "[Tier B \u00b7 alt scan #1]\nWhat: Short 10.86 ZEC @ 732.79 (2x cross, max leverage on ZEC; ~$165.16 risk, ~0.65% of balance).\nWhy: Top-10 HL alt scan ranked ZEC short B at 4h/daily resistance zone (729.6\u2013736.3), sitting at the 0.786 retracement (728) of the 680 \u2192 903 leg.\nTrigger: Confirmed 15m rejection on the 17:00 ET candle (wicked to 734.73, closed 729.01 < 729.6 at 17:15 ET). Placed limit 731; filled as taker at 17:26 ET at 732.79.\nLevels: Entry 732.79 (limit 731); stop 748 (above 744.85\u2013745 resistance); initial TP 705.5 (1.5R), moved to 701.5 at 17:29 ET (~2.1R).\nFlow read: Swiftedge did not cover ZEC, so read Hyperliquid directly. At 17:35 ET price spiked to 745.0 on ~10x 5m volume (stop-hunt look without breaking 745), then rejected 744.6\u2013745.0 four times while OI rose 286k \u2192 291k ZEC and asks outweighed bids (147 vs 94), confirming sellers defending 745.\nExit reason: Take-profit hit Nov 25 at 08:30 ET on the PCE/GDP release at 701.02 (+$345.01 gross, \u2212$4.62 fees, +$1.07 funding = +$341.46 net, +2.07R net / +2.09R gross).",
   "mfe_r": 2.55,
-  "mae_r": 0.8,
+  "mae_r": 0.73,
   "chart_tf": "15m",
   "img_v": "c37e24de",
   "reason": "Take profit",
@@ -814,7 +814,7 @@
   "exit": 46514.9345723497,
   "stop": 46943.0,
   "initial_stop": 47670.0,
-  "target": 45330.0,
+  "target": 46110.0,
   "risk": 230.01,
   "fees": 6.6631,
   "funding": 1.0183,
@@ -832,8 +832,39 @@
   "mfe_r": 1.78,
   "mae_r": 0.68,
   "chart_tf": "15m",
-  "img_v": "1dd3fd07",
+  "img_v": "4edeedc1",
   "reason": "Stop loss",
-  "management": "Entered short at 46,943.0 (Dec 10 7:30 PM). Initial stop 47,670.0, target 46,110.0. Stop moved to breakeven: 47,670.0 \u2192 46,943.0 at Dec 11 9:43 AM. Target moved 46,110.0 \u2192 45,330.0 at 7:30 PM. Stop hit at 46,514.9 (Dec 11 10:53 AM). Held 15h 23m."
+  "management": "Entered short at 46,943.0 (Dec 10 7:30 PM). Initial stop 47,670.0, target 45,330.0. Stop moved to breakeven: 47,670.0 \u2192 46,943.0 at Dec 11 9:43 AM. Target moved 45,330.0 \u2192 46,110.0 at 7:30 PM. Stop hit at 46,514.9 (Dec 11 10:53 AM). Held 15h 23m."
+ },
+ {
+  "id": "BTC-20261211-1245",
+  "coin": "BTC",
+  "side": "short",
+  "size": 0.30334,
+  "entry": 46912.0,
+  "exit": 47765.65438122239,
+  "stop": 47760.0,
+  "initial_stop": 47760.0,
+  "target": 46064.0,
+  "risk": 257.23,
+  "fees": 12.9238,
+  "funding": 2.3244,
+  "gross": -258.9475,
+  "net": -269.5469,
+  "r_mult": -1.05,
+  "r_gross": -1.01,
+  "open_ms": 1797011131320,
+  "close_ms": 1797066776364,
+  "open_et": "2026-12-11 12:45",
+  "close_et": "2026-12-12 04:12",
+  "result": "LOSS",
+  "exit_type": "SL",
+  "note": "No notes recorded",
+  "mfe_r": 0.61,
+  "mae_r": 1.1,
+  "chart_tf": "15m",
+  "img_v": "1ed56a22",
+  "reason": "Stop loss",
+  "management": "Entered short at 46,912.0 (Dec 11 12:45 PM). Initial stop 47,760.0, target 45,216.0. Target moved 45,216.0 \u2192 46,064.0 at 12:45 PM. Stop hit at 47,765.7 (Dec 12 4:12 AM). Held 15h 27m."
  }
 ]
