@@ -2041,5 +2041,39 @@
    ]
   ],
   "note": "No notes recorded"
+ },
+ {
+  "id": "BTC-20261211-1245",
+  "coin": "BTC",
+  "side": "short",
+  "size": 0.03226,
+  "entry": 46912.0,
+  "exit": 47771.0,
+  "stop": 47750.0,
+  "initial_stop": 47750.0,
+  "fees": 1.3195,
+  "net": -29.0309,
+  "r_mult": -1.07,
+  "open_ms": 1797011118172,
+  "close_ms": 1797066778099,
+  "open_et": "2026-12-11 12:45",
+  "close_et": "2026-12-12 04:12",
+  "result": "LOSS",
+  "exit_type": "SL",
+  "tp_initial": 45236.0,
+  "tp_final": 46074.0,
+  "mfe_r": 0.62,
+  "mae_r": 1.12,
+  "chart_tf": "15m",
+  "img_v": "96bf68c9",
+  "reason": "Stop loss",
+  "management": "Limit short at 46,912.0 filled Dec 11 12:45 PM. Initial stop 47,750.0, target 45,236.0. Target moved 45,236.0 \u2192 46,074.0 at 12:45 PM. Stop hit at 47,771.0 (Dec 12 4:12 AM). Held 15h 27m.",
+  "stop_path": [
+   [
+    "12:45",
+    47750.0
+   ]
+  ],
+  "note": "No notes recorded"
  }
 ]
