@@ -160,6 +160,25 @@ function scoreOf(checks) {
   };
 }
 
+
+function warningList(item) {
+  const list = Array.isArray(item && item.warnings) ? item.warnings.filter((w) => w && typeof w === "object") : [];
+  return list.filter((w) => w.id || w.reason);
+}
+
+function warningsHtml(item, detailed) {
+  const list = warningList(item);
+  const counted = isNum(item && item.warning_count) ? Number(item.warning_count) : list.length;
+  const n = list.length || counted;
+  if (!n) return "";
+  const label = n + " warning" + (n === 1 ? "" : "s");
+  const chips = list.map((w) => '<span class="warn-chip">' + esc(w.id || "WARNING") + "</span>").join("");
+  const reasons = detailed && list.length
+    ? '<ul class="warn-reasons">' + list.map((w) => "<li><strong>" + esc(w.id || "") + "</strong> " + esc(w.reason || "") + "</li>").join("") + "</ul>"
+    : "";
+  return '<div class="warn-row"><span class="warn-count">' + esc(label) + "</span>" + chips + "</div>" + reasons;
+}
+
 function groupChecks(checks) {
   const list = Array.isArray(checks) ? checks.filter((item) => item && typeof item === "object") : [];
   if (!list.length) return [];
@@ -451,6 +470,7 @@ function signalFace(item, mode) {
     + "</div>"
     + (strategy ? '<div class="strat">' + strategy + "</div>" : "")
     + time
+    + warningsHtml(item, false)
     + '<div class="trio">'
     + '<div><span class="k">Entry</span><span class="v">' + esc(fmtPx(item.entry)) + "</span></div>"
     + '<div><span class="k">Stop</span><span class="v">' + esc(fmtPx(item.stop)) + "</span></div>"
@@ -481,7 +501,7 @@ function signalCard(item, mode) {
 function callBody(item) {
   const hist = tierHist(state.data, item.tier, item.hist);
   const cell = (label, value) => '<div><span class="k">' + esc(label) + "</span><b>" + esc(value) + "</b></div>";
-  return '<p class="why">' + esc(item.why || "–") + "</p><div class=\"kv\">"
+  return '<p class="why">' + esc(item.why || "–") + "</p>" + warningsHtml(item, true) + "<div class=\"kv\">"
     + cell("Invalidation", fmtPx(item.invalidation))
     + cell("Win rate", hist ? fmtWin(hist.win_rate) : "–")
     + cell("Avg R", hist ? fmtR(hist.avg_r, true) : "–")
@@ -608,6 +628,7 @@ function detailHtml() {
     + "</div>"
     + (item.strategy ? '<div class="strat">' + esc(item.strategy) + "</div>" : "")
     + note
+    + warningsHtml(item, true)
     + '<div class="meter" aria-hidden="true"><i style="width:' + pct + '%"></i></div>'
     + '<div class="trio">'
     + priceCell("Entry", fmtPx(item.entry))

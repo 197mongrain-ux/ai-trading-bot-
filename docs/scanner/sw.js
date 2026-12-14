@@ -1,7 +1,7 @@
 /* Setup Scanner service worker.
    The shell (HTML, CSS, JS, icons, sample) is cached so the home-screen app opens offline.
    JSON feeds are always network-first. live.json is never preferred from cache while the network answers. */
-const CACHE = "setup-scanner-v1";
+const CACHE = "setup-scanner-v2";
 const SHELL = [
   "index.html",
   "styles.css",
