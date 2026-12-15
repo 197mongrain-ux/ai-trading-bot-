@@ -845,7 +845,7 @@
   "exit": 47765.65438122239,
   "stop": 47760.0,
   "initial_stop": 47760.0,
-  "target": 46064.0,
+  "target": 45216.0,
   "risk": 257.23,
   "fees": 12.9238,
   "funding": 2.3244,
@@ -863,9 +863,9 @@
   "mfe_r": 0.61,
   "mae_r": 1.1,
   "chart_tf": "15m",
-  "img_v": "1c38146f",
+  "img_v": "3dd6ff5e",
   "reason": "Stop loss",
-  "management": "Entered short at 46,912.0 (Dec 11 12:45 PM). Initial stop 47,760.0, target 45,216.0. Target moved 45,216.0 \u2192 46,064.0 at 12:45 PM. Stop hit at 47,765.7 (Dec 12 4:12 AM). Held 15h 27m."
+  "management": "Entered short at 46,912.0 (Dec 11 12:45 PM). Initial stop 47,760.0, target 46,064.0. Target moved 46,064.0 \u2192 45,216.0 at 12:45 PM. Stop hit at 47,765.7 (Dec 12 4:12 AM). Held 15h 27m."
  },
  {
   "id": "BTC-20261214-0617",
@@ -876,7 +876,7 @@
   "exit": 45635.5,
   "stop": 47693.0,
   "initial_stop": 47693.0,
-  "target": 46075.0,
+  "target": 45266.0,
   "risk": 253.61,
   "fees": 8.7596,
   "funding": 1.8616,
@@ -894,8 +894,8 @@
   "mfe_r": 2.3,
   "mae_r": 0.5,
   "chart_tf": "15m",
-  "img_v": "7cfb03db",
+  "img_v": "e8d2b292",
   "reason": "Take profit",
-  "management": "Entered short at 46,884.0 (Dec 14 6:17 AM). Initial stop 47,693.0, target 45,266.0. Target moved 45,266.0 \u2192 46,075.0 at 6:17 AM. Take-profit hit at 45,635.5 (5:47 PM). Held 11h 29m."
+  "management": "Entered short at 46,884.0 (Dec 14 6:17 AM). Initial stop 47,693.0, target 46,075.0. Target moved 46,075.0 \u2192 45,266.0 at 6:17 AM. Take-profit hit at 45,635.5 (5:47 PM). Held 11h 29m."
  }
 ]
