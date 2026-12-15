@@ -44,6 +44,9 @@ function ageInfo(iso, now) {
   let text = mins <= 0 ? "Last update just now" : mins < 120 ? "Last update " + mins + " min ago" : "Last update " + Math.floor(mins / 60) + " h ago";
   return {text, stale: clock - t > STALE_MS, mins};
 }
+// Trend age = closed 1h bars since the 1h Supertrend (10,3) flipped. INFO ONLY: a label, never part of the gate or any rule.
+function tagShort(t) { return t === "mature" ? "mature" : String(t || "").replace(/[()]/g, ""); }
+function trendTxt(s) { return isNum(s.trend_age_h) ? "Trend age " + s.trend_age_h + "h · " + tagShort(s.trend_tag) : ""; }
 function pill(cls, text) { return '<span class="pill ' + cls + '">' + esc(text) + "</span>"; }
 function stCls(d) { return d === "bull" ? "up" : d === "bear" ? "down" : ""; }
 function stWord(d) { return d === "bull" ? "Bullish" : d === "bear" ? "Bearish" : "n/a"; }
@@ -91,10 +94,12 @@ function signalCard(s, opts) {
   const lateNote = !s.skip && s.status === "open" && s.late ? '<div class="note warn">LATE: ' + esc(s.late_reason) + ". Do not chase.</div>" : "";
   const skip = s.skip ? '<div class="note skipbox"><b>SKIP</b> · ' + s.skip_reasons.map(esc).join("<br>") + "</div>" : "";
   const gate = '<div class="gate">1h Supertrend at signal: <b class="' + stCls(s.st_1h_at_signal) + '">' + esc(s.st_1h_at_signal) + "</b> · now: <b class=\"" + stCls(s.st_1h_now) + '">' + esc(s.st_1h_now)
-    + "</b> · 4h (context): <b class=\"" + stCls(s.st_4h_now) + '">' + esc(s.st_4h_now) + "</b> · day type: <b>" + esc(s.day_type_at_signal || "n/a") + "</b></div>";
+    + "</b> · 4h (context): <b class=\"" + stCls(s.st_4h_now) + '">' + esc(s.st_4h_now) + "</b> · day type: <b>" + esc(s.day_type_at_signal || "n/a") + "</b>"
+    + (isNum(s.trend_age_h) ? " · <b>" + esc(trendTxt(s)) + "</b> <span>(info only)</span>" : "") + "</div>";
   const head = '<div class="sig-top"><span class="side short">' + esc(s.side) + '</span><span class="sym">' + esc(s.coin) + " " + esc(s.tf) + "</span>"
     + '<span class="stype">' + esc(s.type) + '</span><span class="badge ' + b.cls + '">' + b.label + "</span></div>"
-    + '<div class="when-line">Signal bar ' + esc(etShort(s.signal_bar_et)) + " · closed " + esc((s.signal_close_et || "").slice(11, 16)) + " · " + (s.age_hours < 48 ? s.age_hours + " h ago" : Math.round(s.age_hours / 24) + " d ago") + "</div>";
+    + '<div class="when-line">Signal bar ' + esc(etShort(s.signal_bar_et)) + " · closed " + esc((s.signal_close_et || "").slice(11, 16)) + " · " + (s.age_hours < 48 ? s.age_hours + " h ago" : Math.round(s.age_hours / 24) + " d ago")
+    + (isNum(s.trend_age_h) ? " · " + esc(trendTxt(s)) : "") + "</div>";
   const mini = '<div class="trio"><div><div class="k">Entry</div><span class="v">' + fmtPx(s.entry) + '</span></div><div><div class="k">Stop</div><span class="v">' + fmtPx(s.stop)
     + '</span></div><div><div class="k">Odds</div><span class="v">' + (s.odds ? esc(s.odds.tp1_before_stop_pct) + "%" : "–") + "</span></div></div>";
   if (o.compact) {
@@ -111,6 +116,8 @@ function coinCard(name, blk, sigs) {
   const chgCls = !isNum(blk.change_24h_pct) ? "" : blk.change_24h_pct > 0 ? "up" : blk.change_24h_pct < 0 ? "down" : "";
   const dayCls = day.type === "L2H" ? "down" : day.type === "H2L" ? "up" : "";
   const allowed = blk.short_allowed;
+  const ta = blk.trend_age || null;
+  const taTxt = ta ? "1h " + (ta.dir === "bull" ? "bullish" : "bearish") + " for " + ta.age_h + "h · " + tagShort(ta.tag) : "";
   const status = allowed
     ? '<div class="shortbar ok">SHORTS ALLOWED · 1h Supertrend bearish, day type ' + esc(day.type) + "</div>"
     : '<div class="shortbar no">SHORTS BLOCKED · ' + (blk.short_notes && blk.short_notes.length ? blk.short_notes.map(esc).join(" · ") : "day type unknown") + "</div>";
@@ -128,8 +135,9 @@ function coinCard(name, blk, sigs) {
   else sigHtml = '<p class="none">No Retest WS signals in the detector window.</p>';
   return '<section class="coinblock"><article class="card coin"><div class="coin-top"><span class="mark">' + esc(name[0]) + '</span><div class="symblock"><div class="sym">' + esc(name)
     + '</div><div class="chg ' + chgCls + '">' + fmtPct(blk.change_24h_pct) + ' 24h</div></div><div class="px">' + fmtPx(blk.price) + "</div></div>"
-    + '<div class="pills">' + pill(stCls(h1.dir), "1h ST " + (h1.dir || "n/a") + " (gate)") + pill(stCls(h4.dir), "4h ST " + (h4.dir || "n/a") + " (context)") + pill(dayCls, "Day " + (day.type || "n/a")) + "</div>"
-    + stRow("1h Supertrend (10,3) · the gate", h1, "") + stRow("4h Supertrend · context only", h4, "") + dayTxt + status + rule + "</article>" + sigHtml + "</section>";
+    + '<div class="pills">' + pill(stCls(h1.dir), "1h ST " + (h1.dir || "n/a") + " (gate)") + pill(stCls(h4.dir), "4h ST " + (h4.dir || "n/a") + " (context)") + pill(dayCls, "Day " + (day.type || "n/a"))
+    + (ta ? pill("mixed", "Trend age " + ta.age_h + "h · " + tagShort(ta.tag)) : "") + "</div>"
+    + stRow("1h Supertrend (10,3) · the gate", h1, taTxt ? taTxt + " (info only)" : "") + stRow("4h Supertrend · context only", h4, "") + dayTxt + status + rule + "</article>" + sigHtml + "</section>";
 }
 
 function liveHtml() {
