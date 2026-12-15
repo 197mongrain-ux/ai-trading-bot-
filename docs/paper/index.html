@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Paper $25k signal trades · Trade Hub</title>
+<style>
+:root{--bg:#000;--bg2:#0b0b0b;--panel:#0e0e0e;--border:#1a1a1a;--border2:#262626;--text:#e8e8e8;--muted:#8b8b8b;--dim:#5c5c5c;
+--green:#00c805;--red:#ff4d4f;--amber:#e6c07b;--accent:#6ea8fe;
+--mono:"SF Mono","JetBrains Mono","IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--sans:"Inter","IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:13px}
+.r,dd,.val,.pnl{font-variant-numeric:tabular-nums}
+.pos{color:var(--green)}.neg{color:var(--red)}.dim{color:var(--dim)}.muted{color:var(--muted)}
+.topbar{display:flex;align-items:center;gap:.8rem;padding:.7rem 1.1rem;border-bottom:1px solid var(--border);background:var(--bg2);position:sticky;top:0;z-index:20;flex-wrap:wrap}
+.mark{color:var(--green);font-size:1.2rem}.brand-title{font-weight:650;font-size:14px}.brand-sub{color:var(--muted);font-size:10px;font-family:var(--mono)}
+.badge{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;padding:.2rem .5rem;border-radius:3px;border:1px solid #7a5a1a;color:var(--amber);background:#140e06}
+.spacer{flex:1}.meta{color:var(--muted);font-size:11px;font-family:var(--mono)}
+a.hub{color:var(--text);text-decoration:none;font-size:12px;padding:.3rem .7rem;border:1px solid var(--border2);border-radius:999px}
+.wrap{max-width:1280px;margin:0 auto;padding:1rem 1.1rem 2.5rem;display:flex;flex-direction:column;gap:1rem}
+.lead{color:var(--muted);font-size:12.5px;line-height:1.5;margin:0}
+.books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+@media(max-width:820px){.books{grid-template-columns:1fr}}
+.kpi{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:.8rem .9rem}
+.kpi .lbl{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.25rem}
+.tagc{font-family:var(--mono);font-size:9px;border:1px solid var(--border2);border-radius:3px;padding:0 .3rem;margin-left:.3rem}
+.kpi .val{font-family:var(--mono);font-size:1.45rem;font-weight:700}
+.kpi .pnl{font-family:var(--mono);font-size:13px;margin-top:.1rem}
+.sub{color:var(--dim);font-size:10.5px;margin-top:.2rem;font-family:var(--mono)}
+dl{display:grid;grid-template-columns:1fr;gap:.3rem;margin:.7rem 0 0;padding-top:.6rem;border-top:1px solid var(--border)}
+dl div{display:flex;justify-content:space-between;gap:.4rem}dt{color:var(--muted);font-size:11px}dd{margin:0;font-family:var(--mono);font-size:12px}
+.note{border:1px solid #7a5a1a;background:#140e06;color:var(--amber);border-radius:8px;padding:.7rem .9rem;font-size:12.5px;line-height:1.5}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.card-h{display:flex;align-items:center;gap:.6rem;padding:.65rem .9rem;border-bottom:1px solid var(--border);background:#0a0a0a;flex-wrap:wrap}
+.card-h h2{margin:0;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.card-b{padding:.85rem .9rem}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:1560px;font-size:12px}
+td:nth-child(4){min-width:170px}td:nth-child(7){min-width:160px}td:nth-child(8){min-width:110px}
+th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.05em;text-align:left;font-weight:600;padding:.45rem .5rem;border-bottom:1px solid var(--border2);white-space:nowrap}
+td{padding:.5rem .5rem;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.4}
+td.r,th.r{text-align:right;font-family:var(--mono)}.nw{white-space:nowrap}
+.charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+@media(max-width:900px){.charts{grid-template-columns:1fr}}
+.cards{display:none;flex-direction:column;gap:.6rem}
+.tc{border:1px solid var(--border2);border-radius:8px;padding:.7rem .8rem;background:#0a0a0a}
+.th{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.pill{margin-left:auto;font-family:var(--mono);font-size:9.5px;padding:.1rem .4rem;border-radius:3px;border:1px solid var(--border2);color:var(--muted)}
+.pill.o{color:var(--accent);border-color:#2a4a7a}
+td .pill{margin:0 .25rem 0 0;display:inline-block}
+.lv{display:flex;flex-wrap:wrap;gap:.25rem .9rem;margin:.45rem 0;font-size:12px;color:var(--muted)}.lv b{color:var(--text);font-family:var(--mono);font-weight:600}
+.bl{display:flex;justify-content:space-between;gap:.5rem;margin-top:.4rem;font-family:var(--mono);font-size:12px}.bk{font-family:var(--sans);color:var(--muted)}
+.bs{color:var(--dim);font-size:11px;line-height:1.4}
+.foot{color:var(--dim);font-size:11px;line-height:1.5}
+@media(max-width:760px){.tw{display:none}.cards{display:flex}.wrap{padding:.8rem .7rem 2rem}}
+</style>
+</head>
+<body>
+<div class="topbar"><span class="mark">◆</span><div><div class="brand-title">Paper $25k signal trades</div><div class="brand-sub">plan · plan + trail · market-state · started 2026-12-13 15:42 ET</div></div>
+<span class="badge">PAPER ONLY</span><span class="spacer"></span><span class="meta">tracker last run 2026-12-15 00:46 ET</span><a class="hub" href="../">◆ Trade Hub</a></div>
+<div class="wrap">
+ <p class="lead">Every signal trade logged by the paper $25k tracker since it started on 2026-12-13 15:42 ET. 4 signals so far. Equity is realized only: it includes TP1 profit already taken and entry fees on open trades, but not open profit or loss on what is still running. Times are ET.</p>
+ <div class="books">
+<div class="kpi">
+  <div class="lbl">Plan</div>
+  <div class="val">$25,578.77</div>
+  <div class="pnl pos">+$578.77 (+2.32%)</div>
+  <div class="sub">start $25,000.00</div>
+  <dl>
+   <div><dt>Trades</dt><dd>4</dd></div>
+   <div><dt>Closed / open</dt><dd>1 / 3</dd></div>
+   <div><dt>W / L / BE</dt><dd>1 / 0 / 0</dd></div>
+   <div><dt>Win rate (closed)</dt><dd>100% (1 of 1)</dd></div>
+   <div><dt>Closed net R</dt><dd class="pos">+1.40R</dd></div>
+   <div><dt>Net R incl. open</dt><dd class="pos">+2.30R</dd></div>
+   <div><dt>Fees paid</dt><dd>$50.33</dd></div>
+  </dl>
+ </div>
+<div class="kpi">
+  <div class="lbl">Plan + trail</div>
+  <div class="val">$25,452.56</div>
+  <div class="pnl pos">+$452.56 (+1.81%)</div>
+  <div class="sub">start $25,000.00</div>
+  <dl>
+   <div><dt>Trades</dt><dd>4</dd></div>
+   <div><dt>Closed / open</dt><dd>1 / 3</dd></div>
+   <div><dt>W / L / BE</dt><dd>1 / 0 / 0</dd></div>
+   <div><dt>Win rate (closed)</dt><dd>100% (1 of 1)</dd></div>
+   <div><dt>Closed net R</dt><dd class="pos">+0.90R</dd></div>
+   <div><dt>Net R incl. open</dt><dd class="pos">+1.80R</dd></div>
+   <div><dt>Fees paid</dt><dd>$50.29</dd></div>
+  </dl>
+ </div>
+<div class="kpi">
+  <div class="lbl">Market-state <span class="tagc">comparison</span></div>
+  <div class="val">$25,578.77</div>
+  <div class="pnl pos">+$578.77 (+2.32%)</div>
+  <div class="sub">start $25,000.00</div><div class="sub">added 2026-12-13 16:31 ET</div>
+  <dl>
+   <div><dt>Trades</dt><dd>4</dd></div>
+   <div><dt>Closed / open</dt><dd>1 / 3</dd></div>
+   <div><dt>W / L / BE</dt><dd>1 / 0 / 0</dd></div>
+   <div><dt>Win rate (closed)</dt><dd>100% (1 of 1)</dd></div>
+   <div><dt>Closed net R</dt><dd class="pos">+1.40R</dd></div>
+   <div><dt>Net R incl. open</dt><dd class="pos">+2.30R</dd></div>
+   <div><dt>Fees paid</dt><dd>$50.33</dd></div>
+  </dl>
+ </div>
+ </div>
+ <div class="note"><b>No verdict yet.</b> The rule set in advance is that no verdict is drawn before 30 trades. The most closed trades in any book is 1, so these results are a record, not proof of an edge.</div>
+
+ <div class="card"><div class="card-h"><h2>All logged signal trades</h2><span class="spacer"></span><span class="meta">plan book figures · plan + trail where it differs</span></div>
+  <div class="card-b">
+   <div class="tw"><table>
+    <thead><tr><th>#</th><th>Opened</th><th>Trade</th><th>Status</th><th class="r">Net P&amp;L</th><th class="r">R</th><th>Plan + trail</th><th>Exit reason</th><th>Setup</th><th class="r">Entry</th><th class="r">Stop</th><th class="r">Stop distance</th><th class="r">TP1 (1R)</th><th class="r">Runner target</th><th>Day type</th><th>Session</th></tr></thead>
+    <tbody>
+<tr>
+ <td class="dim">1</td><td class="nw">Sun Dec 13, 10:15 PM ET</td><td class="nw"><b>ETH 15m short</b></td>
+ <td>Closed: TP1 hit, runner hit the 2R target</td>
+ <td class="r nw"><span class="pos">+$349.78</span></td><td class="r pos">+1.40R</td>
+ <td>Closed: TP1 hit, +1.5R reached, runner stopped at +1.0R<br>+$224.70, +0.90R</td><td class="nw">Runner target (2R) · Dec 14 12:00 PM ET</td><td>Swing</td>
+ <td class="r">1,477.29</td><td class="r">1,496.14</td><td class="r nw">18.9 pts (1.28%)</td>
+ <td class="r">1,458.44</td><td class="r nw">1,439.58 (2R)</td>
+ <td>range</td><td>Asia</td></tr>
+<tr>
+ <td class="dim">2</td><td class="nw">Mon Dec 14, 12:00 PM ET</td><td class="nw"><b>ETH 1h short</b></td>
+ <td><span class="pill o">OPEN</span> TP1 hit, runner open with stop at entry</td>
+ <td class="r nw"><span class="pos">+$119.51</span> <span class="dim">(open)</span></td><td class="r pos">+0.47R</td>
+ <td>TP1 hit, +1.5R reached, runner open with stop at +1.0R (1,399.04)<br>+$118.92 (open), +0.47R</td><td class="nw">Still open</td><td>FVG+Fib</td>
+ <td class="r">1,447.91</td><td class="r">1,496.78</td><td class="r nw">48.9 pts (3.38%)</td>
+ <td class="r">1,399.04</td><td class="r nw">1,301.29 (3R)</td>
+ <td>H2L</td><td>NY PM</td></tr>
+<tr>
+ <td class="dim">3</td><td class="nw">Mon Dec 14, 7:30 PM ET</td><td class="nw"><b>BTC 15m short</b></td>
+ <td><span class="pill o">OPEN</span> TP1 hit, runner open with stop at entry</td>
+ <td class="r nw"><span class="pos">+$115.75</span> <span class="dim">(open)</span></td><td class="r pos">+0.45R</td>
+ <td>+$115.18 (open), +0.45R</td><td class="nw">Still open</td><td>FVG</td>
+ <td class="r">45,674.90</td><td class="r">46,645.90</td><td class="r nw">971.0 pts (2.13%)</td>
+ <td class="r">44,703.90</td><td class="r nw">43,732.90 (2R)</td>
+ <td>H2L</td><td>Asia</td></tr>
+<tr>
+ <td class="dim">4</td><td class="nw">Mon Dec 14, 9:45 PM ET</td><td class="nw"><b>ETH 15m short</b></td>
+ <td><span class="pill o">OPEN</span> Full size, TP1 not hit yet, stop at 1,422.55</td>
+ <td class="r nw"><span class="neg">−$6.27</span> <span class="dim">(open)</span></td><td class="r neg">−0.02R</td>
+ <td>−$6.24 (open), −0.02R</td><td class="nw">Still open</td><td>FVG</td>
+ <td class="r">1,385.95</td><td class="r">1,422.55</td><td class="r nw">36.6 pts (2.64%)</td>
+ <td class="r">1,349.35</td><td class="r nw">1,312.75 (2R)</td>
+ <td>H2L</td><td>Asia</td></tr>
+    </tbody></table></div>
+   <div class="cards">
+<div class="tc">
+ <div class="th"><b>#1 ETH 15m short</b><span class="dim">Swing</span><span class="pill c">CLOSED</span></div>
+ <div class="bs">Sun Dec 13, 10:15 PM ET · day type range · Asia</div>
+ <div class="lv"><span>Entry <b>1,477.29</b></span><span>Stop <b>1,496.14</b> · 18.9 pts (1.28%)</span><span>TP1 <b>1,458.44</b></span><span>Runner <b>1,439.58</b> (2R)</span></div>
+ <div class="bl"><span class="bk">Plan</span><span class="pos">+$349.78 · +1.40R</span></div><div class="bs">Closed: TP1 hit, runner hit the 2R target · exit: Runner target (2R) · Dec 14 12:00 PM ET</div>
+ <div class="bl"><span class="bk">Plan + trail</span><span class="pos">+$224.70 · +0.90R</span></div><div class="bs">Closed: TP1 hit, +1.5R reached, runner stopped at +1.0R · exit: Trail stop at +1.0R · Dec 14 9:00 AM ET</div>
+ <div class="bl"><span class="bk">Market-state</span><span class="pos">+$349.78 · +1.40R</span></div><div class="bs">Closed: TP1 hit, runner hit the 2R target · exit: Runner target (2R) · Dec 14 12:00 PM ET</div>
+</div>
+<div class="tc">
+ <div class="th"><b>#2 ETH 1h short</b><span class="dim">FVG+Fib</span><span class="pill o">OPEN</span></div>
+ <div class="bs">Mon Dec 14, 12:00 PM ET · day type H2L · NY PM</div>
+ <div class="lv"><span>Entry <b>1,447.91</b></span><span>Stop <b>1,496.78</b> · 48.9 pts (3.38%)</span><span>TP1 <b>1,399.04</b></span><span>Runner <b>1,301.29</b> (3R)</span></div>
+ <div class="bl"><span class="bk">Plan</span><span class="pos">+$119.51 · +0.47R · open</span></div><div class="bs">Open: TP1 hit, runner open with stop at entry</div>
+ <div class="bl"><span class="bk">Plan + trail</span><span class="pos">+$118.92 · +0.47R · open</span></div><div class="bs">Open: TP1 hit, +1.5R reached, runner open with stop at +1.0R (1,399.04)</div>
+ <div class="bl"><span class="bk">Market-state</span><span class="pos">+$119.51 · +0.47R · open</span></div><div class="bs">Open: TP1 hit, runner open with stop at entry</div>
+</div>
+<div class="tc">
+ <div class="th"><b>#3 BTC 15m short</b><span class="dim">FVG</span><span class="pill o">OPEN</span></div>
+ <div class="bs">Mon Dec 14, 7:30 PM ET · day type H2L · Asia</div>
+ <div class="lv"><span>Entry <b>45,674.90</b></span><span>Stop <b>46,645.90</b> · 971.0 pts (2.13%)</span><span>TP1 <b>44,703.90</b></span><span>Runner <b>43,732.90</b> (2R)</span></div>
+ <div class="bl"><span class="bk">Plan</span><span class="pos">+$115.75 · +0.45R · open</span></div><div class="bs">Open: TP1 hit, runner open with stop at entry</div>
+ <div class="bl"><span class="bk">Plan + trail</span><span class="pos">+$115.18 · +0.45R · open</span></div><div class="bs">Open: TP1 hit, runner open with stop at entry</div>
+ <div class="bl"><span class="bk">Market-state</span><span class="pos">+$115.75 · +0.45R · open</span></div><div class="bs">Open: TP1 hit, runner open with stop at entry</div>
+</div>
+<div class="tc">
+ <div class="th"><b>#4 ETH 15m short</b><span class="dim">FVG</span><span class="pill o">OPEN</span></div>
+ <div class="bs">Mon Dec 14, 9:45 PM ET · day type H2L · Asia</div>
+ <div class="lv"><span>Entry <b>1,385.95</b></span><span>Stop <b>1,422.55</b> · 36.6 pts (2.64%)</span><span>TP1 <b>1,349.35</b></span><span>Runner <b>1,312.75</b> (2R)</span></div>
+ <div class="bl"><span class="bk">Plan</span><span class="neg">−$6.27 · −0.02R · open</span></div><div class="bs">Open: Full size, TP1 not hit yet, stop at 1,422.55</div>
+ <div class="bl"><span class="bk">Plan + trail</span><span class="neg">−$6.24 · −0.02R · open</span></div><div class="bs">Open: Full size, TP1 not hit yet, stop at 1,422.55</div>
+ <div class="bl"><span class="bk">Market-state</span><span class="neg">−$6.27 · −0.02R · open</span></div><div class="bs">Open: Full size, TP1 not hit yet, stop at 1,422.55</div>
+</div>
+   </div>
+   <div class="sub" style="margin-top:.6rem">Open trades show the realized part so far, after fees. Net R = (gross P&amp;L − fees) ÷ dollar risk. Stop distances are in points.</div>
+  </div></div>
+
+ <div class="charts">
+<div class="card"><div class="card-h"><h2>Plan · realized equity</h2><span class="spacer"></span><span class="meta">$25,578.77</span></div>
+ <div class="card-b"><svg viewBox="0 0 420 190" width="100%" role="img" aria-label="Realized equity" style="display:block;height:auto"><line x1="62" y1="160.0" x2="408" y2="160.0" stroke="#1a1a1a"/><text x="56" y="163.0" text-anchor="end" fill="#5c5c5c" font-size="9" font-family="ui-monospace,Menlo,monospace">$24,899</text><line x1="62" y1="110.7" x2="408" y2="110.7" stroke="#1a1a1a"/><text x="56" y="113.7" text-anchor="end" fill="#5c5c5c" font-size="9" font-family="ui-monospace,Menlo,monospace">$25,155</text><line x1="62" y1="61.3" x2="408" y2="61.3" stroke="#1a1a1a"/><text x="56" y="64.3" text-anchor="end" fill="#5c5c5c" font-size="9" font-family="ui-monospace,Menlo,monospace">$25,411</text><line x1="62" y1="12.0" x2="408" y2="12.0" stroke="#1a1a1a"/><text x="56" y="15.0" text-anchor="end" fill="#5c5c5c" font-size="9" font-family="ui-monospace,Menlo,monospace">$25,667</text><line x1="62" y1="140.5" x2="408" y2="140.5" stroke="#5c5c5c" stroke-dasharray="3 3"/><path d="M62.0,140.5 H133.7 V142.9 H210.5 V120.1 H284.6 V73.2 H284.6 V74.1 H350.4 V50.1 H366.9 V51.6 H391.5 V52.9 H408.0 V29.1" fill="none" stroke="#6ea8fe" stroke-width="2"/><circle cx="62.0" cy="140.5" r="2.6" fill="#6ea8fe"><title>Dec 13 3:42 PM ET · start · $25,000.00</title></circle><circle cx="133.7" cy="142.9" r="2.6" fill="#6ea8fe"><title>Dec 13 10:15 PM ET · entry fee · $24,987.27</title></circle><circle cx="210.5" cy="120.1" r="2.6" fill="#6ea8fe"><title>Dec 14 5:15 AM ET · TP1 · $25,105.98</title></circle><circle cx="284.6" cy="73.2" r="2.6" fill="#6ea8fe"><title>Dec 14 12:00 PM ET · runner · $25,349.78</title></circle><circle cx="284.6" cy="74.1" r="2.6" fill="#6ea8fe"><title>Dec 14 12:00 PM ET · entry fee · $25,344.90</title></circle><circle cx="350.4" cy="50.1" r="2.6" fill="#6ea8fe"><title>Dec 14 6:00 PM ET · TP1 · $25,469.29</title></circle><circle cx="366.9" cy="51.6" r="2.6" fill="#6ea8fe"><title>Dec 14 7:30 PM ET · entry fee · $25,461.50</title></circle><circle cx="391.5" cy="52.9" r="2.6" fill="#6ea8fe"><title>Dec 14 9:45 PM ET · entry fee · $25,455.23</title></circle><circle cx="408.0" cy="29.1" r="2.6" fill="#6ea8fe"><title>Dec 14 11:15 PM ET · TP1 · $25,578.77</title></circle><text x="62.0" y="180" text-anchor="start" fill="#5c5c5c" font-size="9" font-family="ui-monospace,Menlo,monospace">Dec 13 3:42 PM ET</text><text x="284.6" y="180" text-anchor="middle" fill="#5c5c5c" font-size="9" font-family="ui-monospace,Menlo,monospace">Dec 14 12:00 PM ET</text><text x="408.0" y="180" text-anchor="end" fill="#5c5c5c" font-size="9" font-family="ui-monospace,Menlo,monospace">Dec 14 11:15 PM ET</text></svg>
+ <div class="sub">8 booked fills · dashed line = start $25,000.00</div></div></div>
+<div class="card"><div class="card-h"><h2>Plan + trail · realized equity</h2><span class="spacer"></span><span class="meta">$25,452.56</span></div>
+ <div class="card-b"><svg viewBox="0 0 420 190" width="100%" role="img" aria-label="Realized equity" style="display:block;height:auto"><line x1="62" y1="160.0" x2="408" y2="160.0" stroke="#1a1a1a"/><text x="56" y="163.0" text-anchor="end" fill="#5c5c5c" font-size="9" font-family="ui-monospace,Menlo,monospace">$24,917</text><line x1="62" y1="110.7" x2="408" y2="110.7" stroke="#1a1a1a"/><text x="56" y="113.7" text-anchor="end" fill="#5c5c5c" font-size="9" font-family="ui-monospace,Menlo,monospace">$25,119</text><line x1="62" y1="61.3" x2="408" y2="61.3" stroke="#1a1a1a"/><text x="56" y="64.3" text-anchor="end" fill="#5c5c5c" font-size="9" font-family="ui-monospace,Menlo,monospace">$25,321</text><line x1="62" y1="12.0" x2="408" y2="12.0" stroke="#1a1a1a"/><text x="56" y="15.0" text-anchor="end" fill="#5c5c5c" font-size="9" font-family="ui-monospace,Menlo,monospace">$25,522</text><line x1="62" y1="139.8" x2="408" y2="139.8" stroke="#5c5c5c" stroke-dasharray="3 3"/><path d="M62.0,139.8 H133.7 V142.9 H210.5 V113.9 H251.7 V84.8 H284.6 V86.0 H350.4 V55.7 H366.9 V57.6 H391.5 V59.2 H408.0 V29.1" fill="none" stroke="#e6c07b" stroke-width="2"/><circle cx="62.0" cy="139.8" r="2.6" fill="#e6c07b"><title>Dec 13 3:42 PM ET · start · $25,000.00</title></circle><circle cx="133.7" cy="142.9" r="2.6" fill="#e6c07b"><title>Dec 13 10:15 PM ET · entry fee · $24,987.27</title></circle><circle cx="210.5" cy="113.9" r="2.6" fill="#e6c07b"><title>Dec 14 5:15 AM ET · TP1 · $25,105.98</title></circle><circle cx="251.7" cy="84.8" r="2.6" fill="#e6c07b"><title>Dec 14 9:00 AM ET · trail_exit · $25,224.70</title></circle><circle cx="284.6" cy="86.0" r="2.6" fill="#e6c07b"><title>Dec 14 12:00 PM ET · entry fee · $25,219.84</title></circle><circle cx="350.4" cy="55.7" r="2.6" fill="#e6c07b"><title>Dec 14 6:00 PM ET · TP1 · $25,343.62</title></circle><circle cx="366.9" cy="57.6" r="2.6" fill="#e6c07b"><title>Dec 14 7:30 PM ET · entry fee · $25,335.87</title></circle><circle cx="391.5" cy="59.2" r="2.6" fill="#e6c07b"><title>Dec 14 9:45 PM ET · entry fee · $25,329.63</title></circle><circle cx="408.0" cy="29.1" r="2.6" fill="#e6c07b"><title>Dec 14 11:15 PM ET · TP1 · $25,452.56</title></circle><text x="62.0" y="180" text-anchor="start" fill="#5c5c5c" font-size="9" font-family="ui-monospace,Menlo,monospace">Dec 13 3:42 PM ET</text><text x="284.6" y="180" text-anchor="middle" fill="#5c5c5c" font-size="9" font-family="ui-monospace,Menlo,monospace">Dec 14 12:00 PM ET</text><text x="408.0" y="180" text-anchor="end" fill="#5c5c5c" font-size="9" font-family="ui-monospace,Menlo,monospace">Dec 14 11:15 PM ET</text></svg>
+ <div class="sub">8 booked fills · dashed line = start $25,000.00</div></div></div>
+<div class="card"><div class="card-h"><h2>Market-state · realized equity</h2><span class="spacer"></span><span class="meta">$25,578.77</span></div>
+ <div class="card-b"><svg viewBox="0 0 420 190" width="100%" role="img" aria-label="Realized equity" style="display:block;height:auto"><line x1="62" y1="160.0" x2="408" y2="160.0" stroke="#1a1a1a"/><text x="56" y="163.0" text-anchor="end" fill="#5c5c5c" font-size="9" font-family="ui-monospace,Menlo,monospace">$24,899</text><line x1="62" y1="110.7" x2="408" y2="110.7" stroke="#1a1a1a"/><text x="56" y="113.7" text-anchor="end" fill="#5c5c5c" font-size="9" font-family="ui-monospace,Menlo,monospace">$25,155</text><line x1="62" y1="61.3" x2="408" y2="61.3" stroke="#1a1a1a"/><text x="56" y="64.3" text-anchor="end" fill="#5c5c5c" font-size="9" font-family="ui-monospace,Menlo,monospace">$25,411</text><line x1="62" y1="12.0" x2="408" y2="12.0" stroke="#1a1a1a"/><text x="56" y="15.0" text-anchor="end" fill="#5c5c5c" font-size="9" font-family="ui-monospace,Menlo,monospace">$25,667</text><line x1="62" y1="140.5" x2="408" y2="140.5" stroke="#5c5c5c" stroke-dasharray="3 3"/><path d="M62.0,140.5 H133.7 V142.9 H210.5 V120.1 H284.6 V73.2 H284.6 V74.1 H350.4 V50.1 H366.9 V51.6 H391.5 V52.9 H408.0 V29.1" fill="none" stroke="#00c805" stroke-width="2"/><circle cx="62.0" cy="140.5" r="2.6" fill="#00c805"><title>Dec 13 3:42 PM ET · start · $25,000.00</title></circle><circle cx="133.7" cy="142.9" r="2.6" fill="#00c805"><title>Dec 13 10:15 PM ET · entry fee · $24,987.27</title></circle><circle cx="210.5" cy="120.1" r="2.6" fill="#00c805"><title>Dec 14 5:15 AM ET · TP1 · $25,105.98</title></circle><circle cx="284.6" cy="73.2" r="2.6" fill="#00c805"><title>Dec 14 12:00 PM ET · runner · $25,349.78</title></circle><circle cx="284.6" cy="74.1" r="2.6" fill="#00c805"><title>Dec 14 12:00 PM ET · entry fee · $25,344.90</title></circle><circle cx="350.4" cy="50.1" r="2.6" fill="#00c805"><title>Dec 14 6:00 PM ET · TP1 · $25,469.29</title></circle><circle cx="366.9" cy="51.6" r="2.6" fill="#00c805"><title>Dec 14 7:30 PM ET · entry fee · $25,461.50</title></circle><circle cx="391.5" cy="52.9" r="2.6" fill="#00c805"><title>Dec 14 9:45 PM ET · entry fee · $25,455.23</title></circle><circle cx="408.0" cy="29.1" r="2.6" fill="#00c805"><title>Dec 14 11:15 PM ET · TP1 · $25,578.77</title></circle><text x="62.0" y="180" text-anchor="start" fill="#5c5c5c" font-size="9" font-family="ui-monospace,Menlo,monospace">Dec 13 3:42 PM ET</text><text x="284.6" y="180" text-anchor="middle" fill="#5c5c5c" font-size="9" font-family="ui-monospace,Menlo,monospace">Dec 14 12:00 PM ET</text><text x="408.0" y="180" text-anchor="end" fill="#5c5c5c" font-size="9" font-family="ui-monospace,Menlo,monospace">Dec 14 11:15 PM ET</text></svg>
+ <div class="sub">8 booked fills · dashed line = start $25,000.00</div></div></div>
+ </div>
+
+ <div class="foot">Paper only: no live orders. Each book risks 1% of its current realized equity per trade; fees are 0.045% taker plus 0.02% slippage on every fill. Plan: 50% at 1R, stop to entry, runner to 2R on 15m or 3R on 1h. Plan + trail adds: at +1.5R the runner stop moves to +1.0R. Market-state: same exits as plan, but only trades in the direction of the coin's daily market state. Charts show realized equity after each booked fill (entry fee, TP1, runner or trail exit). Source: paper tracker state, last run 2026-12-15 00:46 ET.</div>
+</div>
+</body>
+</html>
