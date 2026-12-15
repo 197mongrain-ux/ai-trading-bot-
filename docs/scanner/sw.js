@@ -1,7 +1,7 @@
 /* Setup Scanner service worker.
    The shell (HTML, CSS, JS, icons, sample) is cached so the home-screen app opens offline.
    JSON feeds are always network-first. live.json is never preferred from cache while the network answers. */
-const CACHE = "setup-scanner-v1";
+const CACHE = "setup-scanner-v2";
 const SHELL = [
   "index.html",
   "styles.css",
@@ -58,16 +58,17 @@ async function handleNav(req) {
 }
 
 async function handleAsset(req) {
+  // network-first so a new app.js / styles.css reaches the home-screen app on the next open; cache only as offline fallback
   const cache = await caches.open(CACHE);
-  const cached = await cache.match(req, {ignoreSearch: true});
-  const network = fetch(req).then((res) => {
+  try {
+    const res = await fetch(req);
     if (res && res.ok) cache.put(req, res.clone());
     return res;
-  }).catch(() => null);
-  if (cached) return cached;
-  const res = await network;
-  if (res) return res;
-  return new Response("Offline", {status: 503, headers: {"Content-Type": "text/plain"}});
+  } catch (err) {
+    const cached = await cache.match(req, {ignoreSearch: true});
+    if (cached) return cached;
+    return new Response("Offline", {status: 503, headers: {"Content-Type": "text/plain"}});
+  }
 }
 
 self.addEventListener("fetch", (event) => {

@@ -10,18 +10,18 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Scanner">
-<meta name="description" content="Live crypto setup scanner for BTC, ETH, and SOL.">
+<meta name="description" content="Retest WS setup scanner for BTC and ETH.">
 <title>Setup Scanner</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 <div class="app">
   <header class="top" id="head">
     <div class="top-row">
-      <p class="kicker">BTC · ETH · SOL</p>
+      <p class="kicker">Retest WS · BTC ETH</p>
       <a class="hub" href="../">Hub</a>
     </div>
     <div class="title-row">
@@ -32,11 +32,10 @@
     </div>
     <p class="age" id="age">Loading…</p>
   </header>
-  <div id="banner" class="banner" hidden>SAMPLE DATA</div>
+  <div id="stale" class="stalebar" hidden></div>
   <div id="ptr" class="ptr" hidden>Pull to refresh</div>
   <main class="main" id="main">
     <div class="stack">
-      <div class="sk"></div>
       <div class="sk"></div>
       <div class="sk"></div>
     </div>
@@ -46,22 +45,22 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l2-5 4 10 2-5h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>Live</span>
     </button>
-    <button type="button" role="tab" data-act="tab" data-tab="potential" aria-selected="false">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      <span class="dot" id="ready-dot" hidden></span>
-      <span>Potential</span>
-    </button>
     <button type="button" role="tab" data-act="tab" data-tab="calls" aria-selected="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 12.2l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="dot" id="ready-dot" hidden></span>
       <span>Calls</span>
     </button>
     <button type="button" role="tab" data-act="tab" data-tab="record" aria-selected="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16.5V20M10 11v9M15 13.5V20M20 7v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       <span>Record</span>
     </button>
+    <button type="button" role="tab" data-act="tab" data-tab="levels" aria-selected="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="15" cy="12" r="2" fill="currentColor"/></svg>
+      <span>Levels</span>
+    </button>
   </nav>
 </div>
 <noscript><p class="noscript">Setup Scanner needs JavaScript to load the feed.</p></noscript>
-<script src="app.js" defer></script>
+<script src="app.js?v=2" defer></script>
 </body>
 </html>

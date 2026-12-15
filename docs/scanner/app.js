@@ -1,918 +1,279 @@
-const DATA_URL = "./live.json";
-const SAMPLE_URL = "./sample.json";
+"use strict";
+const DATA_URL = "./scanner.json";
 const POLL_MS = 60000;
-const STALE_MS = 10 * 60 * 1000;
-const COINS = ["BTC", "ETH", "SOL"];
-
-const state = {
-  data: null,
-  sample: false,
-  loading: true,
-  error: false,
-  fetching: false,
-  tab: "live",
-  detailId: null,
-  open: new Set(),
-  sig: "",
-  chromeMode: "",
-  viewKey: "",
-  fetchedAt: 0,
-};
+const STALE_MS = 30 * 60 * 1000;
+const state = {data: null, loading: true, error: false, fetching: false, tab: "live", sig: "", viewKey: "", fetchedAt: 0};
 
 const REFRESH_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.2-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M20 4.5V9h-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const TITLES = {live: "Setup Scanner", calls: "Calls", record: "Record", levels: "Levels"};
 
-const TYPE_LABEL = {
-  PDH: "Prev day high",
-  PDL: "Prev day low",
-  ROUND: "Round",
-  SWING_HIGH: "Swing high",
-  SWING_LOW: "Swing low",
-  FVG: "Fair value gap",
-  LIQUIDITY: "Liquidity",
-  EMA: "EMA",
-};
-
-function esc(value) {
-  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;",
-  }[ch]));
+function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c])); }
+function isNum(v) { return v !== null && v !== undefined && v !== "" && typeof v !== "boolean" && Number.isFinite(Number(v)); }
+function fmtPx(v) {
+  if (!isNum(v)) return "–";
+  const n = Number(v), a = Math.abs(n);
+  const max = a >= 10000 ? 1 : a >= 100 ? 2 : a >= 1 ? 2 : 4;
+  return n.toLocaleString("en-US", {minimumFractionDigits: 0, maximumFractionDigits: max});
 }
-
-function isNum(value) {
-  if (value === null || value === undefined || value === "" || value === true || value === false) return false;
-  return Number.isFinite(Number(value));
+function fmtPts(v) {
+  if (!isNum(v)) return "–";
+  const n = Math.abs(Number(v));
+  return n.toLocaleString("en-US", {maximumFractionDigits: n >= 100 ? 0 : 1, minimumFractionDigits: 0}) + " pts";
 }
-
-function humanize(value) {
-  const known = {
-    trend_down: "Trend down",
-    trend_up: "Trend up",
-    range: "Range",
-    relief_bounce: "Relief bounce",
-  };
-  const raw = String(value ?? "").trim();
-  if (!raw) return "";
-  if (known[raw]) return known[raw];
-  return raw.replace(/[_-]+/g, " ").replace(/\b([a-z])/g, (m) => m.toUpperCase());
+function fmtPct(v) {
+  if (!isNum(v)) return "–";
+  const n = Number(v), b = Math.abs(n).toFixed(1);
+  return (n > 0 ? "+" : n < 0 ? "−" : "") + b + "%";
 }
-
-function fmtPx(value) {
-  if (!isNum(value)) return "–";
-  const n = Number(value);
-  const abs = Math.abs(n);
-  let digits = 2;
-  if (abs >= 1000) digits = Math.abs(n - Math.round(n)) < 1e-6 ? 0 : 1;
-  else if (abs < 1) digits = 4;
-  return n.toLocaleString("en-US", {minimumFractionDigits: digits, maximumFractionDigits: digits});
+function fmtR(v) {
+  if (!isNum(v)) return "–";
+  const n = Number(v), b = (Math.round(Math.abs(n) * 100) / 100).toString();
+  return (n > 0 ? "+" : n < 0 ? "−" : "") + b + "R";
 }
-
-function fmtPts(value) {
-  if (!isNum(value)) return "–";
-  const n = Math.abs(Number(value));
-  const digits = n >= 100 ? 0 : n >= 10 ? 1 : 2;
-  return n.toLocaleString("en-US", {maximumFractionDigits: digits, minimumFractionDigits: 0});
+function etShort(s) { // "2026-12-15 09:00 ET" -> "Dec 15 09:00 ET"
+  const m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})/.exec(s || "");
+  if (!m) return s || "–";
+  const mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(m[2]) - 1];
+  return mon + " " + Number(m[3]) + " " + m[4] + " ET";
 }
-
-function fmtDist(level, price) {
-  if (!isNum(level) || !isNum(price)) return "–";
-  return fmtPts(Math.abs(Number(level) - Number(price))) + " pts";
-}
-
-function fmtPct(value) {
-  if (!isNum(value)) return "–";
-  const n = Number(value);
-  const body = Math.abs(n).toFixed(1).replace(/\.0$/, "");
-  if (n > 0) return "+" + body + "%";
-  if (n < 0) return "−" + body + "%";
-  return "0%";
-}
-
-function fmtR(value, signed) {
-  if (!isNum(value)) return "–";
-  const n = Number(value);
-  const body = (Math.round(Math.abs(n) * 10) / 10).toFixed(1).replace(/\.0$/, "");
-  if (!signed) return body + "R";
-  if (n > 0) return "+" + body + "R";
-  if (n < 0) return "−" + body + "R";
-  return "0R";
-}
-
-function fmtWin(value) {
-  if (!isNum(value)) return "–";
-  let n = Number(value);
-  if (n > 0 && n <= 1) n *= 100;
-  const rounded = Math.round(n * 10) / 10;
-  const body = Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
-  return body + "%";
-}
-
-function fmtSize(value) {
-  if (value === null || value === undefined || value === "") return "–";
-  if (typeof value === "number") return isNum(value) ? fmtPx(value) : "–";
-  if (typeof value === "object") return "–";
-  return String(value);
-}
-
-function fmtTime(iso) {
-  const t = Date.parse(iso || "");
-  if (!Number.isFinite(t)) return "–";
-  const text = new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/New_York",
-    month: "short",
-    day: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-  }).format(t);
-  return text + " ET";
-}
-
-function timeValue(iso) {
-  const t = Date.parse(iso || "");
-  return Number.isFinite(t) ? t : 0;
-}
-
 function ageInfo(iso, now) {
-  const clock = now == null ? Date.now() : now;
   const t = Date.parse(iso || "");
-  if (!Number.isFinite(t)) return {text: "Last update unknown", stale: false, mins: null};
+  const clock = now == null ? Date.now() : now;
+  if (!Number.isFinite(t)) return {text: "Last update unknown", stale: true, mins: null};
   const mins = Math.max(0, Math.floor((clock - t) / 60000));
-  const text = mins <= 0 ? "Last update just now" : "Last update " + mins + " min ago";
+  let text = mins <= 0 ? "Last update just now" : mins < 120 ? "Last update " + mins + " min ago" : "Last update " + Math.floor(mins / 60) + " h ago";
   return {text, stale: clock - t > STALE_MS, mins};
 }
+function pill(cls, text) { return '<span class="pill ' + cls + '">' + esc(text) + "</span>"; }
+function stCls(d) { return d === "bull" ? "up" : d === "bear" ? "down" : ""; }
+function stWord(d) { return d === "bull" ? "Bullish" : d === "bear" ? "Bearish" : "n/a"; }
 
-function passState(value) {
-  if (value === true || value === 1 || value === "true") return "pass";
-  if (value === false || value === 0 || value === "false") return "fail";
-  return "pend";
+const STATUS = {
+  open: {label: "ACTIVE", cls: "ready", note: "Entered at signal; TP1 not reached yet"},
+  tp1_hit: {label: "RUNNER LIVE", cls: "ready", note: "TP1 hit (50% off); runner still open"},
+  runner_hit: {label: "RUNNER HIT", cls: "ready", note: "Runner target reached"},
+  stopped: {label: "STOPPED", cls: "stop", note: "Stop hit"},
+};
+function badgeOf(s) {
+  if (s.skip) return {label: "SKIP", cls: "skip"};
+  const m = STATUS[s.status];
+  return m ? m : {label: String(s.status || "?").toUpperCase(), cls: "neutral"};
 }
 
-function scoreOf(checks) {
-  const list = Array.isArray(checks) ? checks.filter((item) => item && typeof item === "object") : [];
-  const met = list.filter((item) => passState(item.pass) === "pass").length;
-  return {
-    met,
-    total: list.length,
-    label: list.length ? met + "/" + list.length + " met" : "No checks",
-  };
+function oddsHtml(o) {
+  if (!o) return '<div class="odds none-odds">Odds unavailable for this setup.</div>';
+  const strong = o.verdict === "strong", edge = o.verdict === "edge";
+  const lab = strong ? "STRONG" : edge ? "EDGE" : "WEAK (coin-flip)";
+  const cls = strong ? "strong" : edge ? "edge" : "weak";
+  return '<div class="odds"><div class="odds-top"><span class="odds-pct">' + esc(o.tp1_before_stop_pct) + '%</span>'
+    + '<span class="odds-t">hit TP1 before the stop</span><span class="vd ' + cls + '">' + lab + "</span></div>"
+    + '<div class="odds-sub">n=' + esc(o.n) + " similar setups (" + esc(o.label) + ") · 90% range " + esc(o.wilson90_pct[0]) + "–" + esc(o.wilson90_pct[1])
+    + "% · break-even " + esc(o.breakeven_pct) + "% · runner " + esc(o.runner_R) + "R reached " + esc(o.runner_hit_pct) + "% · avg " + fmtR(o.avg_R)
+    + (o.small_sample ? " · SMALL SAMPLE" : "") + (o.dropped && o.dropped.length ? " · dropped filters: " + esc(o.dropped.join(", ")) : "")
+    + ". History to " + esc(o.data_to) + ".</div></div>";
 }
 
-function groupChecks(checks) {
-  const list = Array.isArray(checks) ? checks.filter((item) => item && typeof item === "object") : [];
-  if (!list.length) return [];
-  const named = list.some((item) => item.group);
-  if (!named) return [{name: "", items: list}];
-  const order = [];
-  const map = new Map();
-  list.forEach((item) => {
-    const name = item.group ? String(item.group) : "Other";
-    if (!map.has(name)) {
-      map.set(name, []);
-      order.push(name);
-    }
-    map.get(name).push(item);
-  });
-  return order.map((name) => ({name, items: map.get(name)}));
-}
-
-function statusRank(status) {
-  const u = String(status || "").trim().toUpperCase();
-  if (u.startsWith("READY")) return 0;
-  if (u.startsWith("WAIT")) return 1;
-  if (u.startsWith("WATCH")) return 2;
-  return 3;
-}
-
-function tierRank(tier) {
-  const u = String(tier || "").trim().toUpperCase();
-  if (u === "A") return 0;
-  if (u === "B") return 1;
-  if (u === "C") return 2;
-  return 9;
-}
-
-function symRank(symbol) {
-  const i = COINS.indexOf(String(symbol || "").toUpperCase());
-  return i === -1 ? 9 : i;
-}
-
-function isNonFinalStatus(status) {
-  const u = String(status || "").trim().toUpperCase();
-  if (!u) return false;
-  return u.startsWith("READY") || u.startsWith("WAIT") || u.startsWith("WATCH")
-    || u.startsWith("FORMING") || u === "PENDING" || u === "CANDIDATE";
-}
-
-function statusView(status) {
-  const raw = String(status ?? "").trim();
-  const u = raw.toUpperCase();
-  let kind = "neutral";
-  let short = raw ? u : "–";
-  if (u.startsWith("READY")) {
-    kind = "ready";
-    short = "READY";
-  } else if (u.startsWith("WAIT")) {
-    kind = "wait";
-    short = "WAIT";
-  } else if (u.startsWith("WATCH") || u.startsWith("FORMING") || u === "PENDING" || u === "CANDIDATE") {
-    kind = "watch";
-    short = u.startsWith("WATCH") ? "WATCH" : u;
-  }
-  let note = "";
-  const match = raw.match(/^(?:READY|WAIT|WATCH)\s*[–—\-:]\s*(.+)$/i);
-  if (match) {
-    note = match[1].trim();
-    if (note) note = note.charAt(0).toUpperCase() + note.slice(1);
-  }
-  return {kind, short, note};
-}
-
-function sideClass(side) {
-  const u = String(side || "").toLowerCase();
-  if (u === "long" || u === "short") return u;
-  return "na";
-}
-
-function coinLetter(symbol) {
-  const s = String(symbol || "?").toUpperCase();
-  if (s === "BTC") return "B";
-  if (s === "ETH") return "E";
-  if (s === "SOL") return "S";
-  return s.slice(0, 1) || "?";
-}
-
-function labelOf(level) {
-  if (level && level.label) return String(level.label);
-  const type = String(level && level.type || "").toUpperCase();
-  if (TYPE_LABEL[type]) return TYPE_LABEL[type];
-  if (level && level.type) return humanize(level.type);
-  return "Level";
-}
-
-function splitLevels(levels, price) {
-  const list = (Array.isArray(levels) ? levels : []).filter((level) => level && isNum(level.price));
-  if (!isNum(price)) return {above: list.slice(0, 3), below: []};
-  const mark = Number(price);
-  const above = list
-    .filter((level) => Number(level.price) > mark)
-    .sort((a, b) => Number(a.price) - Number(b.price))
-    .slice(0, 3)
-    .sort((a, b) => Number(b.price) - Number(a.price));
-  const below = list
-    .filter((level) => Number(level.price) < mark)
-    .sort((a, b) => Number(b.price) - Number(a.price))
-    .slice(0, 3);
-  return {above, below};
-}
-
-function candidatesOf(data) {
-  const out = [];
-  const seen = new Set();
-  const symbols = data && data.symbols && typeof data.symbols === "object" ? data.symbols : {};
-  Object.keys(symbols).forEach((sym) => {
-    const block = symbols[sym];
-    const forming = block && Array.isArray(block.forming) ? block.forming : [];
-    forming.forEach((item, index) => {
-      if (!item || typeof item !== "object") return;
-      const id = String(item.id || sym + "-" + index);
-      if (seen.has(id)) return;
-      seen.add(id);
-      out.push(Object.assign({}, item, {id, symbol: item.symbol || sym, _src: "forming"}));
-    });
-  });
-  const calls = data && Array.isArray(data.calls) ? data.calls : [];
-  calls.forEach((item, index) => {
-    if (!item || typeof item !== "object" || !isNonFinalStatus(item.status)) return;
-    const id = String(item.id || "call-" + index);
-    if (seen.has(id)) return;
-    seen.add(id);
-    out.push(Object.assign({}, item, {id, _src: "call"}));
-  });
-  out.sort((a, b) => {
-    const byStatus = statusRank(a.status) - statusRank(b.status);
-    if (byStatus) return byStatus;
-    const byTier = tierRank(a.tier) - tierRank(b.tier);
-    if (byTier) return byTier;
-    const bySym = symRank(a.symbol) - symRank(b.symbol);
-    if (bySym) return bySym;
-    return String(a.id).localeCompare(String(b.id));
-  });
-  return out;
-}
-
-function confirmedOf(data) {
-  const calls = data && Array.isArray(data.calls) ? data.calls : [];
-  return calls
-    .filter((item) => item && typeof item === "object" && !isNonFinalStatus(item.status))
-    .map((item, index) => Object.assign({}, item, {id: String(item.id || "call-" + index)}))
-    .sort((a, b) => timeValue(b.time) - timeValue(a.time));
-}
-
-function gradedOf(data) {
-  const rows = data && Array.isArray(data.graded) ? data.graded : [];
-  return rows
-    .filter((item) => item && typeof item === "object")
-    .slice()
-    .sort((a, b) => timeValue(b.time) - timeValue(a.time));
-}
-
-function findSetup(data, id) {
-  return candidatesOf(data).find((item) => item.id === id) || null;
-}
-
-function tierHist(data, tier, fallback) {
-  const stats = data && data.tier_stats && typeof data.tier_stats === "object" ? data.tier_stats : {};
-  const key = String(tier || "");
-  const row = stats[key] || stats[key.toUpperCase()] || stats[key.toLowerCase()] || null;
-  if (row && typeof row === "object") return row;
-  if (fallback && typeof fallback === "object") return fallback;
-  return null;
-}
-
-function coinBlocks(data) {
-  const symbols = data && data.symbols && typeof data.symbols === "object" ? data.symbols : {};
-  const names = COINS.slice();
-  Object.keys(symbols).forEach((name) => {
-    if (!names.includes(name)) names.push(name);
-  });
-  return names.map((name) => ({
-    name,
-    block: symbols[name] && typeof symbols[name] === "object" ? symbols[name] : {},
-  }));
-}
-
-function trendWord(value) {
-  const u = String(value || "").toLowerCase();
-  if (u === "up") return "Up";
-  if (u === "down") return "Down";
-  if (u === "mixed") return "Mixed";
-  if (!u) return "–";
-  return humanize(u);
-}
-
-function resultView(result) {
-  const u = String(result || "").toLowerCase().replace(/\s+/g, "_");
-  if (u === "win") return {kind: "win", label: "Win"};
-  if (u === "loss") return {kind: "loss", label: "Loss"};
-  if (u === "no_fill" || u === "nofill") return {kind: "mute", label: "No fill"};
-  if (u === "open") return {kind: "open", label: "Open"};
-  return {kind: "mute", label: result ? humanize(result) : "–"};
-}
-
-function ladderSvg(price, above, below) {
-  const marks = [];
-  above.forEach((level) => marks.push(Number(level.price)));
-  below.forEach((level) => marks.push(Number(level.price)));
-  if (isNum(price)) marks.push(Number(price));
-  if (marks.length < 2) return "";
-  const min = Math.min.apply(null, marks);
-  const max = Math.max.apply(null, marks);
-  const span = max - min || 1;
-  const h = 112;
-  const w = 28;
-  const pad = 8;
-  const y = (p) => pad + (1 - (p - min) / span) * (h - pad * 2);
-  const mid = w / 2;
-  let ticks = "";
-  marks.forEach((p) => {
-    if (isNum(price) && p === Number(price)) return;
-    const yy = y(p).toFixed(1);
-    ticks += '<line class="tk" x1="' + (mid - 6) + '" x2="' + (mid + 6) + '" y1="' + yy + '" y2="' + yy + '"/>';
-  });
-  let dot = "";
-  if (isNum(price)) {
-    const yy = y(Number(price)).toFixed(1);
-    dot = '<circle class="mk" cx="' + mid + '" cy="' + yy + '" r="3.5"/>';
-  }
-  return '<svg class="ladder" viewBox="0 0 ' + w + " " + h + '" width="' + w + '" height="' + h + '" aria-hidden="true">'
-    + '<line class="ax" x1="' + mid + '" x2="' + mid + '" y1="' + pad + '" y2="' + (h - pad) + '"/>'
-    + ticks + dot + "</svg>";
-}
-
-function levelRows(levels, price) {
-  if (!levels.length) return '<p class="none">None nearby</p>';
-  return levels.map((level) => (
-    '<div class="lv"><span class="lv-px">' + esc(fmtPx(level.price)) + '</span>'
-    + '<span class="lv-name">' + esc(labelOf(level)) + '</span>'
-    + '<span class="lv-d">' + esc(fmtDist(level.price, price)) + "</span></div>"
-  )).join("");
-}
-
-function checksHtml(checks) {
-  const groups = groupChecks(checks);
-  if (!groups.length) return '<p class="pad">No checklist on this setup.</p>';
-  return groups.map((group) => {
-    const head = group.name ? '<h3 class="gname">' + esc(group.name) + "</h3>" : "";
-    const rows = group.items.map((item) => {
-      const st = passState(item.pass);
-      const mark = st === "pass" ? "✓" : st === "fail" ? "✗" : "…";
-      const word = st === "pass" ? "Pass" : st === "fail" ? "Fail" : "Pending";
-      const detail = item.detail ? '<div class="cd">' + esc(item.detail) + "</div>" : "";
-      return '<div class="check ' + st + '"><span class="mark-ic" aria-hidden="true">' + mark + '</span><div>'
-        + '<span class="sr">' + word + '</span>'
-        + '<div class="cr">' + esc(item.rule || "Check") + "</div>" + detail + "</div></div>";
-    }).join("");
-    return head + rows;
-  }).join("");
-}
-
-function emptyHtml(message) {
-  return '<div class="empty">'
-    + '<svg class="empty-mark" width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">'
-    + '<circle cx="23" cy="23" r="16" fill="none" stroke="#2a3140" stroke-width="1.6"/>'
-    + '<circle cx="23" cy="23" r="8" fill="none" stroke="#3a4456" stroke-width="1.6"/>'
-    + '<circle cx="23" cy="23" r="2.4" fill="#6ea8fe"/>'
-    + "</svg>"
-    + "<p>" + esc(message) + '</p>'
-    + '<p class="age-line" data-age></p></div>';
-}
-
-function signalFace(item, mode) {
-  const view = statusView(item.status);
-  const score = scoreOf(item.checks);
-  const side = sideClass(item.side);
-  const tier = esc(String(item.tier || "–").toUpperCase());
-  const open = mode !== "link" && state.open.has(item.id);
-  const chev = mode === "link" ? "chev" : open ? "chev up" : "chev down";
-  const note = view.note ? " · " + esc(view.note) : "";
-  const strategy = item.strategy ? esc(item.strategy) + note : (view.note ? esc(view.note) : "");
-  const scoreHtml = score.total ? '<span class="score">' + score.met + "/" + score.total + "</span>" : '<span class="score"></span>';
-  const time = item.time ? '<div class="when-line">' + esc(fmtTime(item.time)) + "</div>" : "";
-  return '<div class="sig-top">'
-    + '<span class="side ' + side + '">' + esc(side === "na" ? (item.side || "–") : side) + "</span>"
-    + '<span class="mark">' + esc(coinLetter(item.symbol)) + "</span>"
-    + '<span class="sym">' + esc(item.symbol || "–") + "</span>"
-    + '<span class="tier ' + tier + '">' + tier + "</span>"
-    + '<span class="badge ' + view.kind + '">' + esc(view.short) + "</span>"
-    + scoreHtml
-    + "</div>"
-    + (strategy ? '<div class="strat">' + strategy + "</div>" : "")
-    + time
-    + '<div class="trio">'
-    + '<div><span class="k">Entry</span><span class="v">' + esc(fmtPx(item.entry)) + "</span></div>"
-    + '<div><span class="k">Stop</span><span class="v">' + esc(fmtPx(item.stop)) + "</span></div>"
-    + '<div><span class="k">TP</span><span class="v">' + esc(fmtPx(item.tp)) + "</span></div>"
-    + "</div>"
-    + '<div class="rrow"><span class="r">' + esc(fmtR(item.r)) + "</span>"
-    + '<span class="pts">stop ' + esc(fmtPts(item.stop_pts)) + " · tp " + esc(fmtPts(item.tp_pts)) + "</span>"
-    + '<span class="' + chev + '" aria-hidden="true"></span></div>';
-}
-
-function signalCard(item, mode) {
-  const id = esc(item.id);
-  const side = sideClass(item.side);
-  const open = mode !== "link" && state.open.has(item.id);
-  const act = mode === "link" ? "open" : "toggle";
-  let extra = "";
-  if (mode !== "link") {
-    const body = mode === "call" ? callBody(item) : checksHtml(item.checks)
-      + '<button type="button" class="linkish" data-act="open" data-id="' + id + '">Full setup</button>';
-    extra = '<div class="fold' + (open ? " open" : "") + '"><div class="fold-in"><div class="fold-body">' + body + "</div></div></div>";
-  }
-  return '<article class="card sig bias-' + side + '">'
-    + '<button type="button" class="sig-btn" data-act="' + act + '" data-id="' + id + '" aria-expanded="' + (open ? "true" : "false") + '">'
-    + signalFace(item, mode)
-    + "</button>" + extra + "</article>";
-}
-
-function callBody(item) {
-  const hist = tierHist(state.data, item.tier, item.hist);
-  const cell = (label, value) => '<div><span class="k">' + esc(label) + "</span><b>" + esc(value) + "</b></div>";
-  return '<p class="why">' + esc(item.why || "–") + "</p><div class=\"kv\">"
-    + cell("Invalidation", fmtPx(item.invalidation))
-    + cell("Win rate", hist ? fmtWin(hist.win_rate) : "–")
-    + cell("Avg R", hist ? fmtR(hist.avg_r, true) : "–")
-    + cell("Trades", hist && isNum(hist.trades) ? String(Math.round(Number(hist.trades))) : "–")
-    + cell("HL size", fmtSize(item.size_hl))
-    + cell("Propr size", fmtSize(item.size_propr))
+function planHtml(s) {
+  const kv = (k, v, sub) => '<div class="pk"><div class="k">' + k + '</div><div class="pv">' + v + (sub ? '<small>' + sub + "</small>" : "") + "</div></div>";
+  return '<div class="plan">'
+    + kv("Entry", fmtPx(s.entry))
+    + kv("Stop", fmtPx(s.stop), fmtPts(s.stop_pts) + " (" + esc(s.stop_pct) + "%)")
+    + kv("TP1 · 1R · 50% off", fmtPx(s.tp1), fmtPts(s.stop_pts))
+    + kv("After TP1", "Stop → " + fmtPx(s.stop_to_entry_after_tp1), "entry (breakeven)")
+    + kv("At +1.5R", "Runner stop → " + fmtPx(s.step_runner_stop_1p0R), "when price hits " + fmtPx(s.step_trigger_1p5R) + " (+1.0R)")
+    + kv("Runner target · " + esc(s.runner_R) + "R", fmtPx(s.runner_target), fmtPts(Math.abs(s.entry - s.runner_target)))
     + "</div>";
 }
 
-function coinCard(name, block) {
-  const price = block.price;
-  const trend = block.trend && typeof block.trend === "object" ? block.trend : {};
-  const parts = splitLevels(block.key_levels, price);
-  const chg = fmtPct(block.change_24h_pct);
-  const chgClass = !isNum(block.change_24h_pct) ? "" : Number(block.change_24h_pct) > 0 ? "up" : Number(block.change_24h_pct) < 0 ? "down" : "";
-  const h1 = String(trend.h1 || "").toLowerCase();
-  const h4 = String(trend.h4 || "").toLowerCase();
-  const pill = (cls, text) => '<span class="pill ' + cls + '">' + esc(text) + "</span>";
-  const day = block.day_type ? pill("", humanize(block.day_type)) : "";
-  const levels = '<div class="levels"><div>'
-    + '<div class="k">Above</div>' + levelRows(parts.above, price)
-    + '<div class="k sp">Below</div>' + levelRows(parts.below, price)
-    + "</div>" + (ladderSvg(price, parts.above, parts.below) || "<span></span>")
-    + "</div>";
-  return '<article class="card coin">'
-    + '<div class="coin-top"><span class="mark">' + esc(coinLetter(name)) + "</span>"
-    + '<div class="symblock"><div class="sym">' + esc(name) + '</div><div class="chg ' + chgClass + '">' + esc(chg) + "</div></div>"
-    + '<div class="px">' + esc(fmtPx(price)) + "</div></div>"
-    + '<div class="pills">'
-    + pill(h1 === "up" || h1 === "down" || h1 === "mixed" ? h1 : "", "1h " + trendWord(trend.h1))
-    + pill(h4 === "up" || h4 === "down" || h4 === "mixed" ? h4 : "", "4h " + trendWord(trend.h4))
-    + day
-    + "</div>"
-    + (parts.above.length || parts.below.length ? levels : '<p class="none">No key levels yet.</p>')
-    + "</article>";
+function signalCard(s, opts) {
+  const b = badgeOf(s);
+  const o = opts || {};
+  const lateNote = !s.skip && s.status === "open" && s.late ? '<div class="note warn">LATE: ' + esc(s.late_reason) + ". Do not chase.</div>" : "";
+  const skip = s.skip ? '<div class="note skipbox"><b>SKIP</b> · ' + s.skip_reasons.map(esc).join("<br>") + "</div>" : "";
+  const gate = '<div class="gate">1h Supertrend at signal: <b class="' + stCls(s.st_1h_at_signal) + '">' + esc(s.st_1h_at_signal) + "</b> · now: <b class=\"" + stCls(s.st_1h_now) + '">' + esc(s.st_1h_now)
+    + "</b> · 4h (context): <b class=\"" + stCls(s.st_4h_now) + '">' + esc(s.st_4h_now) + "</b> · day type: <b>" + esc(s.day_type_at_signal || "n/a") + "</b></div>";
+  const head = '<div class="sig-top"><span class="side short">' + esc(s.side) + '</span><span class="sym">' + esc(s.coin) + " " + esc(s.tf) + "</span>"
+    + '<span class="stype">' + esc(s.type) + '</span><span class="badge ' + b.cls + '">' + b.label + "</span></div>"
+    + '<div class="when-line">Signal bar ' + esc(etShort(s.signal_bar_et)) + " · closed " + esc((s.signal_close_et || "").slice(11, 16)) + " · " + (s.age_hours < 48 ? s.age_hours + " h ago" : Math.round(s.age_hours / 24) + " d ago") + "</div>";
+  const mini = '<div class="trio"><div><div class="k">Entry</div><span class="v">' + fmtPx(s.entry) + '</span></div><div><div class="k">Stop</div><span class="v">' + fmtPx(s.stop)
+    + '</span></div><div><div class="k">Odds</div><span class="v">' + (s.odds ? esc(s.odds.tp1_before_stop_pct) + "%" : "–") + "</span></div></div>";
+  if (o.compact) {
+    return '<details class="card sig short' + (s.skip ? " is-skip" : "") + '"><summary class="sig-sum">' + head + mini
+      + '<div class="rrow"><span class="pts">Stop ' + fmtPts(s.stop_pts) + " · " + esc(s.runner_R) + "R runner · " + esc(STATUS[s.status] ? STATUS[s.status].label.toLowerCase() : s.status) + '</span><span class="chev down"></span></div></summary>'
+      + '<div class="fold-body">' + skip + lateNote + planHtml(s) + oddsHtml(s.odds) + gate + "</div></details>";
+  }
+  return '<article class="card sig short' + (s.skip ? " is-skip" : "") + '"><div class="sig-sum">' + head + "</div>"
+    + '<div class="fold-body">' + skip + lateNote + planHtml(s) + oddsHtml(s.odds) + gate + "</div></article>";
+}
+
+function coinCard(name, blk, sigs) {
+  const h1 = blk.st_h1 || {}, h4 = blk.st_h4 || {}, day = blk.day || {};
+  const chgCls = !isNum(blk.change_24h_pct) ? "" : blk.change_24h_pct > 0 ? "up" : blk.change_24h_pct < 0 ? "down" : "";
+  const dayCls = day.type === "L2H" ? "down" : day.type === "H2L" ? "up" : "";
+  const allowed = blk.short_allowed;
+  const status = allowed
+    ? '<div class="shortbar ok">SHORTS ALLOWED · 1h Supertrend bearish, day type ' + esc(day.type) + "</div>"
+    : '<div class="shortbar no">SHORTS BLOCKED · ' + (blk.short_notes && blk.short_notes.length ? blk.short_notes.map(esc).join(" · ") : "day type unknown") + "</div>";
+  const stRow = (label, st, gateTxt) => '<div class="strow"><div><div class="k">' + label + '</div><div class="stv ' + stCls(st.dir) + '">' + stWord(st.dir) + '</div></div>'
+    + '<div class="stflip">flips ' + (st.flips_to === "bull" ? "bullish above " : "bearish below ") + "<b>" + fmtPx(st.flip_level) + "</b><br><span>" + fmtPts(st.dist_pts) + " away" + (gateTxt ? " · " + gateTxt : "") + "</span></div></div>";
+  const dayTxt = day.type
+    ? '<div class="dayrow"><div><div class="k">Day type</div><div class="stv ' + dayCls + '">' + esc(day.type) + '</div></div><div class="stflip">00:00 ET open <b>' + fmtPx(day.open_0000et) + "</b><br><span>price " + (day.above_open ? "above" : "below") + " open · " + (day.low_before_high ? "low before high" : "high before low")
+      + " · " + esc(day.pos_pct) + "% of range</span></div></div>"
+    : '<div class="dayrow"><div class="k">Day type</div><div class="none">Not available yet today.</div></div>';
+  const rule = '<p class="rule">L2H = price above the 00:00 ET open, low before high, price in the top third of the range. Shorts are skipped on L2H days. H2L and RANGE are tradeable.</p>';
+  const active = sigs.filter((s) => !s.resolved && s.age_hours <= 48);
+  let sigHtml;
+  if (active.length) sigHtml = '<div class="sec">Active signals</div><div class="stack">' + active.map((s) => signalCard(s)).join("") + "</div>";
+  else if (sigs.length) sigHtml = '<div class="sec">No active signal · latest</div><div class="stack">' + signalCard(sigs[0], {compact: true}) + "</div>";
+  else sigHtml = '<p class="none">No Retest WS signals in the detector window.</p>';
+  return '<section class="coinblock"><article class="card coin"><div class="coin-top"><span class="mark">' + esc(name[0]) + '</span><div class="symblock"><div class="sym">' + esc(name)
+    + '</div><div class="chg ' + chgCls + '">' + fmtPct(blk.change_24h_pct) + ' 24h</div></div><div class="px">' + fmtPx(blk.price) + "</div></div>"
+    + '<div class="pills">' + pill(stCls(h1.dir), "1h ST " + (h1.dir || "n/a") + " (gate)") + pill(stCls(h4.dir), "4h ST " + (h4.dir || "n/a") + " (context)") + pill(dayCls, "Day " + (day.type || "n/a")) + "</div>"
+    + stRow("1h Supertrend (10,3) · the gate", h1, "") + stRow("4h Supertrend · context only", h4, "") + dayTxt + status + rule + "</article>" + sigHtml + "</section>";
 }
 
 function liveHtml() {
-  const coins = coinBlocks(state.data).map((item) => coinCard(item.name, item.block)).join("");
-  const forming = candidatesOf(state.data).filter((item) => item._src === "forming");
-  const list = forming.length
-    ? forming.map((item) => signalCard(item, "toggle")).join("")
-    : emptyHtml("No setups right now. The scanner is watching BTC, ETH, SOL.");
-  return '<div class="stack">' + coins + '<h2 class="sec">Forming</h2>' + list + "</div>";
-}
-
-function potentialHtml() {
-  const list = candidatesOf(state.data);
-  if (!list.length) return emptyHtml("No setups right now. The scanner is watching BTC, ETH, SOL.");
-  return '<div class="stack">' + list.map((item) => signalCard(item, "link")).join("") + "</div>";
+  const d = state.data;
+  const parts = ["BTC", "ETH"].filter((c) => d.coins && d.coins[c]).map((c) => coinCard(c, d.coins[c], d.signals.filter((s) => s.coin === c)));
+  const foot = '<p class="foot">Gate: 1h Supertrend (10,3) only. Plan: 50% off at 1R, stop to entry after TP1, at +1.5R the runner stop moves to +1.0R, runner 2R below 1h / 3R on 1h and up. Signals by Retest WS on Hyperliquid candles. Longs are not detected yet.</p>';
+  return '<div class="stack">' + (parts.join("") || '<div class="empty card"><p>No coin data in the feed.</p></div>') + "</div>" + foot;
 }
 
 function callsHtml() {
-  const list = confirmedOf(state.data);
-  if (!list.length) return emptyHtml("No confirmed calls right now. The scanner is watching BTC, ETH, SOL.");
-  return '<div class="stack">' + list.map((item) => signalCard(item, "call")).join("") + "</div>";
-}
-
-function tierKeys(data) {
-  const stats = data && data.tier_stats && typeof data.tier_stats === "object" ? data.tier_stats : {};
-  const keys = ["A", "B", "C"];
-  Object.keys(stats).forEach((key) => {
-    const upper = String(key).toUpperCase();
-    if (!keys.includes(upper) && !keys.includes(key)) keys.push(key);
-  });
-  return keys;
+  const d = state.data;
+  if (!d.signals.length) return '<div class="empty card"><p>No Retest WS signals in the last 48 hours and none open.</p></div>';
+  const act = d.signals.filter((s) => !s.resolved);
+  const done = d.signals.filter((s) => s.resolved);
+  let h = '<p class="foot top">Retest WS signals from the last 48 hours plus anything still open. Tap a card for the full plan.</p>';
+  if (act.length) h += '<div class="sec">Open / running (' + act.length + ')</div><div class="stack">' + act.map((s) => signalCard(s, {compact: true})).join("") + "</div>";
+  if (done.length) h += '<div class="sec sp">Finished (' + done.length + ")</div><div class=\"stack\">" + done.map((s) => signalCard(s, {compact: true})).join("") + "</div>";
+  return h;
 }
 
 function recordHtml() {
-  const cards = tierKeys(state.data).map((tier) => {
-    const hist = tierHist(state.data, tier, null);
-    return '<article class="card stat"><div class="k">Tier ' + esc(tier) + "</div>"
-      + '<div class="big">' + esc(hist ? fmtWin(hist.win_rate) : "–") + "</div>"
-      + '<div class="sub">' + esc(hist ? fmtR(hist.avg_r, true) + " avg" : "No trades") + "</div>"
-      + '<div class="sub">' + esc(hist && isNum(hist.trades) ? Math.round(Number(hist.trades)) + " trades" : "–") + "</div></article>";
-  }).join("");
-  const rows = gradedOf(state.data);
-  const body = rows.length ? rows.map((item) => {
-    const res = resultView(item.result);
-    const side = sideClass(item.side);
-    const rClass = !isNum(item.r) || Number(item.r) === 0 ? "" : Number(item.r) > 0 ? "pos" : "neg";
-    const tier = esc(String(item.tier || "–").toUpperCase());
-    return '<div class="row"><div class="row-top">'
-      + '<span class="res ' + res.kind + '">' + esc(res.label) + "</span>"
-      + '<span class="mark">' + esc(coinLetter(item.symbol)) + "</span>"
-      + '<span class="sym">' + esc(item.symbol || "–") + "</span>"
-      + '<span class="side-txt ' + side + '">' + esc(side === "na" ? (item.side || "–") : side) + "</span>"
-      + '<span class="tier ' + tier + '">' + tier + "</span>"
-      + '<span class="rnum ' + rClass + '">' + esc(fmtR(item.r, true)) + "</span>"
-      + '</div><div class="when">' + esc(fmtTime(item.time)) + "</div></div>";
-  }).join("") : '<div class="row"><p class="pad">No graded calls yet.</p><p class="age-line" data-age></p></div>';
-  return '<div class="stack"><div class="stats">' + cards + '</div><h2 class="sec">Graded</h2><div class="card rows">' + body + "</div></div>";
+  const d = state.data, o = d.signal_outcomes_48h_plus_open || {}, r = d.record || {};
+  const stat = (k, v) => '<div class="card stat"><div class="k">' + k + '</div><div class="sv">' + v + "</div></div>";
+  let h = '<div class="sec">Detector outcomes (last 48 h + open)</div><div class="stats">'
+    + stat("Stopped", o.stopped || 0) + stat("TP1 hit", o.tp1_hit || 0) + stat("Runner hit", o.runner_hit || 0) + "</div>"
+    + '<p class="foot top">Still open: ' + (o.open || 0) + ". Outcomes are the detector's simulation on real Hyperliquid candles with the standing plan. A short window; not a track record.</p>";
+  h += '<div class="sec sp">Paper tracker ($25k paper, R only)</div>';
+  if (!r.available) return h + '<div class="empty card"><p>No paper tracker data available.</p></div>';
+  const bk = r.books || {};
+  const names = {plan: "Plan", plan_trail: "Plan + trail", state: "Market state"};
+  h += '<div class="stats">' + Object.keys(names).map((k) => {
+    const b = bk[k] || {};
+    return '<div class="card stat"><div class="k">' + names[k] + '</div><div class="sv">' + (b.net_R == null ? "–" : fmtR(b.net_R)) + "</div><div class=\"ss\">" + (b.wins || 0) + "/" + (b.closed || 0) + " wins · " + (b.open || 0) + " open</div></div>";
+  }).join("") + "</div>";
+  const closed = (bk.plan || {}).closed || 0;
+  h += '<p class="foot top">Started ' + esc(r.started_et) + " ET · last run " + esc(r.last_run_et) + " ET. " + closed + " closed trades in the plan book so far, so there is no verdict yet (need " + esc(r.min_trades_for_verdict) + "). " + esc(r.note) + "</p>";
+  if (r.trades && r.trades.length) {
+    h += '<div class="sec sp">Plan book trades</div><div class="card rows">' + r.trades.map((t) => {
+      const res = t.status === "closed" ? '<span class="rnum ' + (t.R_net > 0 ? "win" : t.R_net < 0 ? "loss" : "") + '">' + fmtR(t.R_net) + "</span>" : '<span class="rnum">open</span>';
+      return '<div class="row"><div class="row-top"><span class="side short">short</span><span class="sym">' + esc(t.coin) + " " + esc(t.tf) + '</span><span class="stype">' + esc(t.setup) + "</span>" + res + "</div>"
+        + '<div class="when">In ' + esc(t.entry_et) + " ET @ " + fmtPx(t.entry) + " · stop " + fmtPx(t.stop) + " · TP1 " + fmtPx(t.tp1) + (t.exit_et ? " · out " + esc(t.exit_et) + " (" + esc(t.exit_reason) + ")" : "") + " · day " + esc(t.day_type) + " · gate " + esc(t.gate) + "</div></div>";
+    }).join("") + "</div>";
+  }
+  return h;
 }
 
-function detailHtml() {
-  const item = findSetup(state.data, state.detailId);
-  if (!item) return emptyHtml("This setup is no longer on the board.");
-  const view = statusView(item.status);
-  const score = scoreOf(item.checks);
-  const side = sideClass(item.side);
-  const tier = esc(String(item.tier || "–").toUpperCase());
-  const pct = score.total ? Math.round((100 * score.met) / score.total) : 0;
-  const scoreMain = score.total ? score.met + "/" + score.total : "–";
-  const note = view.note ? '<div class="strat">' + esc(view.note) + "</div>" : "";
-  const hist = tierHist(state.data, item.tier, item.hist);
-  const priceCell = (label, value) => '<div><span class="k">' + label + '</span><span class="v">' + esc(value) + "</span></div>";
-  const metaCell = (label, value) => '<div><span class="k">' + label + "</span><b>" + esc(value) + "</b></div>";
-  const why = item.why
-    ? '<h2 class="sec">Why</h2><article class="card summary"><p class="why">' + esc(item.why) + "</p></article>"
-    : "";
-  const histBlock = '<h2 class="sec">Tier ' + tier + ' history</h2><article class="card hist3">'
-    + "<div><b>" + esc(hist ? fmtWin(hist.win_rate) : "–") + "</b><span>win rate</span></div>"
-    + "<div><b>" + esc(hist ? fmtR(hist.avg_r, true) : "–") + "</b><span>avg R</span></div>"
-    + "<div><b>" + esc(hist && isNum(hist.trades) ? String(Math.round(Number(hist.trades))) : "–") + "</b><span>trades</span></div>"
-    + "</article>";
-  return '<div class="stack detail">'
-    + '<article class="card summary bias-' + side + '"><div class="sig-top">'
-    + '<span class="side ' + side + '">' + esc(side === "na" ? (item.side || "–") : side) + "</span>"
-    + '<span class="mark">' + esc(coinLetter(item.symbol)) + "</span>"
-    + '<span class="sym">' + esc(item.symbol || "–") + "</span>"
-    + '<span class="tier ' + tier + '">' + tier + "</span>"
-    + '<span class="badge ' + view.kind + '">' + esc(view.short) + "</span>"
-    + '<span class="score"><b>' + esc(scoreMain) + "</b><small>" + (score.total ? "met" : "no checks") + "</small></span>"
-    + "</div>"
-    + (item.strategy ? '<div class="strat">' + esc(item.strategy) + "</div>" : "")
-    + note
-    + '<div class="meter" aria-hidden="true"><i style="width:' + pct + '%"></i></div>'
-    + '<div class="trio">'
-    + priceCell("Entry", fmtPx(item.entry))
-    + priceCell("Stop", fmtPx(item.stop))
-    + priceCell("TP", fmtPx(item.tp))
-    + "</div>"
-    + '<div class="rhero">' + esc(fmtR(item.r)) + "</div>"
-    + '<div class="meta3">'
-    + metaCell("Stop pts", fmtPts(item.stop_pts))
-    + metaCell("TP pts", fmtPts(item.tp_pts))
-    + metaCell("Invalidation", fmtPx(item.invalidation))
-    + "</div></article>"
-    + '<h2 class="sec">Requirements</h2><article class="card summary">' + checksHtml(item.checks) + "</article>"
-    + why
-    + histBlock
-    + "</div>";
-}
-
-function skeletons() {
-  return '<div class="sk"></div><div class="sk"></div><div class="sk"></div>';
+function levelsHtml() {
+  const d = state.data;
+  const cards = ["BTC", "ETH", "SOL"].filter((c) => d.coins && d.coins[c]).map((c) => {
+    const b = d.coins[c], px = b.price, tr = b.trend || {};
+    const above = (b.key_levels || []).filter((l) => l.price > px).sort((a, z) => a.price - z.price).slice(0, 4).reverse();
+    const below = (b.key_levels || []).filter((l) => l.price <= px).sort((a, z) => z.price - a.price).slice(0, 4);
+    const rows = (list) => list.length ? list.map((l) => '<div class="lv"><span class="lv-px">' + fmtPx(l.price) + '</span><span class="lv-name">' + esc(l.label) + '</span><span class="lv-d">' + fmtPts(Math.abs(l.price - px)) + "</span></div>").join("") : '<p class="none">None nearby.</p>';
+    const chgCls = !isNum(b.change_24h_pct) ? "" : b.change_24h_pct > 0 ? "up" : "down";
+    const tw = (v) => v === "up" ? "Up" : v === "down" ? "Down" : "Mixed";
+    return '<article class="card coin"><div class="coin-top"><span class="mark">' + esc(c[0]) + '</span><div class="symblock"><div class="sym">' + esc(c) + '</div><div class="chg ' + chgCls + '">' + fmtPct(b.change_24h_pct) + '</div></div><div class="px">' + fmtPx(px) + "</div></div>"
+      + '<div class="pills">' + pill(tr.h1 || "", "1h EMA " + tw(tr.h1)) + pill(tr.h4 || "", "4h EMA " + tw(tr.h4)) + "</div>"
+      + '<div class="k sp2">Above</div>' + rows(above) + '<div class="k sp">Below</div>' + rows(below) + "</article>";
+  });
+  return '<p class="foot top">Reference levels: round numbers, EMAs, prior-day and session highs/lows, 1h swings. Context only; the Live tab is the system.</p><div class="stack">' + cards.join("") + "</div>";
 }
 
 function errorHtml() {
-  return '<div class="empty"><p>Couldn’t load scanner data.</p>'
-    + '<button type="button" class="retry" data-act="retry">Try again</button></div>';
+  return '<div class="empty card"><p>Could not load the feed.</p><p class="age-line" data-age></p><button type="button" class="retry" data-act="retry">Try again</button></div>';
 }
-
 function viewHtml() {
-  if (!state.data) return state.error ? errorHtml() : skeletons();
-  if (state.detailId) return detailHtml();
-  if (state.tab === "potential") return potentialHtml();
+  if (!state.data) return state.error ? errorHtml() : '<div class="stack"><div class="sk"></div><div class="sk"></div></div>';
   if (state.tab === "calls") return callsHtml();
   if (state.tab === "record") return recordHtml();
+  if (state.tab === "levels") return levelsHtml();
   return liveHtml();
 }
 
-function headerHtml() {
-  const onDetail = !!state.detailId;
-  const detail = onDetail && state.data ? findSetup(state.data, state.detailId) : null;
-  const titles = {
-    live: "Setup Scanner",
-    potential: "Potential trades",
-    calls: "Calls",
-    record: "Track record",
-  };
-  const title = onDetail ? (detail ? String(detail.symbol || "Setup") : "Setup") : (titles[state.tab] || "Setup Scanner");
-  const kicker = state.tab === "live" ? "Live · BTC ETH SOL" : "BTC · ETH · SOL";
-  const left = onDetail
-    ? '<button type="button" class="back" data-act="back">‹ Back</button>'
-    : '<p class="kicker">' + kicker + "</p>";
-  return '<div class="top-row">' + left + '<a class="hub" href="../">Hub</a></div>'
-    + '<div class="title-row"><h1 id="title">' + esc(title) + "</h1>"
-    + '<button type="button" class="icon-btn' + (state.fetching ? " spin" : "") + '" id="refresh" data-act="refresh" aria-label="Refresh">'
-    + REFRESH_SVG + "</button></div>"
-    + '<p class="age" id="age"></p>';
-}
-
-function paintAge() {
-  const nodes = document.querySelectorAll("#age, [data-age]");
-  if (!state.data) {
-    nodes.forEach((el) => {
-      if (el.id === "age") el.textContent = state.loading ? "Loading…" : "Last update unknown";
-      el.classList.remove("stale");
-    });
-    return;
-  }
-  const info = ageInfo(state.data.updated_at);
-  nodes.forEach((el) => {
-    el.textContent = info.text;
-    el.classList.toggle("stale", !!info.stale);
-  });
-}
-
-function paintTabs() {
-  document.querySelectorAll(".tabbar button").forEach((btn) => {
-    const on = btn.dataset.tab === state.tab;
-    btn.classList.toggle("on", on);
-    btn.setAttribute("aria-selected", on ? "true" : "false");
-  });
-  const dot = document.getElementById("ready-dot");
-  if (!dot) return;
-  const ready = !!(state.data && candidatesOf(state.data).some((item) => statusRank(item.status) === 0));
-  dot.hidden = !ready;
-}
-
-function setSpin(on) {
-  const btn = document.getElementById("refresh");
-  if (btn) btn.classList.toggle("spin", !!on);
-}
-
 function paintChrome() {
-  const mode = state.detailId
-    ? "d:" + state.tab + ":" + state.detailId + ":" + (state.data ? "y" : "n")
-    : "t:" + state.tab;
-  const head = document.getElementById("head");
-  if (head && mode !== state.chromeMode) {
-    state.chromeMode = mode;
-    head.innerHTML = headerHtml();
+  const title = document.getElementById("title"); if (title) title.textContent = TITLES[state.tab] || "Setup Scanner";
+  const info = state.data ? ageInfo(state.data.updated_at) : {text: state.loading ? "Loading…" : "Last update unknown", stale: !state.loading && state.error};
+  const age = document.getElementById("age");
+  if (age) { age.textContent = info.text; age.classList.toggle("stale", !!info.stale); }
+  const bar = document.getElementById("stale");
+  if (bar) {
+    const show = state.data && info.stale;
+    bar.hidden = !show;
+    if (show) bar.textContent = "STALE DATA · the feed is " + (info.mins >= 120 ? Math.floor(info.mins / 60) + " h" : info.mins + " min") + " old (limit 30 min). Prices and signals below may be out of date. Do not trade from this page until it refreshes.";
   }
-  paintAge();
-  paintTabs();
-  const banner = document.getElementById("banner");
-  if (banner) banner.hidden = !state.sample;
+  document.querySelectorAll(".tabbar button").forEach((b) => { const on = b.dataset.tab === state.tab; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+  const dot = document.getElementById("ready-dot");
+  if (dot) dot.hidden = !(state.data && state.data.signals.some((s) => !s.resolved && !s.skip && s.status === "open" && s.age_hours <= 48 && !s.late));
+  const rb = document.getElementById("refresh") || document.querySelector("[data-act=refresh]");
+  if (rb) rb.classList.toggle("spin", !!state.fetching);
 }
 
-function render(opts) {
-  const main = document.getElementById("main");
-  if (!main) return;
+function render(reset) {
+  const main = document.getElementById("main"); if (!main) return;
   const y = main.scrollTop;
-  const key = [state.detailId || "", state.tab, state.data ? "1" : "0", state.error ? "e" : ""].join("|");
-  const changed = key !== state.viewKey;
-  state.viewKey = key;
+  const key = [state.tab, state.data ? "1" : "0", state.error ? "e" : ""].join("|");
+  const changed = key !== state.viewKey; state.viewKey = key;
+  const openIds = Array.from(main.querySelectorAll("details[open]")).map((el) => el.dataset.k);
   main.innerHTML = '<div class="' + (changed ? "view" : "") + '">' + viewHtml() + "</div>";
-  main.scrollTop = opts && opts.resetScroll ? 0 : y;
-  paintAge();
-}
-
-function apply(data, sample) {
-  let sig = "";
-  try {
-    sig = JSON.stringify(data);
-  } catch (err) {
-    sig = String(Date.now());
-  }
-  sig += sample ? "|s" : "|l";
-  const same = sig === state.sig;
-  state.data = data;
-  state.sample = !!sample;
-  state.sig = sig;
-  state.loading = false;
-  state.error = false;
-  state.fetching = false;
-  state.fetchedAt = Date.now();
-  setSpin(false);
+  main.scrollTop = reset ? 0 : y;
   paintChrome();
-  if (!same) render({resetScroll: false});
-  else paintAge();
 }
 
 async function load() {
-  state.fetching = true;
-  setSpin(true);
+  state.fetching = true; paintChrome();
   try {
     const res = await fetch(DATA_URL + "?t=" + Date.now(), {cache: "no-store"});
     if (!res.ok) throw new Error(String(res.status));
     const json = await res.json();
-    if (!json || typeof json !== "object" || Array.isArray(json)) throw new Error("shape");
-    apply(json, false);
-    return;
+    if (!json || json.version !== 2 || !json.coins || !Array.isArray(json.signals)) throw new Error("shape");
+    const sig = JSON.stringify(json);
+    const same = sig === state.sig;
+    state.data = json; state.sig = sig; state.error = false; state.loading = false;
+    state.fetching = false; state.fetchedAt = Date.now();
+    if (!same) render(false);
   } catch (err) {
-    // A dropped connection keeps the last live board. A missing or invalid file falls back to the sample.
-    const offline = err instanceof TypeError;
-    if (offline && state.data && !state.sample) {
-      state.fetching = false;
-      setSpin(false);
-      return;
-    }
+    state.fetching = false; state.loading = false;
+    if (!state.data) state.error = true;
+    render(false);
   }
-  try {
-    const res = await fetch(SAMPLE_URL + "?t=" + Date.now(), {cache: "no-store"});
-    if (!res.ok) throw new Error("sample");
-    const json = await res.json();
-    if (!json || typeof json !== "object" || Array.isArray(json)) throw new Error("shape");
-    apply(json, true);
-  } catch (err) {
-    state.loading = false;
-    state.fetching = false;
-    state.error = !state.data;
-    setSpin(false);
-    if (!state.data) {
-      paintChrome();
-      render({resetScroll: false});
-    }
-  }
-}
-
-function applyHash(initial) {
-  let h = "";
-  try {
-    h = decodeURIComponent((location.hash || "").replace(/^#/, ""));
-  } catch (err) {
-    h = "";
-  }
-  if (h.startsWith("setup/")) {
-    state.detailId = h.slice(6);
-    if (initial) state.tab = "potential";
-  } else {
-    state.detailId = null;
-    state.tab = h === "potential" || h === "calls" || h === "record" ? h : "live";
-  }
-}
-
-function onClick(event) {
-  const el = event.target.closest("[data-act]");
-  if (!el) return;
-  const act = el.dataset.act;
-  if (act === "tab") {
-    location.hash = el.dataset.tab || "live";
-    return;
-  }
-  if (act === "open") {
-    location.hash = "setup/" + encodeURIComponent(el.dataset.id || "");
-    return;
-  }
-  if (act === "toggle") {
-    const id = el.dataset.id || "";
-    const card = el.closest(".sig");
-    const fold = card && card.querySelector(".fold");
-    if (state.open.has(id)) state.open.delete(id);
-    else state.open.add(id);
-    const open = state.open.has(id);
-    if (fold) {
-      fold.classList.toggle("open", open);
-      el.setAttribute("aria-expanded", open ? "true" : "false");
-      const chev = el.querySelector(".chev");
-      if (chev) chev.className = open ? "chev up" : "chev down";
-      return;
-    }
-    render({resetScroll: false});
-    return;
-  }
-  if (act === "back") {
-    location.hash = state.tab || "potential";
-    return;
-  }
-  if (act === "refresh" || act === "retry") load();
-}
-
-function bindPull() {
-  const main = document.getElementById("main");
-  const ptr = document.getElementById("ptr");
-  if (!main || !ptr) return;
-  let pull = null;
-  const hide = () => {
-    ptr.hidden = true;
-    ptr.classList.remove("go");
-  };
-  main.addEventListener("touchstart", (event) => {
-    if (main.scrollTop > 2) {
-      pull = null;
-      return;
-    }
-    pull = {y: event.touches[0].clientY, dy: 0};
-  }, {passive: true});
-  main.addEventListener("touchmove", (event) => {
-    if (!pull) return;
-    pull.dy = event.touches[0].clientY - pull.y;
-    if (pull.dy > 18 && main.scrollTop <= 2) {
-      ptr.hidden = false;
-      const go = pull.dy > 72;
-      ptr.textContent = go ? "Release to refresh" : "Pull to refresh";
-      ptr.classList.toggle("go", go);
-    } else {
-      hide();
-    }
-  }, {passive: true});
-  const end = () => {
-    const go = ptr.classList.contains("go");
-    hide();
-    pull = null;
-    if (go) load();
-  };
-  main.addEventListener("touchend", end);
-  main.addEventListener("touchcancel", () => {
-    hide();
-    pull = null;
-  });
-}
-
-function boot() {
-  document.addEventListener("click", onClick);
-  window.addEventListener("hashchange", () => {
-    applyHash(false);
-    paintChrome();
-    render({resetScroll: true});
-  });
-  bindPull();
-  applyHash(true);
   paintChrome();
-  render({resetScroll: true});
-  load();
-  setInterval(load, POLL_MS);
-  setInterval(paintAge, 15000);
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible" && Date.now() - state.fetchedAt > 15000) load();
-  });
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
-  }
 }
 
-window.__scanner = {
-  splitLevels,
-  candidatesOf,
-  confirmedOf,
-  gradedOf,
-  scoreOf,
-  ageInfo,
-  groupChecks,
-  isNonFinalStatus,
-  passState,
-  statusRank,
-  tierRank,
-  fmtPx,
-  fmtR,
-};
-
-boot();
+function setTab(t) { state.tab = TITLES[t] ? t : "live"; if (location.hash.slice(1) !== state.tab) history.replaceState(null, "", "#" + state.tab); render(true); }
+function onClick(ev) {
+  const el = ev.target.closest("[data-act]"); if (!el) return;
+  const act = el.dataset.act;
+  if (act === "tab") setTab(el.dataset.tab);
+  else if (act === "refresh" || act === "retry") load();
+}
+function bindPull() {
+  const main = document.getElementById("main"), ptr = document.getElementById("ptr"); let y0 = null, pull = 0;
+  main.addEventListener("touchstart", (e) => { y0 = main.scrollTop <= 0 ? e.touches[0].clientY : null; pull = 0; }, {passive: true});
+  main.addEventListener("touchmove", (e) => { if (y0 == null) return; pull = e.touches[0].clientY - y0; ptr.hidden = pull < 24; ptr.textContent = pull > 90 ? "Release to refresh" : "Pull to refresh"; }, {passive: true});
+  main.addEventListener("touchend", () => { ptr.hidden = true; if (y0 != null && pull > 90) load(); y0 = null; pull = 0; });
+}
+function boot() {
+  const h = location.hash.slice(1); if (TITLES[h]) state.tab = h;
+  document.addEventListener("click", onClick);
+  window.addEventListener("hashchange", () => { const t = location.hash.slice(1); if (TITLES[t] && t !== state.tab) setTab(t); });
+  bindPull(); paintChrome(); render(true); load();
+  setInterval(() => { if (!document.hidden) load(); }, POLL_MS);
+  setInterval(paintChrome, 15000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+  window.addEventListener("pageshow", () => load());
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
