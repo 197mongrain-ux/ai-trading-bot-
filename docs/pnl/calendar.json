@@ -1,12 +1,12 @@
 {
  "address": "0x052091F7bc55779D8D83546D8B9BCf9A9956d541",
  "network": "mainnet",
- "generated_ms": 1797393836723,
- "generated_et": "2026-12-15 23:03:56",
+ "generated_ms": 1797412068215,
+ "generated_et": "2026-12-16 04:07:48",
  "history_days": 90,
  "history_from_et": "2026-10-06 23:58",
  "kpis": {
-  "today": 11.92,
+  "today": 0,
   "week": 52.87,
   "mtd": -82.57,
   "all_time": 77.92,
@@ -17,7 +17,7 @@
   "open_upnl": 0.0,
   "equity_spot_usdc": 1362.692718,
   "perp_account_value": 0.0,
-  "today_key": "2026-12-15",
+  "today_key": "2026-12-16",
   "week_start": "2026-12-14"
  },
  "days": {
