@@ -1,8 +1,8 @@
 {
  "address": "0x052091F7bc55779D8D83546D8B9BCf9A9956d541",
  "network": "mainnet",
- "generated_ms": 1797316949558,
- "generated_et": "2026-12-15 01:42:29",
+ "generated_ms": 1797380496448,
+ "generated_et": "2026-12-15 19:21:36",
  "history_days": 90,
  "history_from_et": "2026-10-06 23:58",
  "kpis": {
@@ -14,9 +14,9 @@
   "wins": 22,
   "losses": 36,
   "closed": 58,
-  "open_upnl": 0.0,
-  "equity_spot_usdc": 1350.675872,
-  "perp_account_value": 0.0,
+  "open_upnl": 11.39,
+  "equity_spot_usdc": 1375.00871,
+  "perp_account_value": 75.15,
   "today_key": "2026-12-15",
   "week_start": "2026-12-14"
  },
@@ -2344,7 +2344,46 @@
    "day": "2026-12-14"
   }
  ],
- "positions": [],
+ "positions": [
+  {
+   "coin": "ETH",
+   "side": "short",
+   "size": 0.4555,
+   "entry": 1406.3,
+   "exit": 1376.6,
+   "stop": 1406.3,
+   "risk": 0.0,
+   "initial_stop": 1406.3,
+   "initial_risk": 0.0,
+   "final_risk": 0.0,
+   "fees": 0.6437,
+   "gross": 13.5254,
+   "net": 12.8817,
+   "r_mult": null,
+   "open_ms": 1797365519771,
+   "close_ms": null,
+   "open_et": "2026-12-15 15:11",
+   "close_et": null,
+   "exit_type": "TP",
+   "n_fills": 2,
+   "partial_history": false,
+   "status": "open",
+   "id": "ETH-20261215-1511",
+   "open_oids": [
+    635744814470
+   ],
+   "close_oids": [
+    635744850354
+   ],
+   "upnl": 11.3875,
+   "mark": 1381.25,
+   "liq": 1515.9737478746,
+   "leverage": "10x isolated",
+   "target": 1317.2,
+   "funding_since_open": 0.063623,
+   "net_if_closed_now": 10.7438
+  }
+ ],
  "pending": [],
  "excluded_bot": {
   "rule": "bot entry order ids (Model B, post-only Alo entries Oct 6-9 2026, matched to bot journal)",
