@@ -22,6 +22,7 @@
  "BTC-20261211-1245": "No notes recorded",
  "BTC-20261214-0617": "No notes recorded",
  "BTC-20261214-1955": "No notes recorded",
+ "BTC-20261216-1121": "No notes recorded",
  "ETH-20261111-1034": "Setup (Nov 2 template trade): ETH short, mirrored on Hyperliquid. Entry 2,075.5, initial stop 2,116.5 (risk $182.86), TP 2,004.3. Propr: short 4.46 at 10x, filled 10:34 AM ET Nov 11.\nExit: Propr auto-closed the position at market at 2,065.6 at 5:31 PM ET when the account hit the Step 1 +5% equity target ($26,250). This was not a stop or take-profit fill, and not a discretionary close. The Hyperliquid mirror was left open (stop later moved to breakeven at 2,075).\nResult: +$44.15 gross, $5.53 fees, +$0.60 funding, +$39.22 net, about +0.21R.\nStep 2 then started at a fresh $25,000 balance, with a new +10% target of $27,500.",
  "ETH-20261215-1511": "No notes recorded",
  "SOL-20261103-0924": "Long hold but the setup was right. Mirrored on both accounts, all TPs hit, a no-loss day.",
