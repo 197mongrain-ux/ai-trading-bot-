@@ -276,7 +276,7 @@
   "chart_tf": "15m",
   "img_v": "80e50c31",
   "reason": "Take profit",
-  "management": "Entered short at 96.520 (Nov 4 9:41 PM). Initial stop 98.400, target 91.200. Target moved 91.200 \u2192 94.190 at 9:41 PM. Target moved 94.190 \u2192 92.450 at 9:41 PM. Target moved 92.450 \u2192 91.200 at Nov 5 1:21 AM. Take-profit hit at 91.192 (Nov 5 10:10 AM). Held 12h 28m."
+  "management": "Entered short at 96.520 (Nov 4 9:41 PM). Initial stop 98.400, target 94.190. Target moved 94.190 \u2192 91.200 at 9:41 PM. Target moved 91.200 \u2192 92.450 at 9:41 PM. Target moved 92.450 \u2192 91.200 at Nov 5 1:21 AM. Take-profit hit at 91.192 (Nov 5 10:10 AM). Held 12h 28m."
  },
  {
   "id": "BTC-20261108-2116",
@@ -814,7 +814,7 @@
   "exit": 46514.9345723497,
   "stop": 46943.0,
   "initial_stop": 47670.0,
-  "target": 46110.0,
+  "target": 45330.0,
   "risk": 230.01,
   "fees": 6.6631,
   "funding": 1.0183,
@@ -832,9 +832,9 @@
   "mfe_r": 1.78,
   "mae_r": 0.68,
   "chart_tf": "15m",
-  "img_v": "4edeedc1",
+  "img_v": "a6bc240f",
   "reason": "Stop loss",
-  "management": "Entered short at 46,943.0 (Dec 10 7:30 PM). Initial stop 47,670.0, target 45,330.0. Stop moved to breakeven: 47,670.0 \u2192 46,943.0 at Dec 11 9:43 AM. Target moved 45,330.0 \u2192 46,110.0 at 7:30 PM. Stop hit at 46,514.9 (Dec 11 10:53 AM). Held 15h 23m."
+  "management": "Entered short at 46,943.0 (Dec 10 7:30 PM). Initial stop 47,670.0, target 46,110.0. Stop moved to breakeven: 47,670.0 \u2192 46,943.0 at Dec 11 9:43 AM. Target moved 46,110.0 \u2192 45,330.0 at 7:30 PM. Stop hit at 46,514.9 (Dec 11 10:53 AM). Held 15h 23m."
  },
  {
   "id": "BTC-20261211-1245",
@@ -928,5 +928,36 @@
   "img_v": "7a536f5c",
   "reason": "Take profit",
   "management": "Entered short at 45,615.0 (Dec 14 7:55 PM). Initial stop 46,667.2, target 44,722.8. Stop moved to breakeven: 46,667.2 \u2192 45,615.0 at 11:08 PM. Stop trailed into profit: 45,615.0 \u2192 44,722.8 at Dec 15 1:30 AM. Target moved 44,722.8 \u2192 43,765.7 at 7:55 PM. Take-profit hit at 44,231.5 (Dec 15 1:41 AM). Held 5h 45m."
+ },
+ {
+  "id": "ETH-20261215-1511",
+  "coin": "ETH",
+  "side": "short",
+  "size": 6.1981,
+  "entry": 1406.3,
+  "exit": 1374.350004033494,
+  "stop": 1374.6,
+  "initial_stop": 1438.0,
+  "target": 1311.2,
+  "risk": 196.48,
+  "fees": 6.4781,
+  "funding": 1.5179,
+  "gross": 198.0293,
+  "net": 193.069,
+  "r_mult": 0.98,
+  "r_gross": 1.01,
+  "open_ms": 1797365519251,
+  "close_ms": 1797415999443,
+  "open_et": "2026-12-15 15:11",
+  "close_et": "2026-12-16 05:13",
+  "result": "WIN",
+  "exit_type": "SL",
+  "note": "No notes recorded",
+  "mfe_r": 1.76,
+  "mae_r": 0.26,
+  "chart_tf": "15m",
+  "img_v": "021f84da",
+  "reason": "Stop loss",
+  "management": "Entered short at 1,406.3 (Dec 15 3:11 PM). Initial stop 1,438.0, target 1,374.6. Stop moved to breakeven: 1,438.0 \u2192 1,406.3 at Dec 16 4:07 AM. Stop trailed into profit: 1,406.3 \u2192 1,374.6 at Dec 16 4:20 AM. Target moved 1,374.6 \u2192 1,311.2 at 3:12 PM. Stop hit at 1,374.4 (Dec 16 5:13 AM). Held 14h 1m."
  }
 ]
