@@ -1,48 +1,12 @@
 {
- "updated": "2026-12-18 5:07 AM ET",
- "note": "BTC 15m Round+FVG short filled on both books Dec 18, 1:57 AM ET. Hyperliquid TP1 filled 4:52 AM ET: 0.02833 @ 44,375. Runner 0.02833 short @ 44,878. Stop moved to entry 44,878 (oid 638079590616, size 0.02833). +1.5R trigger 44,172 (runner stop to +1.0R / 44,407 once reached, watcher-managed, not an order), runner TP 2R 0.02833 @ 43,936 (oid 637990117133). Propr TP1 filled 5:00 AM ET: 0.2605 @ 44,345. Runner 0.26051 short @ 44,864.54. Stop moved to entry 44,864.54 (urn:prp-order:GC7bBudmTLD5, size 0.26051); old stop 45,379 cancelled. +1.5R trigger 44,093 (runner stop to 44,350, watcher-managed), runner TP 2R 0.26051 @ 43,835 (urn:prp-order:xEYnCSkFkkpp). Read-only: the board never places or changes orders.",
- "coins": {
-  "BTC": {
-   "lev": 10,
-   "legs": [
-    {
-     "name": "BTC 15m Round+FVG short Dec 18",
-     "entry": 44878,
-     "size": 0.02833,
-     "entry_oid": 637990078638,
-     "sl": 44878,
-     "sl_oid": 638079590616,
-     "managed": "book",
-     "tps": [
-      {
-       "label": "Runner \u00b7 2R \u00b7 43,936",
-       "px": 43936,
-       "sz": 0.02833,
-       "oid": 637990117133
-      }
-     ]
-    }
-   ]
-  }
- },
+ "updated": "2026-12-18 8:21 AM ET",
+ "note": "BTC 15m Round+FVG short Dec 18. Hyperliquid closed: TP1 0.02833 @ 44,375 at 4:52 AM ET, runner TP 0.02833 @ 43,925 at 8:17 AM ET. HL flat. Propr runner still open: 0.26051 short @ 44,864.54, stop at entry 44,864.54 (urn:prp-order:GC7bBudmTLD5), runner TP 43,835 (urn:prp-order:xEYnCSkFkkpp). Propr TP1 filled 5:00 AM ET 0.2605 @ 44,345. Read-only: the board never places or changes orders.",
+ "coins": {},
  "books": {
   "hyperliquid": {
    "coin": "BTC",
-   "side": "short",
-   "size": 0.02833,
-   "entry": 44878,
-   "leverage": "10x isolated",
-   "stop": 44878,
-   "stop_pts": 0,
-   "stop_oid": 638079590616,
-   "tp1": 44407,
-   "tp1_size": 0.02833,
-   "tp1_oid": 637990096998,
-   "trail_15r": 44172,
-   "runner_tp_2r": 43936,
-   "runner_size": 0.02833,
-   "runner_oid": 637990117133,
-   "tp1_filled": "2026-12-18 4:52 AM ET 0.02833 @ 44375"
+   "side": "flat",
+   "closed": "runner TP 8:17 AM ET 0.02833 @ 43925"
   },
   "propr": {
    "account": "urn:prp-account:he3H8o1kDXaY",
