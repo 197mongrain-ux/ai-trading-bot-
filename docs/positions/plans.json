@@ -1,31 +1,15 @@
 {
- "updated": "2026-12-18 8:21 AM ET",
- "note": "BTC 15m Round+FVG short Dec 18. Hyperliquid closed: TP1 0.02833 @ 44,375 at 4:52 AM ET, runner TP 0.02833 @ 43,925 at 8:17 AM ET. HL flat. Propr runner still open: 0.26051 short @ 44,864.54, stop at entry 44,864.54 (urn:prp-order:GC7bBudmTLD5), runner TP 43,835 (urn:prp-order:xEYnCSkFkkpp). Propr TP1 filled 5:00 AM ET 0.2605 @ 44,345. Read-only: the board never places or changes orders.",
+ "updated": "2026-12-18 8:39 AM ET",
+ "note": "Both books flat. BTC 15m Round+FVG short Dec 18 closed. Hyperliquid: TP1 0.02833 @ 44,375 at 4:52 AM ET, runner TP 0.02833 @ 43,925 at 8:17 AM ET, net +$39.07. Propr: TP1 0.2605 @ 44,345 at 5:00 AM ET, runner TP 0.26051 @ 43,817.50 at 8:36 AM ET. No open positions or working orders. Read-only: the board never places or changes orders.",
  "coins": {},
  "books": {
   "hyperliquid": {
    "coin": "BTC",
-   "side": "flat",
-   "closed": "runner TP 8:17 AM ET 0.02833 @ 43925"
+   "side": "flat"
   },
   "propr": {
-   "account": "urn:prp-account:he3H8o1kDXaY",
    "coin": "BTC",
-   "side": "short",
-   "size": 0.26051,
-   "entry": 44864.541679,
-   "leverage": "6x",
-   "stop": 44864.54,
-   "stop_pts": 0,
-   "stop_oid": "urn:prp-order:GC7bBudmTLD5",
-   "tp1": 44350,
-   "tp1_size": 0.2605,
-   "tp1_oid": "urn:prp-order:KFZyF1QMPBuB",
-   "trail_15r": 44093,
-   "runner_tp_2r": 43835,
-   "runner_size": 0.26051,
-   "runner_oid": "urn:prp-order:xEYnCSkFkkpp",
-   "tp1_filled": "2026-12-18 5:00 AM ET 0.2605 @ 44345"
+   "side": "flat"
   }
  }
 }
