@@ -26,7 +26,7 @@
   "mfe_r": null,
   "mae_r": null,
   "chart_tf": "15m",
-  "img_v": "b4f735a5",
+  "img_v": "67828869",
   "reason": "Manual (market)",
   "management": "Entered short at 80,090.0 (Oct 26 5:35 PM). Initial stop 80,420.0, target 79,350.0. Closed manually at market at 79,706.0 (11:26 PM). Held 5h 51m."
  },
@@ -550,8 +550,8 @@
   "result": "WIN",
   "exit_type": "TP",
   "note": "[Tier B]\nWhat: Short 0.218 BTC @ 60,349 (10x cross; planned price risk $174.62, ~0.68% of realized balance).\nWhy: Same Tier B short as the Hyperliquid copy. Limit in the 60,350 area (swept equal lows / 15m flipped level ~60,370). Take-profit front-ran Sunday's London low / PDL at 58,212.\nChris: \"If risk is well managed, a B-tier setup can be a good payday. This was my best trade since eval start.\"\nTrigger: Marketable/taker open Nov 29 at 8:15 PM ET at 60,349, alongside the Hyperliquid fill.\nLevels: Entry 60,349; stop 61,150; TP 58,225 (~2.62R planned). Brackets left unchanged (\"Leave for now\").\nFlow read: On Nov 30 price worked down through the 58,400\u201358,250 bid area and swept 58,212 (PDL). Around 1:29 PM ET, with ~90% of the move to target in hand, levels were left as-is to let the TP play out.\nExit reason: Take-profit hit Nov 30 at 2:18:09 PM ET at 58,223 (2 pts through the 58,225 trigger). +$457.20 net after fees and +$1.42 funding, +2.62R. No leftover orders.",
-  "mfe_r": 2.81,
-  "mae_r": 0.34,
+  "mfe_r": null,
+  "mae_r": null,
   "chart_tf": "15m",
   "img_v": "007f6f47",
   "reason": "Take profit",
@@ -814,7 +814,7 @@
   "exit": 46514.9345723497,
   "stop": 46943.0,
   "initial_stop": 47670.0,
-  "target": 45330.0,
+  "target": 46110.0,
   "risk": 230.01,
   "fees": 6.6631,
   "funding": 1.0183,
@@ -832,9 +832,9 @@
   "mfe_r": 1.78,
   "mae_r": 0.68,
   "chart_tf": "15m",
-  "img_v": "a6bc240f",
+  "img_v": "4edeedc1",
   "reason": "Stop loss",
-  "management": "Entered short at 46,943.0 (Dec 10 7:30 PM). Initial stop 47,670.0, target 46,110.0. Stop moved to breakeven: 47,670.0 \u2192 46,943.0 at Dec 11 9:43 AM. Target moved 46,110.0 \u2192 45,330.0 at 7:30 PM. Stop hit at 46,514.9 (Dec 11 10:53 AM). Held 15h 23m."
+  "management": "Entered short at 46,943.0 (Dec 10 7:30 PM). Initial stop 47,670.0, target 45,330.0. Stop moved to breakeven: 47,670.0 \u2192 46,943.0 at Dec 11 9:43 AM. Target moved 45,330.0 \u2192 46,110.0 at 7:30 PM. Stop hit at 46,514.9 (Dec 11 10:53 AM). Held 15h 23m."
  },
  {
   "id": "BTC-20261211-1245",
@@ -845,7 +845,7 @@
   "exit": 47765.65438122239,
   "stop": 47760.0,
   "initial_stop": 47760.0,
-  "target": 45216.0,
+  "target": 46064.0,
   "risk": 257.23,
   "fees": 12.9238,
   "funding": 2.3244,
@@ -863,9 +863,9 @@
   "mfe_r": 0.61,
   "mae_r": 1.1,
   "chart_tf": "15m",
-  "img_v": "3dd6ff5e",
+  "img_v": "1c38146f",
   "reason": "Stop loss",
-  "management": "Entered short at 46,912.0 (Dec 11 12:45 PM). Initial stop 47,760.0, target 46,064.0. Target moved 46,064.0 \u2192 45,216.0 at 12:45 PM. Stop hit at 47,765.7 (Dec 12 4:12 AM). Held 15h 27m."
+  "management": "Entered short at 46,912.0 (Dec 11 12:45 PM). Initial stop 47,760.0, target 45,216.0. Target moved 45,216.0 \u2192 46,064.0 at 12:45 PM. Stop hit at 47,765.7 (Dec 12 4:12 AM). Held 15h 27m."
  },
  {
   "id": "BTC-20261214-0617",
@@ -987,7 +987,7 @@
   "mfe_r": 0.31,
   "mae_r": 1.06,
   "chart_tf": "15m",
-  "img_v": "d37dd6bf",
+  "img_v": "697287ec",
   "reason": "Stop loss",
   "management": "Entered short at 42,871.0 (Dec 16 11:21 AM). Initial stop 44,105.0, target 41,637.0. Target moved 41,637.0 \u2192 40,403.0 at 11:25 AM. Stop hit at 44,111.2 (4:26 PM). Held 5h 5m."
  }
