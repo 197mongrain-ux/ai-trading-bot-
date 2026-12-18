@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-18 5:00 AM ET",
- "note": "BTC 15m Round+FVG short filled on both books Dec 18, 1:57 AM ET. Hyperliquid TP1 filled 4:52 AM ET: 0.02833 @ 44,375. Runner 0.02833 short @ 44,878. Stop moved to entry 44,878 (oid 638079590616, size 0.02833); old stop 45,349 cancelled. +1.5R trigger 44,172 (runner stop to +1.0R / 44,407 once reached, watcher-managed, not an order), runner TP 2R 0.02833 @ 43,936 (oid 637990117133). Propr: 0.52101 BTC short @ 44,864.54, 6x, stop 45,379 (urn:prp-order:Wyw52NMGGtsA, 514.5 pts), TP1 50% 0.2605 @ 44,350 (urn:prp-order:KFZyF1QMPBuB); after TP1 fills, move stop to entry 44,864.54. +1.5R trigger 44,093 (runner stop to 44,350, watcher-managed), runner TP 2R 0.26051 @ 43,835 (urn:prp-order:xEYnCSkFkkpp). Read-only: the board never places or changes orders.",
+ "updated": "2026-12-18 5:07 AM ET",
+ "note": "BTC 15m Round+FVG short filled on both books Dec 18, 1:57 AM ET. Hyperliquid TP1 filled 4:52 AM ET: 0.02833 @ 44,375. Runner 0.02833 short @ 44,878. Stop moved to entry 44,878 (oid 638079590616, size 0.02833). +1.5R trigger 44,172 (runner stop to +1.0R / 44,407 once reached, watcher-managed, not an order), runner TP 2R 0.02833 @ 43,936 (oid 637990117133). Propr TP1 filled 5:00 AM ET: 0.2605 @ 44,345. Runner 0.26051 short @ 44,864.54. Stop moved to entry 44,864.54 (urn:prp-order:GC7bBudmTLD5, size 0.26051); old stop 45,379 cancelled. +1.5R trigger 44,093 (runner stop to 44,350, watcher-managed), runner TP 2R 0.26051 @ 43,835 (urn:prp-order:xEYnCSkFkkpp). Read-only: the board never places or changes orders.",
  "coins": {
   "BTC": {
    "lev": 10,
@@ -48,19 +48,20 @@
    "account": "urn:prp-account:he3H8o1kDXaY",
    "coin": "BTC",
    "side": "short",
-   "size": 0.52101,
+   "size": 0.26051,
    "entry": 44864.541679,
    "leverage": "6x",
-   "stop": 45379,
-   "stop_pts": 514.5,
-   "stop_oid": "urn:prp-order:Wyw52NMGGtsA",
+   "stop": 44864.54,
+   "stop_pts": 0,
+   "stop_oid": "urn:prp-order:GC7bBudmTLD5",
    "tp1": 44350,
    "tp1_size": 0.2605,
    "tp1_oid": "urn:prp-order:KFZyF1QMPBuB",
    "trail_15r": 44093,
    "runner_tp_2r": 43835,
    "runner_size": 0.26051,
-   "runner_oid": "urn:prp-order:xEYnCSkFkkpp"
+   "runner_oid": "urn:prp-order:xEYnCSkFkkpp",
+   "tp1_filled": "2026-12-18 5:00 AM ET 0.2605 @ 44345"
   }
  }
 }
