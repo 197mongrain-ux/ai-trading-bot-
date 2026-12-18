@@ -25,7 +25,7 @@
   "note": "Test trade at 0.2% risk (planned size/stop, initial stop 80,420, TP 79,350). Closed by hand at market around 79,706 for a small winner, roughly +1.0R net.",
   "mfe_r": null,
   "mae_r": null,
-  "chart_tf": "15m",
+  "chart_tf": null,
   "img_v": "67828869",
   "reason": "Manual (market)",
   "management": "Entered short at 80,090.0 (Oct 26 5:35 PM). Initial stop 80,420.0, target 79,350.0. Closed manually at market at 79,706.0 (11:26 PM). Held 5h 51m."
@@ -581,7 +581,7 @@
   "result": "LOSS",
   "exit_type": "SL",
   "note": "[TV-level watch \u00b7 not a template flag]\nWhat: Short 0.206 BTC @ 59,338 (10x cross; planned price risk $183.34, 0.75% risk setting).\nWhy: Same TV-level watch short as the Hyperliquid copy. Not a Nov 2 template flag: the checklist failed 4h trend, impulse, and time.\nTrigger: Taker open Nov 30 at 5:56:41 PM ET at 59,338, alongside the Hyperliquid fill.\nLevels: Entry 59,338; stop 60,228; TP 57,855 (~1.65R planned). Brackets left unchanged.\nFlow read: Around 8:50 PM ET, price wicked to 59,247 (the 59,250 flip) then snapped back and squeezed through 60k.\nLesson: should have waited for the 60k round-number magnet (sat ~670 pts above entry). Entry near 60,000 with stop ~60,300 would have been ~7R vs 1.65R. Stop hunt: wick to 59,247 then squeeze through 60k.\nExit reason: Stop-loss hit Nov 30 at 9:20:07 PM ET at 60,271 (43 pts through the 60,228 trigger). \u2212$198.98 net after fees and +$0.64 funding, \u22121.09R. No leftover orders.",
-  "mfe_r": 0.2,
+  "mfe_r": 0.1,
   "mae_r": 1.32,
   "chart_tf": "15m",
   "img_v": "01f5838d",
