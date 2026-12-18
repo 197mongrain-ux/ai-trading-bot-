@@ -1,8 +1,8 @@
 {
  "address": "0x052091F7bc55779D8D83546D8B9BCf9A9956d541",
  "network": "mainnet",
- "generated_ms": 1797587928523,
- "generated_et": "2026-12-18 04:58:48",
+ "generated_ms": 1797588272591,
+ "generated_et": "2026-12-18 05:04:32",
  "history_days": 90,
  "history_from_et": "2026-10-06 23:58",
  "kpis": {
@@ -14,9 +14,9 @@
   "wins": 23,
   "losses": 37,
   "closed": 60,
-  "open_upnl": 13.68,
-  "equity_spot_usdc": 1359.503555,
-  "perp_account_value": 140.07,
+  "open_upnl": 17.17,
+  "equity_spot_usdc": 1362.996864,
+  "perp_account_value": 143.57,
   "today_key": "2026-12-18",
   "week_start": "2026-12-14"
  },
@@ -2464,13 +2464,13 @@
    "close_oids": [
     637990096998
    ],
-   "upnl": 13.68339,
-   "mark": 44393.5,
-   "liq": 48730.2494672576,
+   "upnl": 17.16798,
+   "mark": 44272.5,
+   "liq": 48730.5534333015,
    "leverage": "10x isolated",
    "target": 43936.0,
-   "funding_since_open": 0.08215,
-   "net_if_closed_now": 12.0418
+   "funding_since_open": 0.090869,
+   "net_if_closed_now": 15.5264
   }
  ],
  "pending": [],
