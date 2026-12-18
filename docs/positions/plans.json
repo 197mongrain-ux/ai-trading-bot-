@@ -1,6 +1,71 @@
 {
- "updated": "2026-12-16 4:35 PM ET",
- "note": "Flat on both books. The BTC 15m Round short (filled Dec 16, 11:21 AM ET) was stopped out on both books at 4:26 PM ET: Hyperliquid 0.02298 BTC exit about 44,127.6 (stop 44,075), Propr 0.21327 BTC exit about 44,111.2 (stop 44,105). No open position and no working orders. Read-only: the board never places or changes orders.",
- "coins": {},
- "books": {}
+ "updated": "2026-12-18 2:00 AM ET",
+ "note": "BTC 15m Round+FVG short filled on both books Dec 18, 1:57 AM ET. Hyperliquid: 0.05666 BTC short @ 44,878, 10x isolated, stop 45,349 (oid 637990078639, 471 pts), TP1 50% 0.02833 @ 44,407 (oid 637990096998); after TP1 fills, move stop to entry 44,878. +1.5R trigger 44,172 (runner stop to +1.0R / 44,407 once reached, watcher-managed, not an order), runner TP 2R 0.02833 @ 43,936 (oid 637990117133). Propr: 0.52101 BTC short @ 44,864.54, 6x, stop 45,379 (urn:prp-order:Wyw52NMGGtsA, 514.5 pts), TP1 50% 0.2605 @ 44,350 (urn:prp-order:KFZyF1QMPBuB); after TP1 fills, move stop to entry 44,864.54. +1.5R trigger 44,093 (runner stop to 44,350, watcher-managed), runner TP 2R 0.26051 @ 43,835 (urn:prp-order:xEYnCSkFkkpp). Read-only: the board never places or changes orders.",
+ "coins": {
+  "BTC": {
+   "lev": 10,
+   "legs": [
+    {
+     "name": "BTC 15m Round+FVG short Dec 18",
+     "entry": 44878,
+     "size": 0.05666,
+     "entry_oid": 637990078638,
+     "sl": 45349,
+     "sl_oid": 637990078639,
+     "managed": "book",
+     "tps": [
+      {
+       "label": "TP1 · 50% at 1R · 44,407",
+       "px": 44407,
+       "sz": 0.02833,
+       "oid": 637990096998
+      },
+      {
+       "label": "Runner · 2R · 43,936",
+       "px": 43936,
+       "sz": 0.02833,
+       "oid": 637990117133
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "books": {
+  "hyperliquid": {
+   "coin": "BTC",
+   "side": "short",
+   "size": 0.05666,
+   "entry": 44878,
+   "leverage": "10x isolated",
+   "stop": 45349,
+   "stop_pts": 471,
+   "stop_oid": 637990078639,
+   "tp1": 44407,
+   "tp1_size": 0.02833,
+   "tp1_oid": 637990096998,
+   "trail_15r": 44172,
+   "runner_tp_2r": 43936,
+   "runner_size": 0.02833,
+   "runner_oid": 637990117133
+  },
+  "propr": {
+   "account": "urn:prp-account:he3H8o1kDXaY",
+   "coin": "BTC",
+   "side": "short",
+   "size": 0.52101,
+   "entry": 44864.541679,
+   "leverage": "6x",
+   "stop": 45379,
+   "stop_pts": 514.5,
+   "stop_oid": "urn:prp-order:Wyw52NMGGtsA",
+   "tp1": 44350,
+   "tp1_size": 0.2605,
+   "tp1_oid": "urn:prp-order:KFZyF1QMPBuB",
+   "trail_15r": 44093,
+   "runner_tp_2r": 43835,
+   "runner_size": 0.26051,
+   "runner_oid": "urn:prp-order:xEYnCSkFkkpp"
+  }
+ }
 }
