@@ -87,7 +87,7 @@
   "note": "0.786-fib short at a key level, planned with Chris (same idea as the 80,547 Hyperliquid short, kept as a separate Propr trade). Stop 80,880, TP 80,100. Kept open past 4 PM ET on Chris's call; stopped at 5:31 PM ET when BTC spiked from about 80,730 to 81,260 in one minute on roughly 8x normal volume. The stop filled at 80,905 (25 points of slippage), about -1.2R net after fees and funding.",
   "mfe_r": null,
   "mae_r": null,
-  "chart_tf": "15m",
+  "chart_tf": null,
   "img_v": "5af8ad12",
   "reason": "Stop loss",
   "management": "Entered short at 80,549.0 (Oct 27 12:17 PM). Initial stop 80,880.0, target 79,950.0. Target moved 79,950.0 \u2192 80,100.0 at 12:39 PM. Stop hit at 80,905.0 (5:31 PM). Held 5h 13m."
@@ -276,7 +276,7 @@
   "chart_tf": "15m",
   "img_v": "80e50c31",
   "reason": "Take profit",
-  "management": "Entered short at 96.520 (Nov 4 9:41 PM). Initial stop 98.400, target 94.190. Target moved 94.190 \u2192 91.200 at 9:41 PM. Target moved 91.200 \u2192 92.450 at 9:41 PM. Target moved 92.450 \u2192 91.200 at Nov 5 1:21 AM. Take-profit hit at 91.192 (Nov 5 10:10 AM). Held 12h 28m."
+  "management": "Entered short at 96.520 (Nov 4 9:41 PM). Initial stop 98.400, target 92.450. Target moved 92.450 \u2192 94.190 at 9:41 PM. Target moved 94.190 \u2192 91.200 at 9:41 PM. Take-profit hit at 91.192 (Nov 5 10:10 AM). Held 12h 28m."
  },
  {
   "id": "BTC-20261108-2116",
@@ -581,8 +581,8 @@
   "result": "LOSS",
   "exit_type": "SL",
   "note": "[TV-level watch \u00b7 not a template flag]\nWhat: Short 0.206 BTC @ 59,338 (10x cross; planned price risk $183.34, 0.75% risk setting).\nWhy: Same TV-level watch short as the Hyperliquid copy. Not a Nov 2 template flag: the checklist failed 4h trend, impulse, and time.\nTrigger: Taker open Nov 30 at 5:56:41 PM ET at 59,338, alongside the Hyperliquid fill.\nLevels: Entry 59,338; stop 60,228; TP 57,855 (~1.65R planned). Brackets left unchanged.\nFlow read: Around 8:50 PM ET, price wicked to 59,247 (the 59,250 flip) then snapped back and squeezed through 60k.\nLesson: should have waited for the 60k round-number magnet (sat ~670 pts above entry). Entry near 60,000 with stop ~60,300 would have been ~7R vs 1.65R. Stop hunt: wick to 59,247 then squeeze through 60k.\nExit reason: Stop-loss hit Nov 30 at 9:20:07 PM ET at 60,271 (43 pts through the 60,228 trigger). \u2212$198.98 net after fees and +$0.64 funding, \u22121.09R. No leftover orders.",
-  "mfe_r": 0.1,
-  "mae_r": 1.32,
+  "mfe_r": null,
+  "mae_r": null,
   "chart_tf": "15m",
   "img_v": "01f5838d",
   "reason": "Stop loss",
@@ -612,8 +612,8 @@
   "result": "LOSS",
   "exit_type": "SL",
   "note": "[Long \u00b7 15m reclaim after news window]\nWhat: Long 369.4 SOL @ 73.123939 (10x cross; planned price risk $156.60, 0.75% risk setting).\nWhy: Same late-morning reclaim long as the Hyperliquid copy, after the 10:00 ET ISM/JOLTS window. Limit 73.14, filled 73.123939.\nTrigger: Limit long at 73.14 filled Dec 1 at 10:39:24\u201310:39:26 AM ET, with a stop-market at 72.70 and a take-profit market at 74.40.\nLevels: Entry 73.123939; stop 72.70 (unchanged); initial TP 74.40. At 3:55 PM ET Chris moved the TP to 74.20, just under the 74.23 day-high / SSL liquidity. A later idea to cut the TP to 73.50 was only a dry run and never went live; he chose to see the 74.20 plan through and exit manually if needed.\nFlow read: After the 1:00 PM dip to 72.89 was absorbed, a 1:30 PM push ran to the day high at 73.97 on aggressive buying that was not absorbed. SOL then spent about 90 minutes capping under 74 and rolled over: 15m highs stepped down through the afternoon, and the 73.2 bid wall flipped to resistance. BTC drifted from 60,960 at 1:30 PM into the low 60,200s.\nExit reason: Stop-loss hit Dec 1 at 5:37:06 PM ET at 72.693 (two taker fills: 132.3 @ 72.694 and 237.1 @ 72.692), less than a cent through the 72.70 trigger, on a BTC flush through 60k. In that 1-minute candle BTC fell 60,156 \u2192 59,808 and SOL 72.94 \u2192 72.37. Gross \u2212$159.29, fees $16.14, funding \u2212$2.28, net \u2212$177.71, \u22121.13R (\u22121.02R gross). The sibling TP at 74.20 was auto-canceled (position_closed) on the stop fill; no leftover orders.",
-  "mfe_r": 2.0,
-  "mae_r": 1.78,
+  "mfe_r": null,
+  "mae_r": null,
   "chart_tf": "15m",
   "img_v": "985d888d",
   "reason": "Stop loss",
@@ -643,9 +643,9 @@
   "result": "LOSS",
   "exit_type": "SL",
   "note": "No notes recorded",
-  "mfe_r": 0.8,
-  "mae_r": 1.06,
-  "chart_tf": "5m",
+  "mfe_r": null,
+  "mae_r": null,
+  "chart_tf": null,
   "img_v": "20c4a4e8",
   "reason": "Stop loss",
   "management": "Entered short at 59,649.0 (Dec 2 11:42 AM). Initial stop 59,790.0, target 59,415.0. Stop hit at 59,799.0 (11:44 AM). Held 1m."
@@ -814,7 +814,7 @@
   "exit": 46514.9345723497,
   "stop": 46943.0,
   "initial_stop": 47670.0,
-  "target": 46110.0,
+  "target": 45330.0,
   "risk": 230.01,
   "fees": 6.6631,
   "funding": 1.0183,
@@ -832,9 +832,9 @@
   "mfe_r": 1.78,
   "mae_r": 0.68,
   "chart_tf": "15m",
-  "img_v": "4edeedc1",
+  "img_v": "a6bc240f",
   "reason": "Stop loss",
-  "management": "Entered short at 46,943.0 (Dec 10 7:30 PM). Initial stop 47,670.0, target 45,330.0. Stop moved to breakeven: 47,670.0 \u2192 46,943.0 at Dec 11 9:43 AM. Target moved 45,330.0 \u2192 46,110.0 at 7:30 PM. Stop hit at 46,514.9 (Dec 11 10:53 AM). Held 15h 23m."
+  "management": "Entered short at 46,943.0 (Dec 10 7:30 PM). Initial stop 47,670.0, target 46,110.0. Stop moved to breakeven: 47,670.0 \u2192 46,943.0 at Dec 11 9:43 AM. Target moved 46,110.0 \u2192 45,330.0 at 7:30 PM. Stop hit at 46,514.9 (Dec 11 10:53 AM). Held 15h 23m."
  },
  {
   "id": "BTC-20261211-1245",
@@ -1018,7 +1018,7 @@
   "mfe_r": 2.06,
   "mae_r": 0.07,
   "chart_tf": "15m",
-  "img_v": "bc259c76",
+  "img_v": "fa2d35d8",
   "reason": "Take profit",
   "management": "Entered short at 44,864.5 (Dec 18 1:57 AM). Initial stop 45,379.0, target 44,350.0. Stop moved to breakeven: 45,379.0 \u2192 44,864.5 at 5:06 AM. Target moved 44,350.0 \u2192 43,835.0 at 1:57 AM. Take-profit hit at 44,081.2 (8:36 AM). Held 6h 38m."
  }
