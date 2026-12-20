@@ -1,8 +1,8 @@
 {
  "source": "propr",
  "label": "PROPR evaluation (simulated)",
- "generated_ms": 1797601237413,
- "generated_et": "2026-12-18 08:40:37",
+ "generated_ms": 1797801076571,
+ "generated_et": "2026-12-20 16:11:16",
  "challenge": {
   "name": "Bronze 2-Step Classic",
   "phase_order": 2,
@@ -10,31 +10,31 @@
   "status": "active",
   "started_et": "2026-10-26 15:57",
   "initial": 25000.0,
-  "balance": 26472.75,
-  "equity": 26472.75,
-  "margin_locked": 0.0,
-  "available_balance": 26472.75,
+  "balance": 26466.14,
+  "equity": 26461.58,
+  "margin_locked": 2446.2,
+  "available_balance": 24015.38,
   "hwm": 26475.24,
   "dd_pct": 8.0,
   "dd_floor": 24475.24,
-  "dd_distance": 1997.51,
+  "dd_distance": 1986.34,
   "dl_pct": 5.0,
-  "sod_balance": 26078.6,
-  "daily_limit": 1303.93,
-  "daily_floor": 24774.67,
-  "daily_distance": 1698.07,
-  "today_pnl": 394.14,
-  "next_reset_et": "Dec 18 07:00 PM",
+  "sod_balance": 26472.75,
+  "daily_limit": 1323.64,
+  "daily_floor": 25149.11,
+  "daily_distance": 1312.47,
+  "today_pnl": -11.17,
+  "next_reset_et": "Dec 20 07:00 PM",
   "target_pct": 10.0,
   "target_equity": 27500.0,
   "target_usd": 2500.0,
-  "progress_usd": 1472.75,
+  "progress_usd": 1461.58,
   "binding_name": "daily loss",
-  "binding_floor": 24774.67,
-  "binding_distance": 1698.07
+  "binding_floor": 25149.11,
+  "binding_distance": 1312.47
  },
  "kpis": {
-  "today": 395.32,
+  "today": 0,
   "week": 1033.5,
   "mtd": 481.81,
   "all_time": 2717.37,
@@ -42,8 +42,8 @@
   "wins": 20,
   "losses": 13,
   "closed": 33,
-  "open_upnl": 0.0,
-  "today_key": "2026-12-18",
+  "open_upnl": -4.56,
+  "today_key": "2026-12-20",
   "week_start": "2026-12-14"
  },
  "days": {
@@ -831,6 +831,11 @@
    "tp_path": [
     [
      1793846500413,
+     1793859680912,
+     92.45
+    ],
+    [
+     1793846500413,
      1793859680632,
      94.19
     ],
@@ -838,11 +843,6 @@
      1793846500413,
      1793859681158,
      91.2
-    ],
-    [
-     1793846500413,
-     1793859680912,
-     92.45
     ],
     [
      1793859678569,
@@ -1760,13 +1760,13 @@
    "tp_path": [
     [
      1796949021366,
-     1797004405580,
-     45330.0
+     1796999843104,
+     46110.0
     ],
     [
      1796949021366,
-     1796999843104,
-     46110.0
+     1797004405580,
+     45330.0
     ]
    ],
    "entry_placed_ms": null,
@@ -1775,7 +1775,7 @@
    "size": 0.31638,
    "entry": 46943.0,
    "stop": 46943.0,
-   "target": 46110.0,
+   "target": 45330.0,
    "risk": 230.01,
    "initial_stop": 47670.0,
    "initial_risk": 230.01,
@@ -2146,6 +2146,52 @@
    "day": "2026-12-18"
   }
  ],
- "positions": [],
+ "positions": [
+  {
+   "stop_path": [
+    [
+     1797800991521,
+     null,
+     47497.0
+    ]
+   ],
+   "tp_path": [
+    [
+     1797800996742,
+     null,
+     45813.0
+    ],
+    [
+     1797800999189,
+     null,
+     44129.0
+    ]
+   ],
+   "entry_placed_ms": null,
+   "coin": "BTC",
+   "side": "short",
+   "size": 0.31459,
+   "entry": 46655.0,
+   "stop": 47497.0,
+   "target": 44129.0,
+   "risk": 264.88,
+   "initial_stop": 47497.0,
+   "initial_risk": 264.88,
+   "final_risk": 264.88,
+   "fee_open": 6.6047,
+   "fee_close": 0.0,
+   "fees": 6.6047,
+   "funding": 0.0,
+   "gross": 0.0,
+   "open_ms": 1797800991521,
+   "open_et": "2026-12-20 16:09",
+   "n_fills": 1,
+   "status": "open",
+   "mark": 46669.5,
+   "upnl": -4.561555,
+   "liq": 130386.337476,
+   "leverage": "6x cross"
+  }
+ ],
  "pending": []
 }
