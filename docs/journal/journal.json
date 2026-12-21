@@ -2219,5 +2219,43 @@
    ]
   ],
   "note": "No notes recorded"
+ },
+ {
+  "id": "BTC-20261220-1610",
+  "coin": "BTC",
+  "side": "short",
+  "size": 0.03374,
+  "entry": 46678.0,
+  "exit": 45313.0,
+  "stop": 46678.0,
+  "initial_stop": 47487.0,
+  "fees": 1.118,
+  "net": 44.9371,
+  "r_mult": 1.65,
+  "open_ms": 1797801011957,
+  "close_ms": 1797883826404,
+  "open_et": "2026-12-20 16:10",
+  "close_et": "2026-12-21 15:10",
+  "result": "WIN",
+  "exit_type": "TP",
+  "tp_initial": 45869.0,
+  "tp_final": 45869.0,
+  "mfe_r": 2.54,
+  "mae_r": 0.01,
+  "chart_tf": "15m",
+  "img_v": "23827ce6",
+  "reason": "Take profit",
+  "management": "Limit short at 46,678.0 filled Dec 20 4:10 PM. Initial stop 47,487.0, target 45,869.0. Stop moved to breakeven: 47,487.0 \u2192 46,678.0 at 5:49 PM. Target moved 45,869.0 \u2192 44,251.0 at 4:10 PM. Closed in 2 pieces (partials). Take-profit hit at 45,313.0 (Dec 21 3:10 PM). Held 23h 0m.",
+  "stop_path": [
+   [
+    "16:10",
+    47487.0
+   ],
+   [
+    "17:49",
+    46678.0
+   ]
+  ],
+  "note": "No notes recorded"
  }
 ]
