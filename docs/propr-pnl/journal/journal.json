@@ -431,7 +431,7 @@
   "chart_tf": "15m",
   "img_v": "68f35c07",
   "reason": "Take profit",
-  "management": "Entered short at 63,971.5 (Nov 19 6:32 AM). Initial stop 65,261.0, target 62,054.0. Take-profit hit at 62,052.4 (3:29 PM). Held 8h 56m."
+  "management": "Entered short at 63,971.5 (Nov 19 6:32 AM). No stop order was found for this trade. Take-profit hit at 62,052.4 (3:29 PM). Held 8h 56m."
  },
  {
   "id": "BTC-20261122-1800",
@@ -674,8 +674,8 @@
   "result": "WIN",
   "exit_type": "TP",
   "note": "No notes recorded",
-  "mfe_r": 1.67,
-  "mae_r": 0.63,
+  "mfe_r": null,
+  "mae_r": null,
   "chart_tf": "15m",
   "img_v": "d174c567",
   "reason": "Take profit",
@@ -1021,5 +1021,36 @@
   "img_v": "fa2d35d8",
   "reason": "Take profit",
   "management": "Entered short at 44,864.5 (Dec 18 1:57 AM). Initial stop 45,379.0, target 44,350.0. Stop moved to breakeven: 45,379.0 \u2192 44,864.5 at 5:06 AM. Target moved 44,350.0 \u2192 43,835.0 at 1:57 AM. Take-profit hit at 44,081.2 (8:36 AM). Held 6h 38m."
+ },
+ {
+  "id": "BTC-20261220-1609",
+  "coin": "BTC",
+  "side": "short",
+  "size": 0.31459,
+  "entry": 46655.0,
+  "exit": 45238.48450363966,
+  "stop": 46655.0,
+  "initial_stop": 47497.0,
+  "target": 44129.0,
+  "risk": 264.88,
+  "fees": 10.8513,
+  "funding": 1.1195,
+  "gross": 445.6216,
+  "net": 435.8899,
+  "r_mult": 1.65,
+  "r_gross": 1.68,
+  "open_ms": 1797800991521,
+  "close_ms": 1797883847884,
+  "open_et": "2026-12-20 16:09",
+  "close_et": "2026-12-21 15:10",
+  "result": "WIN",
+  "exit_type": "TP",
+  "note": "No notes recorded",
+  "mfe_r": 2.41,
+  "mae_r": 0.06,
+  "chart_tf": "15m",
+  "img_v": "dfa9a475",
+  "reason": "Take profit",
+  "management": "Entered short at 46,655.0 (Dec 20 4:09 PM). Initial stop 47,497.0, target 45,813.0. Stop moved to breakeven: 47,497.0 \u2192 46,655.0 at 5:49 PM. Target moved 45,813.0 \u2192 44,129.0 at 4:09 PM. Take-profit hit at 45,238.5 (Dec 21 3:10 PM). Held 23h 0m."
  }
 ]
