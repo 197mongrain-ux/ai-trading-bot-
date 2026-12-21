@@ -1,71 +1,15 @@
 {
- "updated": "2026-12-20 5:52 PM ET",
- "note": "BTC 1h lower-high breakdown short Dec 20. TP1 filled on both books 5:47 PM ET and both runner stops moved to entry (breakeven). Hyperliquid: TP1 0.01687 @ 45,869 at 5:47 PM ET; runner 0.01687 short @ 46,678, stop at entry 46,678 (oid 639570943078; old stop 47,487 oid 639529270525 canceled). Next: if BTC touches +1.5R 45,465, move runner stop to +1.0R / TP1 45,869. Runner TP 3R 0.01687 @ 44,251 (oid 639529304444). Propr: TP1 0.15729 @ 45,813; runner 0.1573 short @ 46,655, stop at entry 46,655 (urn:prp-order:VQJhVP6oZerM; old stop 47,497 urn:prp-order:b1mA2aUkLsgQ canceled). Next: if BTC touches +1.5R 45,392, move runner stop to +1.0R / TP1 45,813. Runner TP 3R 0.1573 @ 44,129 (urn:prp-order:YkEqWTy4MaoN). Read-only: the board never places or changes orders.",
- "coins": {
-  "BTC": {
-   "lev": 10,
-   "legs": [
-    {
-     "name": "BTC 1h lower-high breakdown short Dec 20 (TP1 filled, stop at entry)",
-     "entry": 46678,
-     "size": 0.01687,
-     "entry_oid": 639529270524,
-     "sl": 46678,
-     "sl_oid": 639570943078,
-     "managed": "book",
-     "tps": [
-      {
-       "label": "Runner · 3R · 44,251",
-       "px": 44251,
-       "sz": 0.01687,
-       "oid": 639529304444
-      }
-     ]
-    }
-   ]
-  }
- },
+ "updated": "2026-12-21 3:11 PM ET",
+ "note": "Both books flat. BTC 1h lower-high breakdown short Dec 20 closed at market on Chris's request (Dec 21 ~3:10 PM ET). Hyperliquid: TP1 0.01687 @ 45,869 at 5:47 PM ET Dec 20; runner 0.01687 closed at market @ 44,757 at 3:10 PM ET Dec 21, net +$44.94 for the trade after fees. Propr: TP1 0.15729 @ 45,726 at 5:47 PM ET Dec 20; runner 0.1573 closed at market @ 44,751 at 3:10 PM ET Dec 21, realized +$445.62 for the trade before fees. Leftover runner stop and TP orders were cleared on both books. No open positions or working orders. Read-only: the board never places or changes orders.",
+ "coins": {},
  "books": {
   "hyperliquid": {
    "coin": "BTC",
-   "side": "short",
-   "size": 0.01687,
-   "entry": 46678,
-   "leverage": "10x isolated",
-   "stop": 46678,
-   "stop_pts": 0,
-   "stop_oid": 639570943078,
-   "tp1": 45869,
-   "tp1_size": 0.01687,
-   "tp1_oid": 639529291002,
-   "tp1_filled": "2026-12-20 5:47 PM ET 0.01687 @ 45869",
-   "stop_moved": "stop moved to entry 46678 after TP1",
-   "trail_15r": 45465,
-   "after_trail_15r": "move runner stop to +1.0R / TP1 45869",
-   "runner_tp_3r": 44251,
-   "runner_size": 0.01687,
-   "runner_oid": 639529304444
+   "side": "flat"
   },
   "propr": {
-   "account": "urn:prp-account:he3H8o1kDXaY",
    "coin": "BTC",
-   "side": "short",
-   "size": 0.1573,
-   "entry": 46655,
-   "leverage": "6x",
-   "stop": 46655,
-   "stop_pts": 0,
-   "stop_oid": "urn:prp-order:VQJhVP6oZerM",
-   "tp1": 45813,
-   "tp1_size": 0.15729,
-   "tp1_oid": "urn:prp-order:NsB4gVMu5iCo",
-   "tp1_filled": "2026-12-20 5:47 PM ET 0.15729 @ 45813",
-   "stop_moved": "stop moved to entry 46655 after TP1",
-   "trail_15r": 45392,
-   "after_trail_15r": "move runner stop to +1.0R / TP1 45813",
-   "runner_tp_3r": 44129,
-   "runner_size": 0.1573,
-   "runner_oid": "urn:prp-order:YkEqWTy4MaoN"
+   "side": "flat"
   }
  }
 }
