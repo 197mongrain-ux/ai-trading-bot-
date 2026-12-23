@@ -181,7 +181,7 @@
   "mfe_r": null,
   "mae_r": null,
   "chart_tf": "15m",
-  "img_v": "51d1f930",
+  "img_v": "1fc8434f",
   "reason": "Manual (market)",
   "management": "Entered short at 78,007.0 (Nov 1 1:15 AM). Initial stop 79,150.0, target 76,264.0. Stop tightened: 79,150.0 \u2192 78,865.0 at Nov 2 11:05 AM. Stop moved to breakeven: 78,865.0 \u2192 78,007.0 at Nov 2 1:11 PM (Chris asked for breakeven stops on all shorts). Closed manually at market at 76,744.0 (Nov 2 3:58 PM): Chris closed it himself to end the day, happy with the trade. Held 1d 14h 43m."
  },
@@ -431,7 +431,7 @@
   "chart_tf": "15m",
   "img_v": "68f35c07",
   "reason": "Take profit",
-  "management": "Entered short at 63,971.5 (Nov 19 6:32 AM). No stop order was found for this trade. Take-profit hit at 62,052.4 (3:29 PM). Held 8h 56m."
+  "management": "Entered short at 63,971.5 (Nov 19 6:32 AM). Initial stop 65,261.0, target 62,054.0. Take-profit hit at 62,052.4 (3:29 PM). Held 8h 56m."
  },
  {
   "id": "BTC-20261122-1800",
@@ -845,7 +845,7 @@
   "exit": 47765.65438122239,
   "stop": 47760.0,
   "initial_stop": 47760.0,
-  "target": 46064.0,
+  "target": 45216.0,
   "risk": 257.23,
   "fees": 12.9238,
   "funding": 2.3244,
@@ -863,9 +863,9 @@
   "mfe_r": 0.61,
   "mae_r": 1.1,
   "chart_tf": "15m",
-  "img_v": "1c38146f",
+  "img_v": "3dd6ff5e",
   "reason": "Stop loss",
-  "management": "Entered short at 46,912.0 (Dec 11 12:45 PM). Initial stop 47,760.0, target 45,216.0. Target moved 45,216.0 \u2192 46,064.0 at 12:45 PM. Stop hit at 47,765.7 (Dec 12 4:12 AM). Held 15h 27m."
+  "management": "Entered short at 46,912.0 (Dec 11 12:45 PM). Initial stop 47,760.0, target 46,064.0. Target moved 46,064.0 \u2192 45,216.0 at 12:45 PM. Stop hit at 47,765.7 (Dec 12 4:12 AM). Held 15h 27m."
  },
  {
   "id": "BTC-20261214-0617",
@@ -907,7 +907,7 @@
   "exit": 44231.5,
   "stop": 44722.85,
   "initial_stop": 46667.15,
-  "target": 43765.7,
+  "target": 44722.85,
   "risk": 258.11,
   "fees": 6.6633,
   "funding": 0.1467,
@@ -925,9 +925,9 @@
   "mfe_r": 1.83,
   "mae_r": 0.13,
   "chart_tf": "15m",
-  "img_v": "7a536f5c",
+  "img_v": "3b101156",
   "reason": "Take profit",
-  "management": "Entered short at 45,615.0 (Dec 14 7:55 PM). Initial stop 46,667.2, target 44,722.8. Stop moved to breakeven: 46,667.2 \u2192 45,615.0 at 11:08 PM. Stop trailed into profit: 45,615.0 \u2192 44,722.8 at Dec 15 1:30 AM. Target moved 44,722.8 \u2192 43,765.7 at 7:55 PM. Take-profit hit at 44,231.5 (Dec 15 1:41 AM). Held 5h 45m."
+  "management": "Entered short at 45,615.0 (Dec 14 7:55 PM). Initial stop 46,667.2, target 43,765.7. Stop moved to breakeven: 46,667.2 \u2192 45,615.0 at 11:08 PM. Stop trailed into profit: 45,615.0 \u2192 44,722.8 at Dec 15 1:30 AM. Target moved 43,765.7 \u2192 44,722.8 at 7:55 PM. Take-profit hit at 44,231.5 (Dec 15 1:41 AM). Held 5h 45m."
  },
  {
   "id": "ETH-20261215-1511",
@@ -1049,7 +1049,7 @@
   "mfe_r": 2.41,
   "mae_r": 0.06,
   "chart_tf": "15m",
-  "img_v": "dfa9a475",
+  "img_v": "2f894df3",
   "reason": "Take profit",
   "management": "Entered short at 46,655.0 (Dec 20 4:09 PM). Initial stop 47,497.0, target 45,813.0. Stop moved to breakeven: 47,497.0 \u2192 46,655.0 at 5:49 PM. Target moved 45,813.0 \u2192 44,129.0 at 4:09 PM. Take-profit hit at 45,238.5 (Dec 21 3:10 PM). Held 23h 0m."
  }
