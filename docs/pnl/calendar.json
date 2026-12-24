@@ -1,23 +1,23 @@
 {
  "address": "0x052091F7bc55779D8D83546D8B9BCf9A9956d541",
  "network": "mainnet",
- "generated_ms": 1798001157636,
- "generated_et": "2026-12-22 23:45:57",
+ "generated_ms": 1798125364332,
+ "generated_et": "2026-12-24 10:16:04",
  "history_days": 90,
  "history_from_et": "2026-10-06 23:58",
  "kpis": {
-  "today": 0,
-  "week": 44.94,
-  "mtd": -28.19,
-  "all_time": 132.31,
-  "win_rate": 40.3,
+  "today": -14.27,
+  "week": 30.67,
+  "mtd": -42.45,
+  "all_time": 118.04,
+  "win_rate": 39.7,
   "wins": 25,
-  "losses": 37,
-  "closed": 62,
-  "open_upnl": -0.28,
-  "equity_spot_usdc": 1416.927131,
-  "perp_account_value": 35.8,
-  "today_key": "2026-12-22",
+  "losses": 38,
+  "closed": 63,
+  "open_upnl": 0.0,
+  "equity_spot_usdc": 1403.22379,
+  "perp_account_value": 0.0,
+  "today_key": "2026-12-24",
   "week_start": "2026-12-21"
  },
  "days": {
@@ -449,6 +449,17 @@
    "risk": 27.3,
    "best": 44.94,
    "worst": 44.94
+  },
+  "2026-12-24": {
+   "net": -14.27,
+   "gross": -13.95,
+   "fees": 0.32,
+   "trades": 1,
+   "wins": 0,
+   "losses": 1,
+   "risk": 13.9,
+   "best": -14.27,
+   "worst": -14.27
   }
  },
  "trades": [
@@ -2521,46 +2532,42 @@
    ],
    "result": "WIN",
    "day": "2026-12-21"
-  }
- ],
- "positions": [
+  },
   {
    "coin": "ETH",
    "side": "short",
    "size": 0.2372,
    "entry": 1526.0,
-   "exit": null,
+   "exit": 1584.8,
    "stop": 1584.6,
    "risk": 13.9,
    "initial_stop": 1584.6,
    "initial_risk": 13.9,
    "final_risk": 13.9,
-   "fees": 0.1564,
-   "gross": 0.0,
-   "net": -0.1564,
-   "r_mult": null,
+   "fees": 0.3188,
+   "gross": -13.9474,
+   "net": -14.2661,
+   "r_mult": -1.03,
    "open_ms": 1798001090262,
-   "close_ms": null,
+   "close_ms": 1798124849160,
    "open_et": "2026-12-22 23:44",
-   "close_et": null,
-   "exit_type": null,
-   "n_fills": 1,
+   "close_et": "2026-12-24 10:07",
+   "exit_type": "SL",
+   "n_fills": 2,
    "partial_history": false,
-   "status": "open",
+   "status": "closed",
    "id": "ETH-20261222-2344",
    "open_oids": [
     641362031535
    ],
-   "close_oids": [],
-   "upnl": -0.28464,
-   "mark": 1526.95,
-   "liq": 1645.2125202526,
-   "leverage": "10x isolated",
-   "target": null,
-   "funding_since_open": -0.0,
-   "net_if_closed_now": -0.441
+   "close_oids": [
+    641362031536
+   ],
+   "result": "LOSS",
+   "day": "2026-12-24"
   }
  ],
+ "positions": [],
  "pending": [],
  "excluded_bot": {
   "rule": "bot entry order ids (Model B, post-only Alo entries Oct 6-9 2026, matched to bot journal)",
