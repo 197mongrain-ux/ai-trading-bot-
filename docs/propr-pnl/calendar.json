@@ -1,8 +1,8 @@
 {
  "source": "propr",
  "label": "PROPR evaluation (simulated)",
- "generated_ms": 1798001164469,
- "generated_et": "2026-12-22 23:46:04",
+ "generated_ms": 1798125370631,
+ "generated_et": "2026-12-24 10:16:10",
  "challenge": {
   "name": "Bronze 2-Step Classic",
   "phase_order": 2,
@@ -10,40 +10,40 @@
   "status": "active",
   "started_et": "2026-10-26 15:57",
   "initial": 25000.0,
-  "balance": 26906.44,
-  "equity": 26900.84,
-  "margin_locked": 488.19,
-  "available_balance": 26412.65,
-  "hwm": 26927.62,
+  "balance": 26701.69,
+  "equity": 26701.69,
+  "margin_locked": 0.0,
+  "available_balance": 26701.69,
+  "hwm": 27043.45,
   "dd_pct": 8.0,
-  "dd_floor": 24927.62,
-  "dd_distance": 1973.22,
+  "dd_floor": 25000.0,
+  "dd_distance": 1701.69,
   "dl_pct": 5.0,
-  "sod_balance": 26908.64,
-  "daily_limit": 1345.43,
-  "daily_floor": 25563.2,
-  "daily_distance": 1337.63,
-  "today_pnl": -7.8,
-  "next_reset_et": "Dec 23 07:00 PM",
+  "sod_balance": 26908.14,
+  "daily_limit": 1345.41,
+  "daily_floor": 25562.73,
+  "daily_distance": 1138.96,
+  "today_pnl": -206.45,
+  "next_reset_et": "Dec 24 07:00 PM",
   "target_pct": 10.0,
   "target_equity": 27500.0,
   "target_usd": 2500.0,
-  "progress_usd": 1900.84,
+  "progress_usd": 1701.69,
   "binding_name": "daily loss",
-  "binding_floor": 25563.2,
-  "binding_distance": 1337.63
+  "binding_floor": 25562.73,
+  "binding_distance": 1138.96
  },
  "kpis": {
-  "today": 0,
-  "week": 435.89,
-  "mtd": 917.7,
-  "all_time": 3153.26,
-  "win_rate": 61.8,
+  "today": -206.94,
+  "week": 228.95,
+  "mtd": 710.76,
+  "all_time": 2946.32,
+  "win_rate": 60.0,
   "wins": 21,
-  "losses": 13,
-  "closed": 34,
-  "open_upnl": -5.6,
-  "today_key": "2026-12-22",
+  "losses": 14,
+  "closed": 35,
+  "open_upnl": 0.0,
+  "today_key": "2026-12-24",
   "week_start": "2026-12-21"
  },
  "days": {
@@ -370,6 +370,18 @@
    "risk": 264.88,
    "best": 435.89,
    "worst": 435.89
+  },
+  "2026-12-24": {
+   "net": -206.94,
+   "gross": -204.16,
+   "fees": 4.49,
+   "funding": 1.7,
+   "trades": 1,
+   "wins": 0,
+   "losses": 1,
+   "risk": 198.4,
+   "best": -206.94,
+   "worst": -206.94
   }
  },
  "trades": [
@@ -1772,13 +1784,13 @@
    "tp_path": [
     [
      1796949021366,
-     1796999843104,
-     46110.0
+     1797004405580,
+     45330.0
     ],
     [
      1796949021366,
-     1797004405580,
-     45330.0
+     1796999843104,
+     46110.0
     ]
    ],
    "entry_placed_ms": null,
@@ -1787,7 +1799,7 @@
    "size": 0.31638,
    "entry": 46943.0,
    "stop": 46943.0,
-   "target": 45330.0,
+   "target": 46110.0,
    "risk": 230.01,
    "initial_stop": 47670.0,
    "initial_risk": 230.01,
@@ -1878,13 +1890,13 @@
    "tp_path": [
     [
      1797247055887,
-     1797288439300,
-     45266.0
+     1797287615146,
+     46075.0
     ],
     [
      1797247055887,
-     1797287615146,
-     46075.0
+     1797288439300,
+     45266.0
     ]
    ],
    "entry_placed_ms": null,
@@ -1893,7 +1905,7 @@
    "size": 0.31348,
    "entry": 46884.0,
    "stop": 47693.0,
-   "target": 46075.0,
+   "target": 45266.0,
    "risk": 253.61,
    "initial_stop": 47693.0,
    "initial_risk": 253.61,
@@ -2214,26 +2226,24 @@
    "close_et": "2026-12-21 15:10",
    "result": "WIN",
    "day": "2026-12-21"
-  }
- ],
- "positions": [
+  },
   {
    "stop_path": [
     [
      1798001107058,
-     null,
+     1798124926261,
      1587.6
     ]
    ],
    "tp_path": [
     [
      1798001112224,
-     null,
+     1798124926261,
      1463.6
     ],
     [
      1798001114492,
-     null,
+     1798124926261,
      1401.6
     ]
    ],
@@ -2249,19 +2259,28 @@
    "initial_risk": 198.4,
    "final_risk": 198.4,
    "fee_open": 2.1969,
-   "fee_close": 0.0,
-   "fees": 2.1969,
-   "funding": 0.0,
-   "gross": 0.0,
+   "fee_close": 2.2887,
+   "fees": 4.4856,
+   "funding": 1.7015,
+   "gross": -204.16,
    "open_ms": 1798001107058,
    "open_et": "2026-12-22 23:45",
-   "n_fills": 1,
-   "status": "open",
-   "mark": 1527.35,
-   "upnl": -5.6,
-   "liq": 9892.713347,
-   "leverage": "10x cross"
+   "n_fills": 2,
+   "status": "closed",
+   "id": "ETH-20261222-2345",
+   "note": "No notes recorded",
+   "img": "journal/img/ETH-20261222-2345.png",
+   "exit": 1589.4,
+   "net": -206.9441,
+   "exit_type": "SL",
+   "r_mult": -1.04,
+   "r_gross": -1.03,
+   "close_ms": 1798124926331,
+   "close_et": "2026-12-24 10:08",
+   "result": "LOSS",
+   "day": "2026-12-24"
   }
  ],
+ "positions": [],
  "pending": []
 }
