@@ -1,10 +1,28 @@
 {
  "plan": {
   "key": "plan",
-  "equity": 26257.0535,
+  "equity": 26254.7105,
   "start": 25000.0,
-  "pnl": 1257.0535,
-  "pct": 5.0282,
+  "pnl": 1254.7105,
+  "pct": 5.0188,
+  "n": 23,
+  "closed": 22,
+  "open": 1,
+  "w": 14,
+  "l": 8,
+  "be": 0,
+  "wr": 63.6364,
+  "closed_r": 5.0332,
+  "all_r": 5.0258,
+  "fees": 379.9792,
+  "since": null
+ },
+ "plan_trail": {
+  "key": "plan_trail",
+  "equity": 26271.5304,
+  "start": 25000.0,
+  "pnl": 1271.5304,
+  "pct": 5.0861,
   "n": 23,
   "closed": 21,
   "open": 2,
@@ -12,27 +30,9 @@
   "l": 8,
   "be": 0,
   "wr": 61.9048,
-  "closed_r": 4.5697,
-  "all_r": 5.0348,
-  "fees": 377.6362,
-  "since": null
- },
- "plan_trail": {
-  "key": "plan_trail",
-  "equity": 26273.8719,
-  "start": 25000.0,
-  "pnl": 1273.8719,
-  "pct": 5.0955,
-  "n": 23,
-  "closed": 20,
-  "open": 3,
-  "w": 12,
-  "l": 8,
-  "be": 0,
-  "wr": 60.0,
-  "closed_r": 4.6601,
-  "all_r": 5.1065,
-  "fees": 357.6721,
+  "closed_r": 5.1236,
+  "all_r": 5.0975,
+  "fees": 360.0135,
   "since": null
  },
  "state": {
@@ -54,5 +54,5 @@
   "since": "2026-12-13 16:31"
  },
  "signals": 25,
- "last_run_et": "2026-12-25 23:08"
+ "last_run_et": "2026-12-27 22:10"
 }
