@@ -1,24 +1,24 @@
 {
  "address": "0x052091F7bc55779D8D83546D8B9BCf9A9956d541",
  "network": "mainnet",
- "generated_ms": 1798125364332,
- "generated_et": "2026-12-24 10:16:04",
- "history_days": 90,
+ "generated_ms": 1798690333422,
+ "generated_et": "2026-12-30 23:12:13",
+ "history_days": 93,
  "history_from_et": "2026-10-06 23:58",
  "kpis": {
-  "today": -14.27,
-  "week": 30.67,
+  "today": 0,
+  "week": 0,
   "mtd": -42.45,
   "all_time": 118.04,
   "win_rate": 39.7,
   "wins": 25,
   "losses": 38,
   "closed": 63,
-  "open_upnl": 0.0,
-  "equity_spot_usdc": 1403.22379,
-  "perp_account_value": 0.0,
-  "today_key": "2026-12-24",
-  "week_start": "2026-12-21"
+  "open_upnl": 0.22,
+  "equity_spot_usdc": 1403.02926,
+  "perp_account_value": 316.57,
+  "today_key": "2026-12-30",
+  "week_start": "2026-12-28"
  },
  "days": {
   "2026-10-12": {
@@ -2567,7 +2567,44 @@
    "day": "2026-12-24"
   }
  ],
- "positions": [],
+ "positions": [
+  {
+   "coin": "XMR",
+   "side": "short",
+   "size": 2.4,
+   "entry": 395.96,
+   "exit": null,
+   "stop": 407.5,
+   "risk": 27.7,
+   "initial_stop": 407.5,
+   "initial_risk": 27.7,
+   "final_risk": 27.7,
+   "fees": 0.4105,
+   "gross": 0.0,
+   "net": -0.4105,
+   "r_mult": null,
+   "open_ms": 1798690207400,
+   "close_ms": null,
+   "open_et": "2026-12-30 23:10",
+   "close_et": null,
+   "exit_type": null,
+   "n_fills": 2,
+   "partial_history": false,
+   "status": "open",
+   "id": "XMR-20261230-2310",
+   "open_oids": [
+    646324311766
+   ],
+   "close_oids": [],
+   "upnl": 0.216,
+   "mark": 395.72,
+   "liq": 479.7960113636,
+   "leverage": "3x isolated",
+   "target": 372.88,
+   "funding_since_open": -0.0,
+   "net_if_closed_now": -0.1945
+  }
+ ],
  "pending": [],
  "excluded_bot": {
   "rule": "bot entry order ids (Model B, post-only Alo entries Oct 6-9 2026, matched to bot journal)",
