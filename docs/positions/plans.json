@@ -51,7 +51,16 @@
    "after_trail_15r": "move runner stop to +1.0R / TP1 384.42",
    "runner_tp_2r": 372.88,
    "runner_size": 1.2,
-   "runner_oid": 646324505297
+   "runner_oid": 646324505297,
+   "close_limit": {
+    "px": 392,
+    "size": 2.4,
+    "oid": 646910533886,
+    "type": "limit",
+    "side": "buy",
+    "reduce_only": true,
+    "tif": "GTC"
+   }
   },
   "propr": {
    "account": "urn:prp-account:he3H8o1kDXaY",
@@ -75,7 +84,16 @@
    "after_trail_15r": "move runner stop to +1.0R / TP1 384.12",
    "runner_tp": 381.5,
    "runner_size": 11.049,
-   "runner_oid": "urn:prp-order:JmCaZVY1E78m"
+   "runner_oid": "urn:prp-order:JmCaZVY1E78m",
+   "close_limit": {
+    "px": 392,
+    "size": 22.098,
+    "oid": "urn:prp-order:uq4WcFj8bJji",
+    "type": "limit",
+    "side": "buy",
+    "reduce_only": true,
+    "tif": "GTC"
+   }
   }
  }
 }
