@@ -1,15 +1,81 @@
 {
- "updated": "2026-12-24 10:18 AM ET",
- "note": "Both books flat. ETH Flux 15m short Dec 22 stopped out on both books. Hyperliquid: short 0.2372 @ 1,526.0 stopped @ 1,584.8 at 10:07 AM ET Dec 24, net -$14.27 after fees. Propr: short 3.2 @ 1,525.6 stopped @ 1,589.4 at 10:08 AM ET Dec 24, net -$206.94 after fees and funding. No open positions or working orders on Hyperliquid; Propr margin locked $0. Read-only: the board never places or changes orders.",
- "coins": {},
+ "updated": "2026-12-30 11:12 PM ET",
+ "note": "XMR Flux 15m short Dec 30 (Chris approved, both books). Hyperliquid (2% risk): short 2.4 XMR filled @ 395.96 at 11:10 PM ET, 3x isolated, stop 407.5 (oid 646324489826, 11.54 pts, above the 406.41 day high), TP1 50% 1.2 @ 384.42 (oid 646324500028); after TP1 fills, move stop to entry 395.96. +1.5R trigger 378.65 (runner stop to +1.0R / 384.42 once reached, watcher-managed, not an order), runner TP 2R 1.2 @ 372.88 (oid 646324505297). Propr (1% risk): sell limit 22.098 XMR @ 395.96 resting, not filled yet (urn:prp-order:SReBHoCxdkTa), 2x cross, stop 407.8 (urn:prp-order:DWM9CZhuC67W, 11.84 pts), TP1 50% 11.049 @ 384.12 (urn:prp-order:RPd4oNBAoRVW); after TP1 fills, move stop to entry 395.96. +1.5R trigger 378.20 (runner stop to 384.12, watcher-managed), runner TP 11.049 @ 381.5, the first liquidity pool just above the 381.2 day low (urn:prp-order:JmCaZVY1E78m). Read-only: the board never places or changes orders.",
+ "coins": {
+  "XMR": {
+   "lev": 3,
+   "legs": [
+    {
+     "name": "XMR Flux 15m short Dec 30",
+     "entry": 395.96,
+     "size": 2.4,
+     "entry_oid": 646324311766,
+     "sl": 407.5,
+     "sl_oid": 646324489826,
+     "managed": "book",
+     "tps": [
+      {
+       "label": "TP1 · 50% at 1R · 384.42",
+       "px": 384.42,
+       "sz": 1.2,
+       "oid": 646324500028
+      },
+      {
+       "label": "Runner · 2R · 372.88",
+       "px": 372.88,
+       "sz": 1.2,
+       "oid": 646324505297
+      }
+     ]
+    }
+   ]
+  }
+ },
  "books": {
   "hyperliquid": {
-   "coin": "ETH",
-   "side": "flat"
+   "coin": "XMR",
+   "side": "short",
+   "size": 2.4,
+   "entry": 395.96,
+   "leverage": "3x isolated",
+   "strategy": "Flux 15m short",
+   "risk": "2% of spot USDC",
+   "stop": 407.5,
+   "stop_pts": 11.54,
+   "stop_oid": 646324489826,
+   "tp1": 384.42,
+   "tp1_size": 1.2,
+   "tp1_oid": 646324500028,
+   "after_tp1": "move stop to entry 395.96",
+   "trail_15r": 378.65,
+   "after_trail_15r": "move runner stop to +1.0R / TP1 384.42",
+   "runner_tp_2r": 372.88,
+   "runner_size": 1.2,
+   "runner_oid": 646324505297
   },
   "propr": {
-   "coin": "ETH",
-   "side": "flat"
+   "account": "urn:prp-account:he3H8o1kDXaY",
+   "coin": "XMR",
+   "side": "short",
+   "status": "pending entry: sell limit 22.098 @ 395.96 resting, not filled",
+   "size": 22.098,
+   "entry": 395.96,
+   "entry_oid": "urn:prp-order:SReBHoCxdkTa",
+   "leverage": "2x cross",
+   "strategy": "Flux 15m short",
+   "risk": "1% of balance",
+   "stop": 407.8,
+   "stop_pts": 11.84,
+   "stop_oid": "urn:prp-order:DWM9CZhuC67W",
+   "tp1": 384.12,
+   "tp1_size": 11.049,
+   "tp1_oid": "urn:prp-order:RPd4oNBAoRVW",
+   "after_tp1": "move stop to entry 395.96",
+   "trail_15r": 378.2,
+   "after_trail_15r": "move runner stop to +1.0R / TP1 384.12",
+   "runner_tp": 381.5,
+   "runner_size": 11.049,
+   "runner_oid": "urn:prp-order:JmCaZVY1E78m"
   }
  }
 }
