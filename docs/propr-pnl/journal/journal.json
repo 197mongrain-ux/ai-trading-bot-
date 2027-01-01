@@ -1111,7 +1111,7 @@
   "mfe_r": 0.46,
   "mae_r": 0.77,
   "chart_tf": "15m",
-  "img_v": "17787760",
+  "img_v": "f14aa2bd",
   "reason": "Manual (market)",
   "management": "Entered short at 396.00 (Dec 30 11:16 PM). Initial stop 407.80, target 381.50. Target moved 381.50 \u2192 384.12 at 11:16 PM. Closed manually at market at 393.77 (Jan 1 4:29 PM). Held 1d 17h 13m."
  }
