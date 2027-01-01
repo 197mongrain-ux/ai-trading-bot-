@@ -1,98 +1,44 @@
 {
- "updated": "2026-12-30 11:12 PM ET",
- "note": "XMR Flux 15m short Dec 30 (Chris approved, both books). Hyperliquid (2% risk): short 2.4 XMR filled @ 395.96 at 11:10 PM ET, 3x isolated, stop 407.5 (oid 646324489826, 11.54 pts, above the 406.41 day high), TP1 50% 1.2 @ 384.42 (oid 646324500028); after TP1 fills, move stop to entry 395.96. +1.5R trigger 378.65 (runner stop to +1.0R / 384.42 once reached, watcher-managed, not an order), runner TP 2R 1.2 @ 372.88 (oid 646324505297). Propr (1% risk): sell limit 22.098 XMR @ 395.96 resting, not filled yet (urn:prp-order:SReBHoCxdkTa), 2x cross, stop 407.8 (urn:prp-order:DWM9CZhuC67W, 11.84 pts), TP1 50% 11.049 @ 384.12 (urn:prp-order:RPd4oNBAoRVW); after TP1 fills, move stop to entry 395.96. +1.5R trigger 378.20 (runner stop to 384.12, watcher-managed), runner TP 11.049 @ 381.5, the first liquidity pool just above the 381.2 day low (urn:prp-order:JmCaZVY1E78m). Read-only: the board never places or changes orders.",
- "coins": {
-  "XMR": {
-   "lev": 3,
-   "legs": [
-    {
-     "name": "XMR Flux 15m short Dec 30",
-     "entry": 395.96,
-     "size": 2.4,
-     "entry_oid": 646324311766,
-     "sl": 407.5,
-     "sl_oid": 646324489826,
-     "managed": "book",
-     "tps": [
-      {
-       "label": "TP1 · 50% at 1R · 384.42",
-       "px": 384.42,
-       "sz": 1.2,
-       "oid": 646324500028
-      },
-      {
-       "label": "Runner · 2R · 372.88",
-       "px": 372.88,
-       "sz": 1.2,
-       "oid": 646324505297
-      }
-     ]
-    }
-   ]
-  }
- },
+ "updated": "2027-01-01 4:33 PM ET",
+ "note": "Both books flat. XMR Flux 15m short Dec 30 closed at market on Jan 1. Hyperliquid: short 2.4 @ 395.96 closed by reduce-only market buy @ avg 394.079 at 4:32 PM ET Jan 1 on Chris's request, realized +$4.51 gross; fees $0.41 entry + $0.41 exit, net +$3.70 after fees. Propr: short 22.098 @ 396.00 closed by Chris @ avg 393.77 at 4:29 PM ET Jan 1, realized +$49.43 gross; fees $3.50 entry + $3.48 exit, net +$42.45 after fees. All stops, TPs and 392 close-out limits cleared on both books. No open XMR positions or working XMR orders. Read-only: the board never places or changes orders.",
+ "coins": {},
  "books": {
   "hyperliquid": {
    "coin": "XMR",
-   "side": "short",
-   "size": 2.4,
-   "entry": 395.96,
-   "leverage": "3x isolated",
-   "strategy": "Flux 15m short",
-   "risk": "2% of spot USDC",
-   "stop": 407.5,
-   "stop_pts": 11.54,
-   "stop_oid": 646324489826,
-   "tp1": 384.42,
-   "tp1_size": 1.2,
-   "tp1_oid": 646324500028,
-   "after_tp1": "move stop to entry 395.96",
-   "trail_15r": 378.65,
-   "after_trail_15r": "move runner stop to +1.0R / TP1 384.42",
-   "runner_tp_2r": 372.88,
-   "runner_size": 1.2,
-   "runner_oid": 646324505297,
-   "close_limit": {
-    "px": 392,
+   "side": "flat",
+   "status": "closed",
+   "closed": "market close 4:32 PM ET Jan 1 2.4 @ 394.079",
+   "closed_trade": {
+    "side": "short",
     "size": 2.4,
-    "oid": 646910533886,
-    "type": "limit",
-    "side": "buy",
-    "reduce_only": true,
-    "tif": "GTC"
+    "entry": 395.96,
+    "exit": 394.079,
+    "closed_at": "2027-01-01 04:32 PM ET",
+    "exit_oid": 647356288092,
+    "realized_pnl_gross": 4.51,
+    "entry_fee": 0.41,
+    "exit_fee": 0.41,
+    "realized_pnl_net_fees": 3.7,
+    "funding": -0.48,
+    "r_net_fees": 0.13
    }
   },
   "propr": {
    "account": "urn:prp-account:he3H8o1kDXaY",
    "coin": "XMR",
-   "side": "short",
-   "status": "pending entry: sell limit 22.098 @ 395.96 resting, not filled",
-   "size": 22.098,
-   "entry": 395.96,
-   "entry_oid": "urn:prp-order:SReBHoCxdkTa",
-   "leverage": "2x cross",
-   "strategy": "Flux 15m short",
-   "risk": "1% of balance",
-   "stop": 407.8,
-   "stop_pts": 11.84,
-   "stop_oid": "urn:prp-order:DWM9CZhuC67W",
-   "tp1": 384.12,
-   "tp1_size": 11.049,
-   "tp1_oid": "urn:prp-order:RPd4oNBAoRVW",
-   "after_tp1": "move stop to entry 395.96",
-   "trail_15r": 378.2,
-   "after_trail_15r": "move runner stop to +1.0R / TP1 384.12",
-   "runner_tp": 381.5,
-   "runner_size": 11.049,
-   "runner_oid": "urn:prp-order:JmCaZVY1E78m",
-   "close_limit": {
-    "px": 392,
+   "side": "flat",
+   "status": "closed",
+   "closed": "closed by Chris 4:29 PM ET Jan 1 22.098 @ 393.77",
+   "closed_trade": {
+    "side": "short",
     "size": 22.098,
-    "oid": "urn:prp-order:uq4WcFj8bJji",
-    "type": "limit",
-    "side": "buy",
-    "reduce_only": true,
-    "tif": "GTC"
+    "entry": 396,
+    "exit": 393.77,
+    "closed_at": "2027-01-01 04:29 PM ET",
+    "realized_pnl_gross": 49.43,
+    "entry_fee": 3.5,
+    "exit_fee": 3.48,
+    "realized_pnl_net_fees": 42.45
    }
   }
  }
