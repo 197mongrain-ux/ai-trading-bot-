@@ -1,8 +1,8 @@
 {
  "source": "propr",
  "label": "PROPR evaluation (simulated)",
- "generated_ms": 1798690355419,
- "generated_et": "2026-12-30 23:12:35",
+ "generated_ms": 1798839021684,
+ "generated_et": "2027-01-01 16:30:21",
  "challenge": {
   "name": "Bronze 2-Step Classic",
   "phase_order": 2,
@@ -10,40 +10,40 @@
   "status": "active",
   "started_et": "2026-10-26 15:57",
   "initial": 25000.0,
-  "balance": 26701.69,
-  "equity": 26701.69,
-  "margin_locked": 4374.96,
-  "available_balance": 22326.73,
+  "balance": 26748.6,
+  "equity": 26748.6,
+  "margin_locked": 0.0,
+  "available_balance": 26748.6,
   "hwm": 27043.45,
   "dd_pct": 8.0,
   "dd_floor": 25000.0,
-  "dd_distance": 1701.69,
+  "dd_distance": 1748.6,
   "dl_pct": 5.0,
-  "sod_balance": 26701.69,
-  "daily_limit": 1335.08,
-  "daily_floor": 25366.61,
-  "daily_distance": 1335.08,
-  "today_pnl": 0.0,
-  "next_reset_et": "Dec 31 07:00 PM",
+  "sod_balance": 26702.65,
+  "daily_limit": 1335.13,
+  "daily_floor": 25367.52,
+  "daily_distance": 1381.08,
+  "today_pnl": 45.95,
+  "next_reset_et": "Jan 01 07:00 PM",
   "target_pct": 10.0,
   "target_equity": 27500.0,
   "target_usd": 2500.0,
-  "progress_usd": 1701.69,
+  "progress_usd": 1748.6,
   "binding_name": "daily loss",
-  "binding_floor": 25366.61,
-  "binding_distance": 1335.08
+  "binding_floor": 25367.52,
+  "binding_distance": 1381.08
  },
  "kpis": {
-  "today": 0,
-  "week": 0,
-  "mtd": 710.76,
-  "all_time": 2946.32,
-  "win_rate": 60.0,
-  "wins": 21,
+  "today": 46.91,
+  "week": 46.91,
+  "mtd": 46.91,
+  "all_time": 2993.23,
+  "win_rate": 61.1,
+  "wins": 22,
   "losses": 14,
-  "closed": 35,
+  "closed": 36,
   "open_upnl": 0.0,
-  "today_key": "2026-12-30",
+  "today_key": "2027-01-01",
   "week_start": "2026-12-28"
  },
  "days": {
@@ -382,6 +382,18 @@
    "risk": 198.4,
    "best": -206.94,
    "worst": -206.94
+  },
+  "2027-01-01": {
+   "net": 46.91,
+   "gross": 49.43,
+   "fees": 6.98,
+   "funding": 4.46,
+   "trades": 1,
+   "wins": 1,
+   "losses": 0,
+   "risk": 260.67,
+   "best": 46.91,
+   "worst": 46.91
   }
  },
  "trades": [
@@ -1890,13 +1902,13 @@
    "tp_path": [
     [
      1797247055887,
-     1797287615146,
-     46075.0
+     1797288439300,
+     45266.0
     ],
     [
      1797247055887,
-     1797288439300,
-     45266.0
+     1797287615146,
+     46075.0
     ]
    ],
    "entry_placed_ms": null,
@@ -1905,7 +1917,7 @@
    "size": 0.31348,
    "entry": 46884.0,
    "stop": 47693.0,
-   "target": 45266.0,
+   "target": 46075.0,
    "risk": 253.61,
    "initial_stop": 47693.0,
    "initial_risk": 253.61,
@@ -2279,21 +2291,61 @@
    "close_et": "2026-12-24 10:08",
    "result": "LOSS",
    "day": "2026-12-24"
-  }
- ],
- "positions": [],
- "pending": [
+  },
   {
+   "stop_path": [
+    [
+     1798690562096,
+     1798838948537,
+     407.8
+    ]
+   ],
+   "tp_path": [
+    [
+     1798690562096,
+     1798838948537,
+     381.5
+    ],
+    [
+     1798690562096,
+     1798838948537,
+     384.12
+    ]
+   ],
+   "entry_placed_ms": null,
    "coin": "XMR",
    "side": "short",
    "size": 22.098,
-   "entry": 395.96,
+   "entry": 396.0038356412345,
    "stop": 407.8,
-   "target": 381.5,
-   "planned_risk": 261.64,
-   "planned_reward": 319.54,
-   "placed_et": "2026-12-30 23:10",
-   "mark": null
+   "target": 384.12,
+   "risk": 260.67,
+   "initial_stop": 407.8,
+   "initial_risk": 260.67,
+   "final_risk": 260.67,
+   "fee_open": 3.5004,
+   "fee_close": 3.4806,
+   "fees": 6.9809,
+   "funding": 4.4584,
+   "gross": 49.4301,
+   "open_ms": 1798690562096,
+   "open_et": "2026-12-30 23:16",
+   "n_fills": 25,
+   "status": "closed",
+   "id": "XMR-20261230-2316",
+   "note": "No notes recorded",
+   "img": "journal/img/XMR-20261230-2316.png",
+   "exit": 393.766974839352,
+   "net": 46.9076,
+   "exit_type": "Market",
+   "r_mult": 0.18,
+   "r_gross": 0.19,
+   "close_ms": 1798838948614,
+   "close_et": "2027-01-01 16:29",
+   "result": "WIN",
+   "day": "2027-01-01"
   }
- ]
+ ],
+ "positions": [],
+ "pending": []
 }
