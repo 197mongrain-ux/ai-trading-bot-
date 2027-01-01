@@ -2291,5 +2291,39 @@
    ]
   ],
   "note": "No notes recorded"
+ },
+ {
+  "id": "XMR-20261230-2310",
+  "coin": "XMR",
+  "side": "short",
+  "size": 2.4,
+  "entry": 395.96,
+  "exit": 394.0790708333333,
+  "stop": 407.5,
+  "initial_stop": 407.5,
+  "fees": 0.8191,
+  "net": 3.6951,
+  "r_mult": 0.13,
+  "open_ms": 1798690207400,
+  "close_ms": 1798839122488,
+  "open_et": "2026-12-30 23:10",
+  "close_et": "2027-01-01 16:32",
+  "result": "WIN",
+  "exit_type": "Limit",
+  "tp_initial": 384.42,
+  "tp_final": 372.88,
+  "mfe_r": 0.47,
+  "mae_r": 0.79,
+  "chart_tf": "15m",
+  "img_v": "c8716d12",
+  "reason": "Manual (limit)",
+  "management": "Limit short at 395.96 filled Dec 30 11:10 PM. Initial stop 407.50, target 384.42. Target moved 384.42 \u2192 372.88 at 11:10 PM. Closed manually with a limit order at 394.08 (Jan 1 4:32 PM). Held 1d 17h 21m.",
+  "stop_path": [
+   [
+    "23:10",
+    407.5
+   ]
+  ],
+  "note": "No notes recorded"
  }
 ]
